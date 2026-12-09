@@ -119,7 +119,7 @@ new TypeScriptLibProject({
   // which also has `ToolSpecification.strict`
   deps: ["@aws-sdk/client-bedrock-runtime@^3.983.0"],
   // `AiError.InvalidResponseError` first shipped in 4.0.6
-  devDeps: ["effect@^4.0.6"],
+  devDeps: commonDevDeps,
   peerDeps: ["effect@^4.0.6"],
   workspacePeerDeps: [bedrockRuntimeClient],
   addExamples: true,
