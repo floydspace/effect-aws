@@ -1520,6 +1520,9 @@ importers:
 
   packages/lambda:
     devDependencies:
+      '@effect/platform-node':
+        specifier: ^4.0.6
+        version: 4.0.6(effect@4.0.6)(redis@6.3.0)
       '@effect/platform-node-shared':
         specifier: ^4.0.6
         version: 4.0.6(effect@4.0.6)
