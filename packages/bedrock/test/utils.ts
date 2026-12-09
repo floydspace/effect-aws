@@ -4,7 +4,7 @@ import type {
   ConverseStreamCommandOutput,
   ConverseStreamOutput,
 } from "@aws-sdk/client-bedrock-runtime";
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock";
+import { BedrockLanguageModel } from "@effect-aws/bedrock";
 import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime";
 import type * as LanguageModel from "effect/ai/LanguageModel";
 import type * as AiModel from "effect/ai/Model";
@@ -35,13 +35,13 @@ export const providerOptions = (
   ...overrides,
 });
 
-export const provideModel = (config?: AmazonBedrockLanguageModel.Config.Service, modelId = MODEL_ID) =>
+export const provideModel = (config?: BedrockLanguageModel.Config.Service, modelId = MODEL_ID) =>
 <A, E, R>(
   effect: Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E, Exclude<R, LanguageModel.LanguageModel | AiModel.ProviderName | AiModel.ModelName>> =>
   effect.pipe(
     Effect.provide(Layer.provideMerge(
-      AmazonBedrockLanguageModel.model(modelId, config),
+      BedrockLanguageModel.model(modelId, config),
       BedrockRuntime.defaultLayer,
     )),
   ) as any;

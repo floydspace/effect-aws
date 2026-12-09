@@ -113,8 +113,8 @@ const ssmClient = TypeScriptLibProject.childOf(project, "client-ssm");
 
 new TypeScriptLibProject({
   parent: project,
-  name: "ai-amazon-bedrock",
-  description: "Effectful Amazon Bedrock provider for Effect AI",
+  name: "bedrock",
+  description: "Effectful Amazon Bedrock helpers for Effect",
   // Converse `outputConfig` (native structured output) first shipped in 3.983.0,
   // which also has `ToolSpecification.strict`
   deps: ["@aws-sdk/client-bedrock-runtime@^3.983.0"],

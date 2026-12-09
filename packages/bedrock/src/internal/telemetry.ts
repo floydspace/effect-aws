@@ -7,7 +7,7 @@ import type * as Response from "effect/ai/Response";
 import * as Telemetry from "effect/ai/Telemetry";
 import * as Predicate from "effect/Predicate";
 import type { Span } from "effect/Tracer";
-import { getResponseModelId, makeUsage } from "./response.js";
+import { getResponseModelId, makeUsage } from "./language-model/response.js";
 
 // Cache counts are included in `gen_ai.usage.input_tokens`.
 const annotateCacheUsage = (span: Span, usage: typeof Response.Usage.Encoded): void => {

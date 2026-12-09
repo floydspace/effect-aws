@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";
-import { MODULE, unsupportedSchema } from "./errors.js";
+import { MODULE, unsupportedSchema } from "../errors.js";
 import { getHistoryToolUsage } from "./prompt.js";
 
 const METHOD = "prepareTools";

@@ -11,7 +11,7 @@
  *   directory, for use as test fixtures.
  */
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock";
+import { BedrockLanguageModel } from "@effect-aws/bedrock";
 import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime";
 import * as LanguageModel from "effect/ai/LanguageModel";
 import * as Prompt from "effect/ai/Prompt";
@@ -53,7 +53,7 @@ interface LiveModel {
   readonly id: string;
   readonly capabilities: ReadonlyArray<Capability>;
   readonly reasoning?: {
-    readonly config: AmazonBedrockLanguageModel.Config.Service;
+    readonly config: BedrockLanguageModel.Config.Service;
     /** Whether Bedrock returns a signature (or redacted content) with the reasoning. */
     readonly signed: boolean;
   };
@@ -163,11 +163,11 @@ const clientLayer = BedrockRuntime.baseLayer((config) => {
 const run = <A, E>(
   model: LiveModel,
   effect: Effect.Effect<A, E, LanguageModel.LanguageModel>,
-  config: AmazonBedrockLanguageModel.Config.Service = {},
+  config: BedrockLanguageModel.Config.Service = {},
 ) =>
   effect.pipe(
     Effect.provide(Layer.provideMerge(
-      AmazonBedrockLanguageModel.model(model.id, { inferenceConfig: { maxTokens: 1024 }, ...config }),
+      BedrockLanguageModel.model(model.id, { inferenceConfig: { maxTokens: 1024 }, ...config }),
       clientLayer,
     )),
     Effect.runPromise,
@@ -253,7 +253,7 @@ describe.skipIf(!isLive)("live Amazon Bedrock", () => {
       const response = await run(
         model,
         LanguageModel.generateText({ prompt: "Write a 500 word essay about the ocean." }).pipe(
-          AmazonBedrockLanguageModel.withConfigOverride({ inferenceConfig: { maxTokens: 10 } }),
+          BedrockLanguageModel.withConfigOverride({ inferenceConfig: { maxTokens: 10 } }),
         ),
       );
 
@@ -264,7 +264,7 @@ describe.skipIf(!isLive)("live Amazon Bedrock", () => {
       const response = await run(
         model,
         LanguageModel.generateText({ prompt: "Count from 1 to 10, separated by spaces, with no other text." }).pipe(
-          AmazonBedrockLanguageModel.withConfigOverride({ inferenceConfig: { stopSequences: ["6"] } }),
+          BedrockLanguageModel.withConfigOverride({ inferenceConfig: { stopSequences: ["6"] } }),
         ),
       );
 

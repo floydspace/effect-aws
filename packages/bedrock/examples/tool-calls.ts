@@ -1,4 +1,4 @@
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock";
+import { BedrockLanguageModel } from "@effect-aws/bedrock";
 import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime";
 import * as LanguageModel from "effect/ai/LanguageModel";
 import * as Prompt from "effect/ai/Prompt";
@@ -21,7 +21,7 @@ const WeatherHandlers = WeatherToolkit.toLayer({
   GetWeather: ({ city }) => Effect.succeed({ temperatureCelsius: city === "London" ? 14 : 24, conditions: "cloudy" }),
 });
 
-const Claude = AmazonBedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
+const Claude = BedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
   inferenceConfig: { maxTokens: 1024 },
 });
 

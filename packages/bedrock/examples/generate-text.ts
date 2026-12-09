@@ -1,11 +1,11 @@
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock";
+import { BedrockLanguageModel } from "@effect-aws/bedrock";
 import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime";
 import * as LanguageModel from "effect/ai/LanguageModel";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-const Claude = AmazonBedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
+const Claude = BedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
   inferenceConfig: { maxTokens: 1024 },
 });
 

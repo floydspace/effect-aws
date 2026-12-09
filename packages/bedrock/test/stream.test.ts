@@ -5,7 +5,7 @@ import {
   type ConverseStreamOutput,
   ModelStreamErrorException,
 } from "@aws-sdk/client-bedrock-runtime";
-import { makeStreamResponse } from "@effect-aws/ai-amazon-bedrock/internal/stream";
+import { makeStreamResponse } from "@effect-aws/bedrock/internal/language-model/stream";
 import { describe, expect, it } from "@effect/vitest";
 import { mockClient } from "aws-sdk-client-mock";
 import * as LanguageModel from "effect/ai/LanguageModel";

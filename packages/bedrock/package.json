@@ -1,10 +1,10 @@
 {
-  "name": "@effect-aws/ai-amazon-bedrock",
-  "description": "Effectful Amazon Bedrock provider for Effect AI",
+  "name": "@effect-aws/bedrock",
+  "description": "Effectful Amazon Bedrock helpers for Effect",
   "repository": {
     "type": "git",
     "url": "github:floydspace/effect-aws",
-    "directory": "packages/ai-amazon-bedrock"
+    "directory": "packages/bedrock"
   },
   "scripts": {
     "build": "npx projen build",
@@ -39,7 +39,7 @@
   },
   "main": "build/cjs/index.js",
   "license": "MIT",
-  "homepage": "https://floydspace.github.io/effect-aws/docs/ai-amazon-bedrock",
+  "homepage": "https://floydspace.github.io/effect-aws/docs/bedrock",
   "publishConfig": {
     "access": "public",
     "directory": "dist"

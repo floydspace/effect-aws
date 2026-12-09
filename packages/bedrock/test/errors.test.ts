@@ -14,8 +14,8 @@ import {
   ThrottlingException,
   ValidationException,
 } from "@aws-sdk/client-bedrock-runtime";
-import type { AmazonBedrockError } from "@effect-aws/ai-amazon-bedrock";
-import { toAiError } from "@effect-aws/ai-amazon-bedrock/internal/errors";
+import type { BedrockError } from "@effect-aws/bedrock";
+import { toAiError } from "@effect-aws/bedrock/internal/errors";
 import { mockClient } from "aws-sdk-client-mock";
 import type * as AiError from "effect/ai/AiError";
 import * as LanguageModel from "effect/ai/LanguageModel";
@@ -159,7 +159,7 @@ describe("error mapping", () => {
     const error = await generateTextError(makeError());
 
     expect(error._tag).toBe("AiError");
-    expect(error.module).toBe("AmazonBedrockLanguageModel");
+    expect(error.module).toBe("BedrockLanguageModel");
     expect(error.method).toBe("generateText");
     expect(error.reason._tag).toBe(reason);
     expect(error.isRetryable).toBe(isRetryable);
@@ -168,7 +168,7 @@ describe("error mapping", () => {
   it("keeps the Bedrock error type and request id as typed metadata", async () => {
     const error = await generateTextError(new ThrottlingException({ message: "Slow down", $metadata }));
 
-    const metadata: AmazonBedrockError.AmazonBedrockErrorMetadata | null | undefined =
+    const metadata: BedrockError.BedrockErrorMetadata | null | undefined =
       (error.reason as AiError.RateLimitError).metadata.bedrock;
     expect(metadata).toEqual({ errorType: "ThrottlingException", requestId: "req-err", httpStatusCode: 400 });
   });

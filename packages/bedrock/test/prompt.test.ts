@@ -1,4 +1,4 @@
-import { prepareMessages } from "@effect-aws/ai-amazon-bedrock/internal/prompt";
+import { prepareMessages } from "@effect-aws/bedrock/internal/language-model/prompt";
 import { describe, expect, it } from "@effect/vitest";
 import * as Prompt from "effect/ai/Prompt";
 import * as Response from "effect/ai/Response";

@@ -1,4 +1,4 @@
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock";
+import { BedrockLanguageModel } from "@effect-aws/bedrock";
 import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime";
 import * as LanguageModel from "effect/ai/LanguageModel";
 import * as Console from "effect/Console";
@@ -12,7 +12,7 @@ const Person = Schema.Struct({
   knownFor: Schema.Array(Schema.String),
 }).annotate({ identifier: "Person", description: "A historical figure" });
 
-const Claude = AmazonBedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
+const Claude = BedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
   inferenceConfig: { maxTokens: 1024 },
 });
 
@@ -25,7 +25,7 @@ const program = Effect.gen(function*() {
 
   // "native" mode: uses Converse structured output on models that support it
   const viaNative = yield* LanguageModel.generateObject({ prompt, schema: Person }).pipe(
-    AmazonBedrockLanguageModel.withConfigOverride({ structuredOutput: "native" }),
+    BedrockLanguageModel.withConfigOverride({ structuredOutput: "native" }),
   );
   yield* Console.log("native mode:", viaNative.value);
 });

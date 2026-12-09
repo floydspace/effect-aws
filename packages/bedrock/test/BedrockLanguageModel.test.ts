@@ -1,5 +1,5 @@
 import { BedrockRuntimeClient, ConverseCommand, type ConverseCommandInput } from "@aws-sdk/client-bedrock-runtime";
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock";
+import { BedrockLanguageModel } from "@effect-aws/bedrock";
 import { mockClient } from "aws-sdk-client-mock";
 import { toCodecAnthropic } from "effect/ai/AnthropicStructuredOutput";
 import * as LanguageModel from "effect/ai/LanguageModel";
@@ -30,7 +30,7 @@ afterEach(() => {
   clientMock.reset();
 });
 
-describe("AmazonBedrockLanguageModel", () => {
+describe("BedrockLanguageModel", () => {
   describe("generateText", () => {
     it("returns text, usage, finish reason and metadata", async () => {
       clientMock.on(ConverseCommand).resolves(converseOutput({
@@ -393,11 +393,11 @@ describe("AmazonBedrockLanguageModel", () => {
       clientMock.on(ConverseCommand).resolves(converseOutput());
 
       await LanguageModel.generateText({ prompt: "Hello" }).pipe(
-        AmazonBedrockLanguageModel.withConfigOverride({
+        BedrockLanguageModel.withConfigOverride({
           inferenceConfig: { topP: 0.9 },
           requestMetadata: { source: "override" },
         }),
-        Effect.provideService(AmazonBedrockLanguageModel.Config, {
+        Effect.provideService(BedrockLanguageModel.Config, {
           inferenceConfig: { temperature: 0.5 },
           requestMetadata: { source: "context", team: "ai" },
         }),
@@ -418,7 +418,7 @@ describe("AmazonBedrockLanguageModel", () => {
       clientMock.on(ConverseCommand).resolves(converseOutput());
 
       await LanguageModel.generateText({ prompt: "Hello" }).pipe(
-        AmazonBedrockLanguageModel.withConfigOverride({ inferenceConfig: { temperature: 0 } }),
+        BedrockLanguageModel.withConfigOverride({ inferenceConfig: { temperature: 0 } }),
         provideModel({ inferenceConfig: { maxTokens: 100, temperature: 1 } }),
         Effect.runPromise,
       );
@@ -431,7 +431,7 @@ describe("AmazonBedrockLanguageModel", () => {
 
       await Effect.gen(function*() {
         yield* LanguageModel.generateText({ prompt: "One" }).pipe(
-          AmazonBedrockLanguageModel.withConfigOverride({ inferenceConfig: { temperature: 0 } }),
+          BedrockLanguageModel.withConfigOverride({ inferenceConfig: { temperature: 0 } }),
         );
         yield* LanguageModel.generateText({ prompt: "Two" });
       }).pipe(provideModel({ inferenceConfig: { temperature: 1 } }), Effect.runPromise);

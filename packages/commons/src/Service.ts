@@ -94,13 +94,21 @@ const onAbort = (signal: AbortSignalLike, listener: () => void): void => {
   if ("addEventListener" in signal && typeof signal.addEventListener === "function") {
     signal.addEventListener("abort", listener, { once: true });
   } else {
-    signal.onabort = listener;
+    const previous = signal.onabort;
+    signal.onabort = function(this: unknown, ...args: Array<any>) {
+      (previous as any)?.apply(signal, args);
+      listener();
+    } as typeof signal.onabort;
   }
 };
 
 const anyAbortSignal = (signal: AbortSignal, other: AbortSignalLike | undefined): AbortSignal => {
   if (other === undefined) {
     return signal;
+  }
+  if (typeof AbortSignal.any === "function" && other instanceof AbortSignal) {
+    // Holds the sources weakly, so no listeners accumulate on long-lived signals.
+    return AbortSignal.any([signal, other]);
   }
   const controller = new AbortController();
   const abort = (source: AbortSignalLike) => controller.abort("reason" in source ? source.reason : undefined);

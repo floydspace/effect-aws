@@ -1,8 +1,8 @@
 import * as AiError from "effect/ai/AiError";
 import * as Predicate from "effect/Predicate";
-import type { AmazonBedrockErrorMetadata } from "../AmazonBedrockError.js";
+import type { BedrockErrorMetadata } from "../BedrockError.js";
 
-export const MODULE = "AmazonBedrockLanguageModel";
+export const MODULE = "BedrockLanguageModel";
 
 export type Operation = "Converse" | "ConverseStream";
 
@@ -63,7 +63,7 @@ const getResponseMetadata = (error: unknown): { readonly requestId?: string; rea
   };
 };
 
-const makeMetadata = (error: unknown): { readonly bedrock: AmazonBedrockErrorMetadata } => {
+const makeMetadata = (error: unknown): { readonly bedrock: BedrockErrorMetadata } => {
   const { httpStatusCode, requestId } = getResponseMetadata(error);
   return {
     bedrock: {

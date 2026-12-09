@@ -20,7 +20,7 @@
  * @stability unstable
  * @category models
  */
-export type AmazonBedrockErrorMetadata = {
+export type BedrockErrorMetadata = {
   /**
    * The AWS SDK error name, such as `ThrottlingException` or
    * `ValidationException`.
@@ -42,7 +42,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface RateLimitErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -50,7 +50,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface QuotaExhaustedErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -58,7 +58,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface AuthenticationErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -66,7 +66,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface ContentPolicyErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -74,7 +74,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface InvalidRequestErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -82,7 +82,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface InvalidResponseErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -90,7 +90,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface InternalProviderErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -98,7 +98,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface InvalidOutputErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -106,7 +106,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface StructuredOutputErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -114,7 +114,7 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface UnsupportedSchemaErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 
   /**
@@ -122,6 +122,6 @@ declare module "effect/ai/AiError" {
    * @stability unstable
    */
   export interface UnknownErrorMetadata {
-    readonly bedrock?: AmazonBedrockErrorMetadata | null;
+    readonly bedrock?: BedrockErrorMetadata | null;
   }
 }

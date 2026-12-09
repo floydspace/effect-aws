@@ -1,7 +1,7 @@
-# @effect-aws/ai-amazon-bedrock
+# @effect-aws/bedrock
 
-[![npm version](https://img.shields.io/npm/v/%40effect-aws%2Fai-amazon-bedrock?color=brightgreen&label=npm%20package)](https://www.npmjs.com/package/@effect-aws/ai-amazon-bedrock)
-[![npm downloads](https://img.shields.io/npm/dm/%40effect-aws%2Fai-amazon-bedrock)](https://www.npmjs.com/package/@effect-aws/ai-amazon-bedrock)
+[![npm version](https://img.shields.io/npm/v/%40effect-aws%2Fbedrock?color=brightgreen&label=npm%20package)](https://www.npmjs.com/package/@effect-aws/bedrock)
+[![npm downloads](https://img.shields.io/npm/dm/%40effect-aws%2Fbedrock)](https://www.npmjs.com/package/@effect-aws/bedrock)
 
 An Amazon Bedrock provider for [Effect AI](https://effect.website/docs/ai/introduction/). It implements Effect's
 `LanguageModel` service with the Bedrock [Converse API](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html),
@@ -13,7 +13,7 @@ all come from the SDK, and the request and response types stay in step with the 
 ## Installation
 
 ```bash
-npm install --save @effect-aws/ai-amazon-bedrock @effect-aws/client-bedrock-runtime effect
+npm install --save @effect-aws/bedrock @effect-aws/client-bedrock-runtime effect
 ```
 
 Requires `effect` 4.0.6 or later.
@@ -21,13 +21,13 @@ Requires `effect` 4.0.6 or later.
 ## Usage
 
 ```ts
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock"
+import { BedrockLanguageModel } from "@effect-aws/bedrock"
 import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime"
 import * as LanguageModel from "effect/ai/LanguageModel"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 
-const Claude = AmazonBedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
+const Claude = BedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
   inferenceConfig: { maxTokens: 4096 }
 })
 
@@ -92,10 +92,11 @@ User-defined tools are sent as Converse `toolSpec`s, and every Effect AI tool ch
 | `"required"` | `{ any: {} }` |
 | `{ tool: name }` | `{ tool: { name } }` |
 | `{ oneOf, mode }` | the listed tools only, with `auto` or `any` |
-| `"none"` | no tool choice (Converse has no `none`) |
+| `"none"` | no tool choice (Converse has no `none`); the model can still call a tool if specs are sent |
 
 Bedrock rejects a conversation that contains tool calls or tool results unless the request also has a tool
-configuration. The provider therefore keeps tool specs when the history contains tool blocks, even for `"none"`, and
+configuration. The provider therefore keeps tool specs when the history contains tool blocks, even for `"none"` (so the model can still call a tool; the old
+`@effect/ai-amazon-bedrock` cleared the tools instead, which Bedrock rejects with tool blocks in history), and
 adds a placeholder spec for any tool the history uses that the request no longer provides.
 
 Tool support varies by model: some models reject `toolChoice: "required"` and `{ tool }` or tools in streaming mode,
@@ -149,20 +150,20 @@ model ID, so an application inference profile ARN gets the default schema, which
 and for strict tools.
 
 ```ts
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock"
+import { BedrockLanguageModel } from "@effect-aws/bedrock"
 import * as LanguageModel from "effect/ai/LanguageModel"
 import * as Schema from "effect/Schema"
 
 const Person = Schema.Struct({ name: Schema.String, birthYear: Schema.Number }).annotate({ identifier: "Person" })
 
 const program = LanguageModel.generateObject({ prompt: "Ada Lovelace was born in 1815.", schema: Person }).pipe(
-  AmazonBedrockLanguageModel.withConfigOverride({ structuredOutput: "native" })
+  BedrockLanguageModel.withConfigOverride({ structuredOutput: "native" })
 )
 ```
 
 ## Configuration
 
-`AmazonBedrockLanguageModel.Config` accepts every Converse request field that is not derived from the prompt:
+`BedrockLanguageModel.Config` accepts every Converse request field that is not derived from the prompt:
 
 | Field | Purpose |
 | --- | --- |
@@ -184,16 +185,16 @@ field it sets, including object fields such as `inferenceConfig`, so repeat the 
 `maxTokens` is left out, Bedrock uses the model's maximum.
 
 ```ts
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock"
+import { BedrockLanguageModel } from "@effect-aws/bedrock"
 import * as LanguageModel from "effect/ai/LanguageModel"
 
-const Claude = AmazonBedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
+const Claude = BedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
   inferenceConfig: { maxTokens: 4096, temperature: 1 }
 })
 
 // Sends { maxTokens: 4096, temperature: 0 }
 const deterministic = LanguageModel.generateText({ prompt: "Name a colour" }).pipe(
-  AmazonBedrockLanguageModel.withConfigOverride({ inferenceConfig: { maxTokens: 4096, temperature: 0 } })
+  BedrockLanguageModel.withConfigOverride({ inferenceConfig: { maxTokens: 4096, temperature: 0 } })
 )
 ```
 
@@ -259,21 +260,21 @@ and `Chat` carry it over automatically. Reasoning parts without either field are
 Turn reasoning on with the model's own request fields:
 
 ```ts
-import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock"
+import { BedrockLanguageModel } from "@effect-aws/bedrock"
 
 // Anthropic Claude: signed reasoning
-AmazonBedrockLanguageModel.model("eu.anthropic.claude-haiku-4-5-20251001-v1:0", {
+BedrockLanguageModel.model("eu.anthropic.claude-haiku-4-5-20251001-v1:0", {
   inferenceConfig: { maxTokens: 2048 },
   additionalModelRequestFields: { thinking: { type: "enabled", budget_tokens: 1024 } }
 })
 
 // Amazon Nova 2: Bedrock returns "[REDACTED]" as the reasoning text
-AmazonBedrockLanguageModel.model("eu.amazon.nova-2-lite-v1:0", {
+BedrockLanguageModel.model("eu.amazon.nova-2-lite-v1:0", {
   additionalModelRequestFields: { reasoningConfig: { type: "enabled", maxReasoningEffort: "low" } }
 })
 
 // OpenAI gpt-oss reasons by default, without a signature
-AmazonBedrockLanguageModel.model("openai.gpt-oss-20b-1:0")
+BedrockLanguageModel.model("openai.gpt-oss-20b-1:0")
 ```
 
 ## Responses
@@ -296,7 +297,7 @@ stop sequence or the token limit ended the reply.
 ## Model support
 
 Converse gives every model the same API, but Bedrock doesn't support every feature on every model. This is what the
-live test suite ([`test/live.test.ts`](https://github.com/floydspace/effect-aws/blob/main/packages/ai-amazon-bedrock/test/live.test.ts))
+live test suite ([`test/live.test.ts`](https://github.com/floydspace/effect-aws/blob/main/packages/bedrock/test/live.test.ts))
 observed in `eu-west-1` in October 2026; run it with `BEDROCK_LIVE_TEST=1` to check other models or regions.
 
 | Model | Tools | Streamed tools | Forced tool choice | Strict tools | Native structured output | Images | Documents | Prompt cache | Stop sequences | Reasoning |
@@ -329,13 +330,13 @@ Errors from the Bedrock client are mapped to `AiError` reasons, so `isRetryable`
 | Anything else | `UnknownError` |
 
 The reason's `metadata.bedrock` holds the original `errorType`, the `requestId` and the `httpStatusCode`. Its type,
-`AmazonBedrockError.AmazonBedrockErrorMetadata`, is added to every `AiError` metadata type when you import the
+`BedrockError.BedrockErrorMetadata`, is added to every `AiError` metadata type when you import the
 package. Exceptions that Bedrock reports partway through a stream become `error` parts instead, see
 [Streaming](#streaming).
 
 ## Migrating from `@effect/ai-amazon-bedrock`
 
-1. Swap the imports: `@effect/ai-amazon-bedrock` becomes `@effect-aws/ai-amazon-bedrock`, and `@effect/ai/*`
+1. Swap the imports: `@effect/ai-amazon-bedrock` becomes `@effect-aws/bedrock`, and `@effect/ai/*`
    becomes `effect/ai/*`.
 2. Replace `AmazonBedrockClient.layer(...)` or `layerConfig(...)` and its `HttpClient` with a
    `BedrockRuntime` layer from `@effect-aws/client-bedrock-runtime`. Credentials now come from the AWS credential
@@ -347,5 +348,6 @@ package. Exceptions that Bedrock reports partway through a stream become `error`
 5. Reasoning metadata is now `{ signature }` or `{ redactedContent }` under the `bedrock` key, instead of
    `{ type: "thinking", ... }`. Conversations persisted with the old shape lose their reasoning blocks.
 
-Not supported yet: Anthropic's built-in tools (`AmazonBedrockTool`), embeddings, citations as `source` parts, and a
+Not supported yet: Anthropic provider-defined tools (Bash, ComputerUse, ...), including their `tool_choice` and
+`anthropic-beta` header support from the old package (they fail with `ToolConfigurationError`), embeddings, citations as `source` parts, and a
 `CountTokens`-based tokenizer.

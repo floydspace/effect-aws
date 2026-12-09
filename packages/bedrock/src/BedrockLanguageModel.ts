@@ -1,5 +1,5 @@
 /**
- * The `AmazonBedrockLanguageModel` module implements Effect AI's
+ * The `BedrockLanguageModel` module implements Effect AI's
  * `LanguageModel` service on top of the Amazon Bedrock Converse API exposed by
  * `@effect-aws/client-bedrock-runtime`. It translates Effect AI prompts, tools,
  * files, reasoning content and Bedrock-specific options into Converse
@@ -34,11 +34,11 @@ import type * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";
 import * as Stream from "effect/Stream";
 import { type ErrorContext, MODULE, toAiError, unsupportedSchema } from "./internal/errors.js";
-import { prepareMessages } from "./internal/prompt.js";
-import { makeResponse } from "./internal/response.js";
-import { abortOnClose, makeStreamResponse } from "./internal/stream.js";
+import { prepareMessages } from "./internal/language-model/prompt.js";
+import { makeResponse } from "./internal/language-model/response.js";
+import { abortOnClose, makeStreamResponse } from "./internal/language-model/stream.js";
+import { prepareTools, type ToolCodecs } from "./internal/language-model/tools.js";
 import { annotateRequest, annotateResponse, annotateStreamResponse } from "./internal/telemetry.js";
-import { prepareTools, type ToolCodecs } from "./internal/tools.js";
 
 /**
  * An Amazon Bedrock model identifier.
@@ -82,7 +82,7 @@ export type Model = string;
  * @category services
  */
 export class Config extends Context.Service<Config, Config.Service>()(
-  "@effect-aws/ai-amazon-bedrock/AmazonBedrockLanguageModel/Config",
+  "@effect-aws/bedrock/BedrockLanguageModel/Config",
 ) {}
 
 /**
@@ -396,13 +396,13 @@ const makeTextFormat = Effect.fnUntraced(function*(
  * **Example** (Generating text with Claude on Bedrock)
  *
  * ```ts
- * import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock"
+ * import { BedrockLanguageModel } from "@effect-aws/bedrock"
  * import { BedrockRuntime } from "@effect-aws/client-bedrock-runtime"
  * import * as LanguageModel from "effect/ai/LanguageModel"
  * import * as Effect from "effect/Effect"
  * import * as Layer from "effect/Layer"
  *
- * const Claude = AmazonBedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
+ * const Claude = BedrockLanguageModel.model("eu.anthropic.claude-sonnet-4-5-20250929-v1:0", {
  *   inferenceConfig: { maxTokens: 4096 }
  * })
  *
@@ -570,11 +570,11 @@ export const layer = (options: {
  * **Example** (Lowering the temperature for one call)
  *
  * ```ts
- * import { AmazonBedrockLanguageModel } from "@effect-aws/ai-amazon-bedrock"
+ * import { BedrockLanguageModel } from "@effect-aws/bedrock"
  * import * as LanguageModel from "effect/ai/LanguageModel"
  *
  * const program = LanguageModel.generateText({ prompt: "Name a colour" }).pipe(
- *   AmazonBedrockLanguageModel.withConfigOverride({ inferenceConfig: { temperature: 0 } })
+ *   BedrockLanguageModel.withConfigOverride({ inferenceConfig: { temperature: 0 } })
  * )
  * ```
  *

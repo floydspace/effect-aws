@@ -3,7 +3,7 @@ import {
   prepareTools,
   resolveToolCallParams,
   type StructuredOutputMode,
-} from "@effect-aws/ai-amazon-bedrock/internal/tools";
+} from "@effect-aws/bedrock/internal/language-model/tools";
 import { describe, expect, it } from "@effect/vitest";
 import { toCodecAnthropic } from "effect/ai/AnthropicStructuredOutput";
 import * as LanguageModel from "effect/ai/LanguageModel";

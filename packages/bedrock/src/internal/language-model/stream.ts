@@ -8,7 +8,7 @@ import * as Effect from "effect/Effect";
 import { identity } from "effect/Function";
 import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
-import { type ErrorContext, getErrorName, getMessage, MODULE, toAiError } from "./errors.js";
+import { type ErrorContext, getErrorName, getMessage, MODULE, toAiError } from "../errors.js";
 import { encodeRedactedContent, makeFinishMetadata, makeUsage, resolveFinishReason } from "./response.js";
 import { resolveToolCallParams, type ToolCodecs } from "./tools.js";
 
