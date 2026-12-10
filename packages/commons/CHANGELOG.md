@@ -1,5 +1,11 @@
 # @effect-aws/commons
 
+## 1.1.0
+
+### Minor Changes
+
+- [#241](https://github.com/floydspace/effect-aws/pull/241) [`2626760`](https://github.com/floydspace/effect-aws/commit/262676076ee27d634f1747ac9fd1f89be953bfcc) Thanks [@successkrisz](https://github.com/successkrisz)! - accept an `abortSignal` in `HttpHandlerOptions`, so streaming responses that outlive the effect (event streams, S3 object bodies) can tear down their connection early
+
 ## 1.0.0
 
 ### Major Changes
