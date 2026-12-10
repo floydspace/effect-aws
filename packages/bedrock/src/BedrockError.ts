@@ -4,7 +4,7 @@
  * Adds a `bedrock` field to the metadata of every `AiError` reason that the
  * provider can produce, so the original Bedrock error details are typed.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  */
 
@@ -16,7 +16,7 @@
  * Each field is `null` when the error doesn't carry it, for example a network
  * failure that never reached Bedrock has no request ID or HTTP status.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category models
  */
@@ -38,7 +38,7 @@ export type BedrockErrorMetadata = {
 
 declare module "effect/ai/AiError" {
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface RateLimitErrorMetadata {
@@ -46,7 +46,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface QuotaExhaustedErrorMetadata {
@@ -54,7 +54,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface AuthenticationErrorMetadata {
@@ -62,7 +62,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ContentPolicyErrorMetadata {
@@ -70,7 +70,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface InvalidRequestErrorMetadata {
@@ -78,7 +78,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface InvalidResponseErrorMetadata {
@@ -86,7 +86,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface InternalProviderErrorMetadata {
@@ -94,7 +94,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface InvalidOutputErrorMetadata {
@@ -102,7 +102,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface StructuredOutputErrorMetadata {
@@ -110,7 +110,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface UnsupportedSchemaErrorMetadata {
@@ -118,7 +118,7 @@ declare module "effect/ai/AiError" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface UnknownErrorMetadata {

@@ -9,7 +9,7 @@
  * Request signing, credentials, retries and the event stream protocol are all
  * handled by the AWS SDK client behind `BedrockRuntimeService`.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  */
 import type {
@@ -50,7 +50,7 @@ import { annotateRequest, annotateResponse, annotateStreamResponse } from "./int
  * profile ID (`eu.anthropic.claude-sonnet-4-5-20250929-v1:0`), or the ARN of an
  * inference profile, provisioned throughput, imported model or prompt router.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category models
  */
@@ -77,7 +77,7 @@ export type Model = string;
  *
  * `guardrailConfig.streamProcessingMode` only applies to `streamText`.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category services
  */
@@ -86,14 +86,14 @@ export class Config extends Context.Service<Config, Config.Service>()(
 ) {}
 
 /**
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  */
 export declare namespace Config {
   /**
    * The Converse request fields that can be configured per model or per call.
    *
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    * @category models
    */
@@ -135,7 +135,7 @@ export declare namespace Config {
  * A Converse cache point. Bedrock caches the prompt content that precedes it
  * for reuse by later requests.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category provider options
  */
@@ -152,7 +152,7 @@ export type CachePoint = {
  * Bedrock options shared by every prompt message and every content part except
  * reasoning, which can't be cached.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category provider options
  */
@@ -170,7 +170,7 @@ export type CachePointOptions = {
  * Bedrock reasoning metadata that has to be sent back with reasoning content
  * in later turns so the model can verify it.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category provider options
  */
@@ -188,7 +188,7 @@ export type ReasoningMetadata = {
 /**
  * Bedrock-specific details attached to the `finish` part of a response.
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category provider metadata
  */
@@ -223,7 +223,7 @@ export type FinishMetadata = {
 
 declare module "effect/ai/Prompt" {
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface SystemMessageOptions extends ProviderOptions {
@@ -231,7 +231,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface UserMessageOptions extends ProviderOptions {
@@ -239,7 +239,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface AssistantMessageOptions extends ProviderOptions {
@@ -247,7 +247,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ToolMessageOptions extends ProviderOptions {
@@ -255,7 +255,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface TextPartOptions extends ProviderOptions {
@@ -263,7 +263,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ReasoningPartOptions extends ProviderOptions {
@@ -271,7 +271,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface FilePartOptions extends ProviderOptions {
@@ -288,7 +288,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ToolCallPartOptions extends ProviderOptions {
@@ -296,7 +296,7 @@ declare module "effect/ai/Prompt" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ToolResultPartOptions extends ProviderOptions {
@@ -306,7 +306,7 @@ declare module "effect/ai/Prompt" {
 
 declare module "effect/ai/Response" {
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ReasoningPartMetadata extends ProviderMetadata {
@@ -314,7 +314,7 @@ declare module "effect/ai/Response" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ReasoningDeltaPartMetadata extends ProviderMetadata {
@@ -322,7 +322,7 @@ declare module "effect/ai/Response" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface FinishPartMetadata extends ProviderMetadata {
@@ -330,7 +330,7 @@ declare module "effect/ai/Response" {
   }
 
   /**
-   * @since 0.1.0
+   * @since 1.0.0
    * @stability unstable
    */
   export interface ErrorPartMetadata extends ProviderMetadata {
@@ -413,7 +413,7 @@ const makeTextFormat = Effect.fnUntraced(function*(
  *
  * @see {@link layer} for creating a `LanguageModel.LanguageModel` layer directly
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category constructors
  */
@@ -433,7 +433,7 @@ export const model = (
  * configured with the usual `BedrockRuntimeService` layers (`defaultLayer`,
  * `layer(config)` or `baseLayer`).
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category constructors
  */
@@ -547,7 +547,7 @@ export const make = Effect.fnUntraced(function*({ config: providerConfig, model 
  * @see {@link make} for constructing the language model service effectfully
  * @see {@link model} for creating a model descriptor
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category layers
  */
@@ -580,7 +580,7 @@ export const layer = (options: {
  *
  * @see {@link Config} for the available configuration fields
  *
- * @since 0.1.0
+ * @since 1.0.0
  * @stability unstable
  * @category configuration
  */
