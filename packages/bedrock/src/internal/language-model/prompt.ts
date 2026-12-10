@@ -15,7 +15,7 @@ import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
 import * as Predicate from "effect/Predicate";
 import * as Result from "effect/Result";
-import type { CachePointOptions } from "../BedrockLanguageModel.js";
+import type { CachePointOptions } from "../../BedrockLanguageModel.js";
 import { invalidUserInput } from "../errors.js";
 
 const METHOD = "prepareMessages";
