@@ -25,11 +25,11 @@
     "organization": false
   },
   "devDependencies": {
-    "@effect/platform-node": "^4.0.0",
-    "@effect/platform-node-shared": "4.0.0",
+    "@effect/platform-node": "^4.0.6",
+    "@effect/platform-node-shared": "^4.0.6",
     "@types/aws-lambda": "^8.10.159",
     "@types/node": "ts5.4",
-    "effect": "^4.0.0",
+    "effect": "^4.0.6",
     "typescript": "^5.4.2"
   },
   "peerDependencies": {

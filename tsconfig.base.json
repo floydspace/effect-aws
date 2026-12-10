@@ -624,6 +624,15 @@
       "@effect-aws/client-kafkaconnect/test/*": [
         "./packages/client-kafkaconnect/test/*.js"
       ],
+      "@effect-aws/bedrock": [
+        "./packages/bedrock/src/index.js"
+      ],
+      "@effect-aws/bedrock/*": [
+        "./packages/bedrock/src/*.js"
+      ],
+      "@effect-aws/bedrock/test/*": [
+        "./packages/bedrock/test/*.js"
+      ],
       "@effect-aws/dynamodb": [
         "./packages/dynamodb/src/index.js"
       ],

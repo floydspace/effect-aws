@@ -28,7 +28,7 @@
     "@aws-sdk/middleware-logger": "^3.972.46",
     "@smithy/core": "^3.35.0",
     "@types/node": "ts5.4",
-    "effect": "^4.0.0",
+    "effect": "^4.0.6",
     "typescript": "^5.4.2"
   },
   "peerDependencies": {

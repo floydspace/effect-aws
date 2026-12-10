@@ -201,6 +201,9 @@
       "path": "packages/client-kafkaconnect"
     },
     {
+      "path": "packages/bedrock"
+    },
+    {
       "path": "packages/dynamodb"
     },
     {
