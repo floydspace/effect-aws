@@ -1,4 +1,9 @@
 /**
+ * @since 2.2.0
+ */
+export * as BatchProcessor from "./BatchProcessor.js";
+
+/**
  * @since 1.4.0
  */
 export * as LambdaHandler from "./LambdaHandler.js";

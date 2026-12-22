@@ -213,3 +213,75 @@ export const handler = LambdaHandler.streamFromHttpApi(
 ```
 
 Use `handle` for normal schema responses and `handleRaw` for streaming `HttpServerResponse` values. The Lambda must be invoked through a Lambda Function URL with response streaming enabled, for example `InvokeMode: RESPONSE_STREAM`. API Gateway HTTP API integrations do not support Lambda response streaming.
+
+### Batch Processing
+
+`BatchProcessor` handles partial failures when processing batches from Amazon SQS, Amazon Kinesis Data Streams, Amazon DynamoDB Streams, Amazon MSK and self-managed Apache Kafka. It is inspired by the [`@aws-lambda-powertools/batch`](https://docs.powertools.aws.dev/lambda/typescript/latest/features/batch) utility, implemented natively with Effect, so it does not depend on Powertools.
+
+Every record is processed with your record handler. Records whose handler fails, dies or throws are reported back as `batchItemFailures`, so Lambda retries only those records. When every record fails, all of them are reported (unless `throwOnFullBatchFailure` is set).
+
+Make a Lambda handler for your event source from a per-record handler:
+
+```ts
+import { BatchProcessor } from "@effect-aws/lambda"
+import { Effect } from "effect"
+
+export const handler = BatchProcessor.makeSQSHandler({
+  handler: (record) => Effect.logInfo(`Processing record: ${record.body}`)
+})
+```
+
+| Event source              | Handler constructor                         | Record              |
+| ------------------------- | ------------------------------------------- | ------------------- |
+| Amazon SQS                | `BatchProcessor.makeSQSHandler`             | `SQSRecord`         |
+| Amazon SQS FIFO | `BatchProcessor.makeSQSFifoHandler` | `SQSRecord` |
+| Amazon Kinesis Data Streams | `BatchProcessor.makeKinesisHandler`       | `KinesisStreamRecord` |
+| Amazon DynamoDB Streams   | `BatchProcessor.makeDynamoDBStreamHandler`  | `DynamoDBRecord`    |
+| Amazon MSK                | `BatchProcessor.makeMSKHandler`             | `MSKRecord`         |
+| Self-managed Apache Kafka | `BatchProcessor.makeSelfManagedKafkaHandler` | `SelfManagedKafkaRecord` |
+
+The record is inferred from the event source, and the handler receives the Lambda context as its second argument. Like `LambdaHandler.make`, the constructors accept a global `layer` (and `memoMap`) to provide the record handler's dependencies. The batch processor layer is merged into it internally:
+
+```ts
+export const handler = BatchProcessor.makeSQSHandler({
+  handler: (record) =>
+    Effect.gen(function* () {
+      const service = yield* FooService
+      yield* service.process(record.body)
+    }),
+  layer: FooServiceLive
+})
+```
+
+Kafka failures are reported as `{ partition: "<topic>-<partition>", offset }` identifiers, as required by Lambda for Kafka event sources.
+
+The returned handlers are typed with the response of their event source, so they are assignable to `SQSHandler`, `KinesisStreamHandler` and `DynamoDBStreamHandler`. The Kafka handlers return a `BatchProcessor.KafkaBatchResponse`.
+
+#### Options
+
+All the handler constructors (and `BatchProcessor.layer`) accept:
+
+- `concurrency` - how many records are processed at the same time, `"unbounded"` by default (for example `concurrency: 1` to process records one by one).
+- `throwOnFullBatchFailure` - when every record of a batch failed, fail the invocation with a `BatchProcessor.FullBatchFailureError` defect instead of reporting all the records as failed items. This keeps the Lambda `Errors` metric (and, for SQS, the backoff) working. Defaults to `false`.
+
+#### SQS FIFO queues
+
+On a FIFO queue, records must be processed in order. `BatchProcessor.makeSQSFifoHandler` processes the records one by one and, after the first failure, does not process the remaining records but reports them as failed together with it, so that the order of the messages is preserved. With `skipGroupOnError: true`, only the remaining records of the failed message group are skipped, and the other message groups keep being processed.
+
+```ts
+export const handler = BatchProcessor.makeSQSFifoHandler({
+  handler: (record) => Effect.logInfo(`Processing record: ${record.body}`),
+  skipGroupOnError: true
+})
+```
+
+For full control, compose it with `LambdaHandler.make` yourself. `BatchProcessor.handler` creates the event handler (also available data-first: `BatchProcessor.handler(event, recordHandler)`), `BatchProcessor.layer` provides the processor, and `BatchProcessor.makeHandler` is the generic constructor taking an explicit `BatchProcessor.EventType`:
+
+```ts
+import { BatchProcessor, LambdaHandler } from "@effect-aws/lambda"
+
+export const handler = LambdaHandler.make({
+  handler: BatchProcessor.handler(recordHandler),
+  layer: BatchProcessor.layer({ eventType: BatchProcessor.EventType.SQS })
+})
+```
