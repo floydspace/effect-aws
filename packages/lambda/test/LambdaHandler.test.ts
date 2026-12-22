@@ -63,6 +63,70 @@ describe("LambdaHandler", () => {
       expect(result).toBe("Not implemented");
     });
 
+    it("should rebuild the layer after a failed layer build", async () => {
+      const event: SNSEvent = { Records: [] };
+      const context = {} as LambdaContext;
+      const transientError = new Error("transient");
+
+      let builds = 0;
+
+      interface DbService {
+        ok: boolean;
+      }
+      const Db = Context.Service<DbService>("@services/Db");
+      const DbLive = Layer.effect(
+        Db,
+        Effect.suspend(() => {
+          builds += 1;
+          return builds === 1 ? Effect.fail(transientError) : Effect.succeed(Db.of({ ok: true }));
+        }),
+      );
+
+      const handler = LambdaHandler.make({
+        handler: () =>
+          Effect.gen(function*() {
+            const db = yield* Db;
+            return db.ok ? "ok" : "not ok";
+          }),
+        layer: DbLive,
+      });
+
+      await expect(handler(event, context)).rejects.toBe(transientError);
+      await expect(handler(event, context)).resolves.toBe("ok");
+      expect(builds).toBe(2);
+    });
+
+    it("should keep the runtime after a handler failure", async () => {
+      const event: SNSEvent = { Records: [] };
+      const context = {} as LambdaContext;
+      const handlerError = new Error("handler failed");
+
+      let builds = 0;
+      let shouldFail = true;
+
+      interface DbService {
+        ok: boolean;
+      }
+      const Db = Context.Service<DbService>("@services/Db");
+      const DbLive = Layer.effect(
+        Db,
+        Effect.suspend(() => {
+          builds += 1;
+          return Effect.succeed(Db.of({ ok: true }));
+        }),
+      );
+
+      const handler = LambdaHandler.make({
+        handler: () => Effect.suspend(() => (shouldFail ? Effect.fail(handlerError) : Effect.succeed("ok"))),
+        layer: DbLive,
+      });
+
+      await expect(handler(event, context)).rejects.toBe(handlerError);
+      shouldFail = false;
+      await expect(handler(event, context)).resolves.toBe("ok");
+      expect(builds).toBe(1);
+    });
+
     it("should gracefully shutdown the runtime", async () => {
       const event: SNSEvent = { Records: [] };
       const context = {} as LambdaContext;
