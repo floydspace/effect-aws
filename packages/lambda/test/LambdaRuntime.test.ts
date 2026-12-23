@@ -74,4 +74,19 @@ describe("LambdaRuntime.fromLayer", () => {
     await runtime.dispose();
     expect(counters.released).toBe(2);
   });
+
+  it("should not listen for termination signals when made with make", async () => {
+    const counters = { builds: 0, released: 0 };
+    const before = process.listenerCount("SIGTERM");
+
+    const runtime = LambdaRuntime.make(flakyLayer(0, counters));
+    expect(await runtime.runPromise(useDb)).toBe("ok");
+    expect(process.listenerCount("SIGTERM")).toBe(before);
+
+    LambdaRuntime.fromLayer(flakyLayer(0, counters));
+    expect(process.listenerCount("SIGTERM")).toBe(before + 1);
+
+    await runtime.dispose();
+    expect(counters.released).toBe(1);
+  });
 });
