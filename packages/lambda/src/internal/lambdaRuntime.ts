@@ -1,3 +1,4 @@
+import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -27,6 +28,28 @@ export const make = <R, E>(
   );
   const getRuntime = Effect.scoped(RcRef.get(runtimeRef));
   const disposeEffect = Scope.close(scope, Exit.void);
+
+  const signalHandler: NodeJS.SignalsListener = (signal) => {
+    Effect.runFork(
+      Effect.gen(function*() {
+        yield* Console.log(`[runtime] ${signal} received`);
+        yield* Console.log("[runtime] cleaning up");
+        yield* disposeEffect;
+        yield* Console.log("[runtime] exiting");
+        yield* Effect.sync(() => process.exit(0));
+      }),
+    );
+  };
+
+  process.on("SIGTERM", signalHandler);
+  process.on("SIGINT", signalHandler);
+  Effect.runSync(Scope.addFinalizer(
+    scope,
+    Effect.sync(() => {
+      process.off("SIGTERM", signalHandler);
+      process.off("SIGINT", signalHandler);
+    }),
+  ));
 
   // The effect runs on the managed runtime, so disposing it still interrupts running effects.
   // An abort of the outer run is forwarded to the inner one through `signal`.

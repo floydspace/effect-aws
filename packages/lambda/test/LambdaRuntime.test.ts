@@ -22,10 +22,10 @@ const flakyLayer = (failures: number, counters: { builds: number; released: numb
 
 const useDb = Effect.map(Effect.service(Db), () => "ok");
 
-describe("LambdaRuntime.fromLayer", () => {
+describe("LambdaRuntime.make", () => {
   it("should build the layer again after a failed build (runPromise)", async () => {
     const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
 
     await expect(runtime.runPromise(useDb)).rejects.toThrow("transient");
     expect(await runtime.runPromise(useDb)).toBe("ok");
@@ -35,7 +35,7 @@ describe("LambdaRuntime.fromLayer", () => {
 
   it("should build the layer again after a failed build (runPromiseExit)", async () => {
     const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
 
     expect(Exit.isFailure(await runtime.runPromiseExit(useDb))).toBe(true);
     expect(await runtime.runPromiseExit(useDb)).toEqual(Exit.succeed("ok"));
@@ -44,7 +44,7 @@ describe("LambdaRuntime.fromLayer", () => {
 
   it("should keep the runtime when only the effect fails", async () => {
     const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(0, counters));
+    const runtime = LambdaRuntime.make(flakyLayer(0, counters));
 
     await expect(runtime.runPromise(Effect.flatMap(Effect.service(Db), () => Effect.fail("boom")))).rejects.toThrow(
       "boom",
@@ -55,7 +55,7 @@ describe("LambdaRuntime.fromLayer", () => {
 
   it("should not build more than once per failure for concurrent runs", async () => {
     const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
 
     const results = await Promise.allSettled([runtime.runPromise(useDb), runtime.runPromise(useDb)]);
     expect(results.some((r) => r.status === "rejected")).toBe(true);
@@ -66,7 +66,7 @@ describe("LambdaRuntime.fromLayer", () => {
 
   it("should dispose the current runtime", async () => {
     const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
 
     await expect(runtime.runPromise(useDb)).rejects.toThrow("transient");
     await runtime.runPromise(useDb);
@@ -76,19 +76,19 @@ describe("LambdaRuntime.fromLayer", () => {
     expect(counters.released).toBe(2);
   });
 
-  it("should not listen for termination signals when made with make", async () => {
-    const counters = { builds: 0, released: 0 };
+  it("should listen for termination signals until disposed", async () => {
     const before = process.listenerCount("SIGTERM");
 
-    const runtime = LambdaRuntime.make(flakyLayer(0, counters));
-    expect(await runtime.runPromise(useDb)).toBe("ok");
-    expect(process.listenerCount("SIGTERM")).toBe(before);
-
-    LambdaRuntime.fromLayer(flakyLayer(0, counters));
+    const runtime = LambdaRuntime.make(flakyLayer(0, { builds: 0, released: 0 }));
     expect(process.listenerCount("SIGTERM")).toBe(before + 1);
+    expect(process.listenerCount("SIGINT")).toBeGreaterThan(0);
 
     await runtime.dispose();
-    expect(counters.released).toBe(1);
+    expect(process.listenerCount("SIGTERM")).toBe(before);
+  });
+
+  it("should keep fromLayer as an alias of make", () => {
+    expect(LambdaRuntime.fromLayer).toBe(LambdaRuntime.make);
   });
 
   it("should build the layer again after a failed build (runFork)", async () => {

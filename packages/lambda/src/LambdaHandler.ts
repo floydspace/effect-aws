@@ -136,7 +136,7 @@ export const make: {
       handlerOrOptions(event, context).pipe(Effect.runPromise as <E>(effect: Effect.Effect<A, E, R>) => Promise<A>);
   }
 
-  const runtime = LambdaRuntime.fromLayer(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
+  const runtime = LambdaRuntime.make(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
   return async (event, context) => {
     context.callbackWaitsForEmptyEventLoop = false;
     return handlerOrOptions.handler(event, context).pipe(runtime.runPromise);
@@ -190,7 +190,7 @@ export const stream: {
     );
   }
 
-  const runtime = LambdaRuntime.fromLayer(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
+  const runtime = LambdaRuntime.make(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
   return global.awslambda?.streamifyResponse(async (event, responseStream, context) => {
     context.callbackWaitsForEmptyEventLoop = false;
     return handlerOrOptions.handler(event, context).pipe(
@@ -432,7 +432,7 @@ export const streamFromHttpApi = <LA, LE>(
   options?: HttpApiOptions,
 ): Handler<LambdaHandler.Event, void> => {
   const WebHandlerLive = Layer.effect(WebHandler, makeWebHandler(layer, options));
-  const runtime = LambdaRuntime.fromLayer(WebHandlerLive, { memoMap: options?.memoMap });
+  const runtime = LambdaRuntime.make(WebHandlerLive, { memoMap: options?.memoMap });
 
   return global.awslambda?.streamifyResponse(async (event, responseStream, context) => {
     context.callbackWaitsForEmptyEventLoop = false;
