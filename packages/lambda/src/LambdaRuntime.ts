@@ -9,12 +9,23 @@ import * as internal from "./internal/lambdaRuntime.js";
 
 /**
  * The part of a `ManagedRuntime` a Lambda function needs: running effects and disposing the runtime.
+ * Disposing interrupts the running effects before the layer's resources are released.
  *
  * @since 2.3.0
  * @category models
  */
-export interface LambdaRuntime<in R, out E>
-  extends Pick<ManagedRuntime.ManagedRuntime<R, E>, "runPromise" | "runPromiseExit" | "dispose" | "disposeEffect">
+export interface LambdaRuntime<in R, out E> extends
+  Pick<
+    ManagedRuntime.ManagedRuntime<R, E>,
+    | "runFork"
+    | "runCallback"
+    | "runSyncExit"
+    | "runSync"
+    | "runPromiseExit"
+    | "runPromise"
+    | "dispose"
+    | "disposeEffect"
+  >
 {
   readonly [Symbol.asyncDispose]: () => Promise<void>;
 }

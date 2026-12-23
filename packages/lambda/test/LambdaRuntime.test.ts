@@ -2,6 +2,7 @@ import { LambdaRuntime } from "@effect-aws/lambda";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import { describe, expect, it } from "vitest";
 
@@ -88,5 +89,56 @@ describe("LambdaRuntime.fromLayer", () => {
 
     await runtime.dispose();
     expect(counters.released).toBe(1);
+  });
+
+  it("should build the layer again after a failed build (runFork)", async () => {
+    const counters = { builds: 0, released: 0 };
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
+
+    expect(Exit.isFailure(await Effect.runPromise(Fiber.await(runtime.runFork(useDb))))).toBe(true);
+    expect(await Effect.runPromise(Fiber.join(runtime.runFork(useDb)))).toBe("ok");
+    expect(counters.builds).toBe(2);
+  });
+
+  it("should build the layer again after a failed build (runCallback)", async () => {
+    const counters = { builds: 0, released: 0 };
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
+    const run = () => new Promise<Exit.Exit<string, unknown>>((onExit) => void runtime.runCallback(useDb, { onExit }));
+
+    expect(Exit.isFailure(await run())).toBe(true);
+    expect(await run()).toEqual(Exit.succeed("ok"));
+    expect(counters.builds).toBe(2);
+  });
+
+  it("should build the layer again after a failed build (runSyncExit and runSync)", () => {
+    const counters = { builds: 0, released: 0 };
+    const runtime = LambdaRuntime.make(flakyLayer(1, counters));
+
+    expect(Exit.isFailure(runtime.runSyncExit(useDb))).toBe(true);
+    expect(runtime.runSync(useDb)).toBe("ok");
+    expect(counters.builds).toBe(2);
+  });
+
+  it("should interrupt running effects before releasing the layer on dispose", async () => {
+    const events: Array<string> = [];
+    const layer = Layer.effect(
+      Db,
+      Effect.acquireRelease(Effect.succeed(Db.of({ ok: true })), () => Effect.sync(() => void events.push("released"))),
+    );
+    const runtime = LambdaRuntime.make(layer);
+    const started = Promise.withResolvers<void>();
+
+    const running = runtime.runPromise(
+      Effect.flatMap(Effect.service(Db), () =>
+        Effect.sync(() => started.resolve()).pipe(
+          Effect.andThen(Effect.never),
+          Effect.onInterrupt(() => Effect.sync(() => void events.push("interrupted"))),
+        )),
+    );
+    await started.promise;
+
+    await runtime.dispose();
+    await expect(running).rejects.toBeDefined();
+    expect(events).toEqual(["interrupted", "released"]);
   });
 });
