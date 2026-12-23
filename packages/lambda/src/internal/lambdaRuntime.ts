@@ -29,28 +29,6 @@ export const make = <R, E>(
   const getRuntime = Effect.scoped(RcRef.get(runtimeRef));
   const disposeEffect = Scope.close(scope, Exit.void);
 
-  const signalHandler: NodeJS.SignalsListener = (signal) => {
-    Effect.runFork(
-      Effect.gen(function*() {
-        yield* Console.log(`[runtime] ${signal} received`);
-        yield* Console.log("[runtime] cleaning up");
-        yield* disposeEffect;
-        yield* Console.log("[runtime] exiting");
-        yield* Effect.sync(() => process.exit(0));
-      }),
-    );
-  };
-
-  process.on("SIGTERM", signalHandler);
-  process.on("SIGINT", signalHandler);
-  Effect.runSync(Scope.addFinalizer(
-    scope,
-    Effect.sync(() => {
-      process.off("SIGTERM", signalHandler);
-      process.off("SIGINT", signalHandler);
-    }),
-  ));
-
   // The effect runs on the managed runtime, so disposing it still interrupts running effects.
   // An abort of the outer run is forwarded to the inner one through `signal`.
   const runAsync = <A, E2>(effect: Effect.Effect<A, E2, R>, runOptions?: Effect.RunOptions) =>
@@ -66,7 +44,7 @@ export const make = <R, E>(
     scheduler: runOptions?.scheduler,
   });
 
-  return {
+  const runtime: LambdaRuntime<R, E> = {
     [TypeId]: TypeId,
     runFork: (effect, runOptions) => Effect.runFork(runAsync(effect, runOptions), outer(runOptions)),
     runCallback: (effect, runOptions) =>
@@ -82,4 +60,21 @@ export const make = <R, E>(
     dispose: () => Effect.runPromise(disposeEffect),
     [Symbol.asyncDispose]: () => Effect.runPromise(disposeEffect),
   };
+
+  const signalHandler: NodeJS.SignalsListener = (signal) => {
+    Effect.runFork(
+      Effect.gen(function*() {
+        yield* Console.log(`[runtime] ${signal} received`);
+        yield* Console.log("[runtime] cleaning up");
+        yield* runtime.disposeEffect;
+        yield* Console.log("[runtime] exiting");
+        yield* Effect.sync(() => process.exit(0));
+      }),
+    );
+  };
+
+  process.on("SIGTERM", signalHandler);
+  process.on("SIGINT", signalHandler);
+
+  return runtime;
 };

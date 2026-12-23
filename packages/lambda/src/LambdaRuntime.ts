@@ -80,13 +80,10 @@ export const make: <R, E>(
 ) => LambdaRuntime<R, E> = internal.make;
 
 /**
- * Makes a runtime from a layer asynchronously, designed for AWS Lambda.
+ * Alias of {@link make}.
  *
  * @since 1.0.0
  * @category constructors
  * @deprecated Use {@link make} instead.
  */
-export const fromLayer: <R, E>(
-  layer: Layer.Layer<R, E>,
-  options?: { readonly memoMap?: Layer.MemoMap },
-) => LambdaRuntime<R, E> = make;
+export const fromLayer: typeof make = make;

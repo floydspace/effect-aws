@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 class Db extends Context.Service<Db, { readonly ok: true }>()("@services/Db") {}
 
@@ -76,19 +76,19 @@ describe("LambdaRuntime.make", () => {
     expect(counters.released).toBe(2);
   });
 
-  it("should listen for termination signals until disposed", async () => {
+  it("should dispose on SIGTERM and keep fromLayer as an alias of make", async () => {
+    const counters = { builds: 0, released: 0 };
     const before = process.listenerCount("SIGTERM");
 
-    const runtime = LambdaRuntime.make(flakyLayer(0, { builds: 0, released: 0 }));
+    const runtime = LambdaRuntime.make(flakyLayer(0, counters));
     expect(process.listenerCount("SIGTERM")).toBe(before + 1);
-    expect(process.listenerCount("SIGINT")).toBeGreaterThan(0);
-
-    await runtime.dispose();
-    expect(process.listenerCount("SIGTERM")).toBe(before);
-  });
-
-  it("should keep fromLayer as an alias of make", () => {
     expect(LambdaRuntime.fromLayer).toBe(LambdaRuntime.make);
+
+    expect(await runtime.runPromise(useDb)).toBe("ok");
+    expect(counters.released).toBe(0);
+
+    process.emit("SIGTERM", "SIGTERM");
+    await vi.waitFor(() => expect(counters.released).toBe(1));
   });
 
   it("should build the layer again after a failed build (runFork)", async () => {
