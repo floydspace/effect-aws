@@ -1,8 +1,7 @@
-import { LambdaHandler, LambdaRuntime } from "@effect-aws/lambda";
+import { LambdaHandler } from "@effect-aws/lambda";
 import type { LambdaContext } from "@effect-aws/lambda";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import { Writable } from "node:stream";
@@ -24,62 +23,21 @@ const flakyLayer = (failures: number, counters: { builds: number; released: numb
 
 const useDb = Effect.map(Effect.service(Db), () => "ok");
 
-describe("LambdaRuntime.fromLayer", () => {
-  it("should build the layer again after a failed build (runPromise)", async () => {
+describe("LambdaHandler rebuild after a failed build", () => {
+  it("should keep the runtime when only the handler fails", async () => {
     const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
+    let calls = 0;
+    const handler = LambdaHandler.make({
+      handler: () => Effect.flatMap(useDb, () => ++calls === 1 ? Effect.fail("boom") : Effect.succeed("ok")),
+      layer: flakyLayer(0, counters),
+    });
+    const context = {} as LambdaContext;
 
-    await expect(runtime.runPromise(useDb)).rejects.toThrow("transient");
-    expect(await runtime.runPromise(useDb)).toBe("ok");
-    expect(await runtime.runPromise(useDb)).toBe("ok");
-    expect(counters.builds).toBe(2);
-  });
-
-  it("should build the layer again after a failed build (runPromiseExit)", async () => {
-    const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
-
-    expect(Exit.isFailure(await runtime.runPromiseExit(useDb))).toBe(true);
-    expect(await runtime.runPromiseExit(useDb)).toEqual(Exit.succeed("ok"));
-    expect(counters.builds).toBe(2);
-  });
-
-  it("should keep the runtime when only the effect fails", async () => {
-    const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(0, counters));
-
-    await expect(runtime.runPromise(Effect.flatMap(Effect.service(Db), () => Effect.fail("boom")))).rejects.toThrow(
-      "boom",
-    );
-    expect(await runtime.runPromise(useDb)).toBe("ok");
+    await expect(handler({}, context)).rejects.toThrow("boom");
+    expect(await handler({}, context)).toBe("ok");
     expect(counters.builds).toBe(1);
   });
 
-  it("should not build more than once per failure for concurrent runs", async () => {
-    const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
-
-    const results = await Promise.allSettled([runtime.runPromise(useDb), runtime.runPromise(useDb)]);
-    expect(results.some((r) => r.status === "rejected")).toBe(true);
-
-    expect(await runtime.runPromise(useDb)).toBe("ok");
-    expect(counters.builds).toBe(2);
-  });
-
-  it("should dispose the current runtime", async () => {
-    const counters = { builds: 0, released: 0 };
-    const runtime = LambdaRuntime.fromLayer(flakyLayer(1, counters));
-
-    await expect(runtime.runPromise(useDb)).rejects.toThrow("transient");
-    await runtime.runPromise(useDb);
-    expect(counters.released).toBe(1);
-
-    await runtime.dispose();
-    expect(counters.released).toBe(2);
-  });
-});
-
-describe("LambdaHandler concurrency and streaming", () => {
   it("should not build more than once per failure for concurrent invocations", async () => {
     const counters = { builds: 0, released: 0 };
     const handler = LambdaHandler.make({ handler: () => useDb, layer: flakyLayer(1, counters) });

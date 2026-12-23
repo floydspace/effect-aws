@@ -14,10 +14,10 @@ import type * as Scope from "effect/Scope";
 import { Readable } from "node:stream";
 import { getEventSource } from "./internal/index.js";
 import * as internal from "./internal/lambdaHandler.js";
+import { makeRunPromise } from "./internal/runtime.js";
 import { pipeline, pipeTo } from "./internal/stream.js";
 import type { EventSource, ResponseValues } from "./internal/types.js";
 import { encodeBase64, isContentEncodingBinary, isContentTypeBinary } from "./internal/utils.js";
-import * as LambdaRuntime from "./LambdaRuntime.js";
 import type {
   ALBEvent,
   ALBResult,
@@ -136,10 +136,10 @@ export const make: {
       handlerOrOptions(event, context).pipe(Effect.runPromise as <E>(effect: Effect.Effect<A, E, R>) => Promise<A>);
   }
 
-  const runtime = LambdaRuntime.fromLayer(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
+  const runPromise = makeRunPromise(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
   return async (event, context) => {
     context.callbackWaitsForEmptyEventLoop = false;
-    return handlerOrOptions.handler(event, context).pipe(runtime.runPromise);
+    return handlerOrOptions.handler(event, context).pipe(runPromise);
   };
 };
 
@@ -190,12 +190,12 @@ export const stream: {
     );
   }
 
-  const runtime = LambdaRuntime.fromLayer(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
+  const runPromise = makeRunPromise(handlerOrOptions.layer, { memoMap: handlerOrOptions.memoMap });
   return global.awslambda?.streamifyResponse(async (event, responseStream, context) => {
     context.callbackWaitsForEmptyEventLoop = false;
     return handlerOrOptions.handler(event, context).pipe(
       pipeTo(responseStream, { end: true }),
-      runtime.runPromise,
+      runPromise,
     );
   });
 };
@@ -432,10 +432,10 @@ export const streamFromHttpApi = <LA, LE>(
   options?: HttpApiOptions,
 ): Handler<LambdaHandler.Event, void> => {
   const WebHandlerLive = Layer.effect(WebHandler, makeWebHandler(layer, options));
-  const runtime = LambdaRuntime.fromLayer(WebHandlerLive, { memoMap: options?.memoMap });
+  const runPromise = makeRunPromise(WebHandlerLive, { memoMap: options?.memoMap });
 
   return global.awslambda?.streamifyResponse(async (event, responseStream, context) => {
     context.callbackWaitsForEmptyEventLoop = false;
-    return httpApiStreamHandler(event, responseStream, context).pipe(runtime.runPromise);
+    return httpApiStreamHandler(event, responseStream, context).pipe(runPromise);
   });
 };

@@ -2,8 +2,8 @@
  * @since 1.0.0
  */
 import type * as Layer from "effect/Layer";
-import type * as ManagedRuntime from "effect/ManagedRuntime";
-import { disposeOnTermination, makeRuntime } from "./internal/runtime.js";
+import * as ManagedRuntime from "effect/ManagedRuntime";
+import { disposeOnTermination } from "./internal/runtime.js";
 
 /**
  * Makes a managed runtime from a layer asynchronously, designed for AWS Lambda.
@@ -28,9 +28,9 @@ export const fromLayer = <R, E>(
   layer: Layer.Layer<R, E>,
   options?: { readonly memoMap?: Layer.MemoMap },
 ): ManagedRuntime.ManagedRuntime<R, E> => {
-  const runtime = makeRuntime(layer, options);
+  const rt = ManagedRuntime.make(layer, options);
 
-  disposeOnTermination(runtime.disposeEffect);
+  disposeOnTermination(() => rt.disposeEffect);
 
-  return runtime;
+  return rt;
 };
