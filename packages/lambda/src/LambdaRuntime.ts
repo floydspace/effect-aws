@@ -54,7 +54,7 @@ export const fromLayer = <R, E>(
     return exit;
   };
 
-  const disposeEffect = Effect.suspend(() => {
+  const disposeEffect: Effect.Effect<void> = Effect.suspend(() => {
     holder.markDisposed();
     return holder.current().disposeEffect;
   });
