@@ -20,6 +20,15 @@ const flakyLayer = (failures: number, counters: { builds: number; released: numb
     }),
   );
 
+// `Promise.withResolvers` is not available on Node 20.
+const deferred = () => {
+  let resolve!: () => void;
+  const promise = new Promise<void>((res) => {
+    resolve = res;
+  });
+  return { promise, resolve };
+};
+
 const useDb = Effect.map(Effect.service(Db), () => "ok");
 
 describe("LambdaRuntime.make", () => {
@@ -126,7 +135,7 @@ describe("LambdaRuntime.make", () => {
       Effect.acquireRelease(Effect.succeed(Db.of({ ok: true })), () => Effect.sync(() => void events.push("released"))),
     );
     const runtime = LambdaRuntime.make(layer);
-    const started = Promise.withResolvers<void>();
+    const started = deferred();
 
     const running = runtime.runPromise(
       Effect.flatMap(Effect.service(Db), () =>
@@ -143,8 +152,8 @@ describe("LambdaRuntime.make", () => {
   });
 
   it("should interrupt the running effect when the signal is aborted", async () => {
-    const interrupted = Promise.withResolvers<void>();
-    const started = Promise.withResolvers<void>();
+    const interrupted = deferred();
+    const started = deferred();
     const runtime = LambdaRuntime.make(flakyLayer(0, { builds: 0, released: 0 }));
     const controller = new AbortController();
 
