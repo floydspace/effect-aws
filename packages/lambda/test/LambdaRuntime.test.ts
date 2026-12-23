@@ -161,4 +161,12 @@ describe("LambdaRuntime.fromLayer", () => {
     await interrupted.promise;
     await expect(running).rejects.toBeDefined();
   });
+
+  it("should be branded as a LambdaRuntime", () => {
+    const runtime = LambdaRuntime.make(flakyLayer(0, { builds: 0, released: 0 }));
+
+    expect(LambdaRuntime.isLambdaRuntime(runtime)).toBe(true);
+    expect(LambdaRuntime.isLambdaRuntime({ runPromise: () => Promise.resolve() })).toBe(false);
+    expect(LambdaRuntime.isLambdaRuntime(undefined)).toBe(false);
+  });
 });

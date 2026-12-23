@@ -8,6 +8,9 @@ import * as Scope from "effect/Scope";
 import type { LambdaRuntime } from "../LambdaRuntime.js";
 
 /** @internal */
+export const TypeId = Symbol.for("@effect-aws/lambda/LambdaRuntime");
+
+/** @internal */
 export const make = <R, E>(
   layer: Layer.Layer<R, E>,
   options?: { readonly memoMap?: Layer.MemoMap },
@@ -41,6 +44,7 @@ export const make = <R, E>(
   });
 
   return {
+    [TypeId]: TypeId,
     runFork: (effect, runOptions) => Effect.runFork(runAsync(effect, runOptions), outer(runOptions)),
     runCallback: (effect, runOptions) =>
       Effect.runCallback(

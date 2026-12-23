@@ -8,6 +8,18 @@ import type * as ManagedRuntime from "effect/ManagedRuntime";
 import * as internal from "./internal/lambdaRuntime.js";
 
 /**
+ * @since 2.3.0
+ * @category symbols
+ */
+export const TypeId: typeof internal.TypeId = internal.TypeId;
+
+/**
+ * @since 2.3.0
+ * @category symbols
+ */
+export type TypeId = typeof TypeId;
+
+/**
  * The part of a `ManagedRuntime` a Lambda function needs: running effects and disposing the runtime.
  * Disposing interrupts the running effects before the layer's resources are released.
  *
@@ -25,10 +37,20 @@ export interface LambdaRuntime<in R, out E> extends
     | "runPromise"
     | "dispose"
     | "disposeEffect"
+    | typeof Symbol.asyncDispose
   >
 {
-  readonly [Symbol.asyncDispose]: () => Promise<void>;
+  readonly [TypeId]: TypeId;
 }
+
+/**
+ * Checks whether a value is a `LambdaRuntime`.
+ *
+ * @since 2.3.0
+ * @category guards
+ */
+export const isLambdaRuntime = (input: unknown): input is LambdaRuntime<unknown, unknown> =>
+  typeof input === "object" && input !== null && TypeId in input;
 
 /**
  * Makes a `LambdaRuntime` from a layer.
