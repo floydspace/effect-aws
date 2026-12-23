@@ -141,4 +141,24 @@ describe("LambdaRuntime.fromLayer", () => {
     await expect(running).rejects.toBeDefined();
     expect(events).toEqual(["interrupted", "released"]);
   });
+
+  it("should interrupt the running effect when the signal is aborted", async () => {
+    const interrupted = Promise.withResolvers<void>();
+    const started = Promise.withResolvers<void>();
+    const runtime = LambdaRuntime.make(flakyLayer(0, { builds: 0, released: 0 }));
+    const controller = new AbortController();
+
+    const running = runtime.runPromise(
+      Effect.sync(() => started.resolve()).pipe(
+        Effect.andThen(Effect.never),
+        Effect.onInterrupt(() => Effect.sync(() => interrupted.resolve())),
+      ),
+      { signal: controller.signal },
+    );
+    await started.promise;
+    controller.abort();
+
+    await interrupted.promise;
+    await expect(running).rejects.toBeDefined();
+  });
 });

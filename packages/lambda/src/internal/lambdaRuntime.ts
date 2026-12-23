@@ -1,8 +1,8 @@
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import * as Fiber from "effect/Fiber";
-import * as Layer from "effect/Layer";
+import type * as Layer from "effect/Layer";
+import * as ManagedRuntime from "effect/ManagedRuntime";
 import * as RcRef from "effect/RcRef";
 import * as Scope from "effect/Scope";
 import type { LambdaRuntime } from "../LambdaRuntime.js";
@@ -12,41 +12,45 @@ export const make = <R, E>(
   layer: Layer.Layer<R, E>,
   options?: { readonly memoMap?: Layer.MemoMap },
 ): LambdaRuntime<R, E> => {
-  const memoMap = options?.memoMap ?? Layer.makeMemoMapUnsafe();
-  const scope = Scope.makeUnsafe("sequential");
-  const contextRef = Effect.runSync(
+  const scope = Scope.makeUnsafe();
+  const runtimeRef = Effect.runSync(
     RcRef.make({
-      acquire: Effect.flatMap(Effect.scope, (layerScope) => Layer.buildWithMemoMap(layer, memoMap, layerScope)),
+      acquire: Effect.acquireRelease(
+        Effect.sync(() => ManagedRuntime.make(layer, options)),
+        (runtime) => Effect.promise(() => runtime.dispose()),
+      ).pipe(Effect.tap((runtime) => runtime.contextEffect)),
       idleTimeToLive: Duration.infinity,
     }).pipe(Scope.provide(scope)),
   );
-  // Forked after the context so it is closed first: running effects are interrupted before the layer is released.
-  const fiberScope = Scope.forkUnsafe(scope, "parallel");
-
-  const provide = <A, E2>(effect: Effect.Effect<A, E2, R>) =>
-    Effect.flatMap(
-      Effect.scoped(RcRef.get(contextRef)),
-      (context) => Effect.provideContext(effect, context),
-    );
-
-  const trackFibers = <O extends Effect.RunOptions>(runOptions?: O): O =>
-    ({
-      ...runOptions,
-      onFiberStart: (fiber: Fiber.Fiber<unknown, unknown>) => {
-        Fiber.runIn(fiber, fiberScope);
-        runOptions?.onFiberStart?.(fiber);
-      },
-    }) as O;
-
+  const getRuntime = Effect.scoped(RcRef.get(runtimeRef));
   const disposeEffect = Scope.close(scope, Exit.void);
 
+  // The effect runs on the managed runtime, so disposing it still interrupts running effects.
+  // An abort of the outer run is forwarded to the inner one through `signal`.
+  const runAsync = <A, E2>(effect: Effect.Effect<A, E2, R>, runOptions?: Effect.RunOptions) =>
+    Effect.flatMap(
+      getRuntime,
+      (runtime) =>
+        Effect.flatten(Effect.promise((signal) => runtime.runPromiseExit(effect, { ...runOptions, signal }))),
+    );
+  const runSyncExit = <A, E2>(effect: Effect.Effect<A, E2, R>) =>
+    Effect.flatMap(getRuntime, (runtime) => Effect.flatten(Effect.sync(() => runtime.runSyncExit(effect))));
+  const outer = (runOptions?: Effect.RunOptions): Effect.RunOptions => ({
+    signal: runOptions?.signal,
+    scheduler: runOptions?.scheduler,
+  });
+
   return {
-    runFork: (effect, runOptions) => Effect.runFork(provide(effect), trackFibers(runOptions)),
-    runCallback: (effect, runOptions) => Effect.runCallback(provide(effect), trackFibers(runOptions)),
-    runSyncExit: (effect) => Effect.runSyncExit(provide(effect)),
-    runSync: (effect) => Effect.runSync(provide(effect)),
-    runPromiseExit: (effect, runOptions) => Effect.runPromiseExit(provide(effect), trackFibers(runOptions)),
-    runPromise: (effect, runOptions) => Effect.runPromise(provide(effect), trackFibers(runOptions)),
+    runFork: (effect, runOptions) => Effect.runFork(runAsync(effect, runOptions), outer(runOptions)),
+    runCallback: (effect, runOptions) =>
+      Effect.runCallback(
+        runAsync(effect, runOptions),
+        runOptions && { ...outer(runOptions), onExit: runOptions.onExit },
+      ),
+    runSyncExit: (effect) => Effect.runSyncExit(runSyncExit(effect)),
+    runSync: (effect) => Effect.runSync(runSyncExit(effect)),
+    runPromiseExit: (effect, runOptions) => Effect.runPromiseExit(runAsync(effect, runOptions), outer(runOptions)),
+    runPromise: (effect, runOptions) => Effect.runPromise(runAsync(effect, runOptions), outer(runOptions)),
     disposeEffect,
     dispose: () => Effect.runPromise(disposeEffect),
     [Symbol.asyncDispose]: () => Effect.runPromise(disposeEffect),
