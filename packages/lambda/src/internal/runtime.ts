@@ -1,16 +1,21 @@
 import * as Console from "effect/Console";
+import type * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
-import type * as Layer from "effect/Layer";
-import * as ManagedRuntime from "effect/ManagedRuntime";
+import * as Exit from "effect/Exit";
+import * as Layer from "effect/Layer";
+import type * as ManagedRuntime from "effect/ManagedRuntime";
+import * as RcRef from "effect/RcRef";
+import * as Scope from "effect/Scope";
 
 /** @internal */
-export const disposeOnTermination = (disposeEffect: () => Effect.Effect<void>): void => {
+export const disposeOnTermination = (disposeEffect: Effect.Effect<void>): void => {
   const signalHandler: NodeJS.SignalsListener = (signal) => {
     Effect.runFork(
       Effect.gen(function*() {
         yield* Console.log(`[runtime] ${signal} received`);
         yield* Console.log("[runtime] cleaning up");
-        yield* disposeEffect();
+        yield* disposeEffect;
         yield* Console.log("[runtime] exiting");
         yield* Effect.sync(() => process.exit(0));
       }),
@@ -21,68 +26,50 @@ export const disposeOnTermination = (disposeEffect: () => Effect.Effect<void>): 
   process.on("SIGINT", signalHandler);
 };
 
-/** @internal */
-export interface RuntimeHolder<R, E> {
-  readonly current: () => ManagedRuntime.ManagedRuntime<R, E>;
-  readonly rebuildIfFailed: (failed: ManagedRuntime.ManagedRuntime<R, E>) => Promise<void>;
-  readonly markDisposed: () => void;
-}
-
 /**
- * Keeps the active `ManagedRuntime` for a layer. A `ManagedRuntime` keeps a failed build, so a transient
- * failure during a cold start would fail every later invocation of the container. `rebuildIfFailed` replaces
- * a runtime whose build failed and disposes it, which also evicts the failure from a shared `memoMap`.
+ * A `ManagedRuntime` whose layer is built through an `RcRef`: the built context is kept while the container is
+ * warm, but a failed build is not remembered, so the next run builds the layer again. (`ManagedRuntime.make`
+ * caches a failed build for its whole lifetime.)
  *
  * @internal
  */
-export const makeRuntimeHolder = <R, E>(
+export const makeRuntime = <R, E>(
   layer: Layer.Layer<R, E>,
   options?: { readonly memoMap?: Layer.MemoMap },
-): RuntimeHolder<R, E> => {
-  let runtime = ManagedRuntime.make(layer, options);
-  let disposed = false;
+): ManagedRuntime.ManagedRuntime<R, E> => {
+  const memoMap = options?.memoMap ?? Layer.makeMemoMapUnsafe();
+  const scope = Scope.makeUnsafe();
 
-  return {
-    current: () => runtime,
-    markDisposed: () => {
-      disposed = true;
-    },
-    rebuildIfFailed: async (failed) => {
-      if (disposed || failed !== runtime) {
-        return;
-      }
-      const built = await failed.context().then(() => true, () => false);
-      // Re-check after the await: another invocation may have replaced the runtime or it may have been disposed.
-      if (built || disposed || failed !== runtime) {
-        return;
-      }
-      runtime = ManagedRuntime.make(layer, options);
-      // The build error is what the caller needs to see, not a failure to clean up the failed runtime.
-      await failed.dispose().catch(() => undefined);
-    },
-  };
-};
+  const contextRef = Effect.runSync(
+    RcRef.make({
+      acquire: Effect.flatMap(Effect.scope, (scope) => Layer.buildWithMemoMap(layer, memoMap, scope)),
+      idleTimeToLive: Duration.infinity,
+    }).pipe(Scope.provide(scope)),
+  );
 
-/**
- * Runs effects on a runtime built from `layer` on first use and kept while the container is warm.
- * A runtime whose build failed is replaced, so the next invocation builds the layer again.
- *
- * @internal
- */
-export const makeRunPromise = <R, E>(
-  layer: Layer.Layer<R, E>,
-  options?: { readonly memoMap?: Layer.MemoMap },
-): <A, E2>(effect: Effect.Effect<A, E2, R>) => Promise<A> => {
-  const holder = makeRuntimeHolder(layer, options);
-  disposeOnTermination(() => Effect.suspend(() => holder.current().disposeEffect));
+  const contextEffect = Effect.scoped(RcRef.get(contextRef)).pipe(
+    Effect.tap((context) => Effect.sync(() => void (runtime.cachedContext = context))),
+  );
+  const provide = <A, E2>(effect: Effect.Effect<A, E2, R>) =>
+    Effect.flatMap(contextEffect, (context) => Effect.provideContext(effect, context));
 
-  return async (effect) => {
-    const active = holder.current();
-    try {
-      return await active.runPromise(effect);
-    } catch (error) {
-      await holder.rebuildIfFailed(active);
-      throw error;
-    }
-  };
+  const runtime = {
+    "~effect/ManagedRuntime": "~effect/ManagedRuntime",
+    memoMap,
+    scope,
+    contextEffect,
+    cachedContext: undefined as Context.Context<R> | undefined,
+    context: () => Effect.runPromise(contextEffect),
+    disposeEffect: Scope.close(scope, Exit.void),
+    dispose: () => Effect.runPromise(Scope.close(scope, Exit.void)),
+    [Symbol.asyncDispose]: () => Effect.runPromise(Scope.close(scope, Exit.void)),
+    runFork: (effect, runOptions) => Effect.runFork(provide(effect), runOptions),
+    runCallback: (effect, runOptions) => Effect.runCallback(provide(effect), runOptions),
+    runSyncExit: (effect) => Effect.runSyncExit(provide(effect)),
+    runSync: (effect) => Effect.runSync(provide(effect)),
+    runPromiseExit: (effect, runOptions) => Effect.runPromiseExit(provide(effect), runOptions),
+    runPromise: (effect, runOptions) => Effect.runPromise(provide(effect), runOptions),
+  } as ManagedRuntime.ManagedRuntime<R, E>;
+
+  return runtime;
 };
