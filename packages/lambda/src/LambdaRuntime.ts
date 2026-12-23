@@ -62,14 +62,14 @@ export const fromLayer = <R, E>(
   layer: Layer.Layer<R, E>,
   options?: { readonly memoMap?: Layer.MemoMap },
 ): LambdaRuntime<R, E> => {
-  const runtime = make(layer, options);
+  const rt = make(layer, options);
 
   const signalHandler: NodeJS.SignalsListener = (signal) => {
     Effect.runFork(
       Effect.gen(function*() {
         yield* Console.log(`[runtime] ${signal} received`);
         yield* Console.log("[runtime] cleaning up");
-        yield* runtime.disposeEffect;
+        yield* rt.disposeEffect;
         yield* Console.log("[runtime] exiting");
         yield* Effect.sync(() => process.exit(0));
       }),
@@ -79,5 +79,5 @@ export const fromLayer = <R, E>(
   process.on("SIGTERM", signalHandler);
   process.on("SIGINT", signalHandler);
 
-  return runtime;
+  return rt;
 };
