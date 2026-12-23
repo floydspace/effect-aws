@@ -85,6 +85,19 @@ describe("LambdaRuntime.make", () => {
     expect(counters.released).toBe(2);
   });
 
+  it("should listen for termination signals until disposed", async () => {
+    const before = process.listenerCount("SIGTERM");
+    const beforeInt = process.listenerCount("SIGINT");
+
+    const runtime = LambdaRuntime.make(flakyLayer(0, { builds: 0, released: 0 }));
+    expect(process.listenerCount("SIGTERM")).toBe(before + 1);
+    expect(process.listenerCount("SIGINT")).toBe(beforeInt + 1);
+
+    await runtime.dispose();
+    expect(process.listenerCount("SIGTERM")).toBe(before);
+    expect(process.listenerCount("SIGINT")).toBe(beforeInt);
+  });
+
   it("should dispose on SIGTERM and keep fromLayer as an alias of make", async () => {
     const counters = { builds: 0, released: 0 };
     const before = process.listenerCount("SIGTERM");

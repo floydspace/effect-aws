@@ -75,6 +75,13 @@ export const make = <R, E>(
 
   process.on("SIGTERM", signalHandler);
   process.on("SIGINT", signalHandler);
+  Effect.runSync(Scope.addFinalizer(
+    scope,
+    Effect.sync(() => {
+      process.off("SIGTERM", signalHandler);
+      process.off("SIGINT", signalHandler);
+    }),
+  ));
 
   return runtime;
 };
