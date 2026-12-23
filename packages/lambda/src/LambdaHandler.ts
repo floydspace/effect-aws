@@ -4,13 +4,10 @@
 import type * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import { compose } from "effect/Function";
-import type { HttpServerRequest } from "effect/http";
-import { HttpEffect, HttpMiddleware, HttpRouter } from "effect/http";
+import type { HttpMiddleware, HttpRouter } from "effect/http";
 import * as Layer from "effect/Layer";
 import type * as PlatformError from "effect/PlatformError";
 import * as Predicate from "effect/Predicate";
-import type * as Scope from "effect/Scope";
 import { Readable } from "node:stream";
 import { getEventSource } from "./internal/index.js";
 import * as internal from "./internal/lambdaHandler.js";
@@ -261,26 +258,7 @@ const responseHeaders = (res: Response) => {
 export const makeWebHandler = <LA, LE>(
   httpRouter: Layer.Layer<LA, LE, HttpRouter.HttpRouter>,
   options?: HttpApiOptions,
-) =>
-  Effect.gen(function*() {
-    // Built here so a failed build fails this effect instead of every request. Not via `HttpRouter.toHttpEffect`,
-    // which builds in a fork of the memo map, so its layers wouldn't be shared through `options.memoMap`.
-    const services = yield* Effect.context<never>();
-    const router = yield* Layer.buildWithMemoMap(
-      Layer.provideMerge(httpRouter, HttpRouter.layer),
-      options?.memoMap ?? Layer.CurrentMemoMap.forkOrCreate(services),
-      yield* Effect.scope,
-    ).pipe(Effect.map(Context.get(HttpRouter.HttpRouter)));
-    const httpEffect = router.asHttpEffect();
-    const middleware = options?.middleware
-      ? compose(options.middleware, HttpMiddleware.logger)
-      : HttpMiddleware.logger;
-    return HttpEffect.toWebHandlerWith<
-      never,
-      Scope.Scope | HttpServerRequest.HttpServerRequest,
-      LambdaHandler.Event | LambdaContext
-    >(services)(httpEffect, middleware);
-  });
+) => internal.toWebHandler(httpRouter, options);
 
 /**
  * Construct an `EffectHandler` from an `HttpApi` instance.
