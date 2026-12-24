@@ -64,6 +64,9 @@ import {
   DescribeAccountLimitsCommand,
   type DescribeAccountLimitsCommandInput,
   type DescribeAccountLimitsCommandOutput,
+  DescribeAccountSettingsCommand,
+  type DescribeAccountSettingsCommandInput,
+  type DescribeAccountSettingsCommandOutput,
   DescribeAdjustmentTypesCommand,
   type DescribeAdjustmentTypesCommandInput,
   type DescribeAdjustmentTypesCommandOutput,
@@ -170,6 +173,9 @@ import {
   paginateDescribeTags,
   paginateDescribeTrafficSources,
   paginateDescribeWarmPool,
+  PutAccountSettingCommand,
+  type PutAccountSettingCommandInput,
+  type PutAccountSettingCommandOutput,
   PutLifecycleHookCommand,
   type PutLifecycleHookCommandInput,
   type PutLifecycleHookCommandOutput,
@@ -264,6 +270,7 @@ const commands = {
   DeleteTagsCommand,
   DeleteWarmPoolCommand,
   DescribeAccountLimitsCommand,
+  DescribeAccountSettingsCommand,
   DescribeAdjustmentTypesCommand,
   DescribeAutoScalingGroupsCommand,
   DescribeAutoScalingInstancesCommand,
@@ -295,6 +302,7 @@ const commands = {
   ExitStandbyCommand,
   GetPredictiveScalingForecastCommand,
   LaunchInstancesCommand,
+  PutAccountSettingCommand,
   PutLifecycleHookCommand,
   PutNotificationConfigurationCommand,
   PutScalingPolicyCommand,
@@ -586,6 +594,17 @@ export interface AutoScalingService$ {
   ): Effect.Effect<
     DescribeAccountLimitsCommandOutput,
     Cause.TimeoutError | SdkError | ResourceContentionFaultError
+  >;
+
+  /**
+   * @see {@link DescribeAccountSettingsCommand}
+   */
+  describeAccountSettings(
+    args: DescribeAccountSettingsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeAccountSettingsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidNextTokenError
   >;
 
   /**
@@ -1035,6 +1054,17 @@ export interface AutoScalingService$ {
     | IdempotentCallInProgressFaultError
     | IdempotentParameterMismatchError
     | ResourceContentionFaultError
+  >;
+
+  /**
+   * @see {@link PutAccountSettingCommand}
+   */
+  putAccountSetting(
+    args: PutAccountSettingCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutAccountSettingCommandOutput,
+    Cause.TimeoutError | SdkError
   >;
 
   /**

@@ -221,6 +221,9 @@ import {
   paginateDescribeUpdateActions,
   paginateDescribeUserGroups,
   paginateDescribeUsers,
+  PrepareMigrationCommand,
+  type PrepareMigrationCommandInput,
+  type PrepareMigrationCommandOutput,
   PurchaseReservedCacheNodesOfferingCommand,
   type PurchaseReservedCacheNodesOfferingCommandInput,
   type PurchaseReservedCacheNodesOfferingCommandOutput,
@@ -242,6 +245,9 @@ import {
   StartMigrationCommand,
   type StartMigrationCommandInput,
   type StartMigrationCommandOutput,
+  StopMigrationCommand,
+  type StopMigrationCommandInput,
+  type StopMigrationCommandOutput,
   TestFailoverCommand,
   type TestFailoverCommandInput,
   type TestFailoverCommandOutput,
@@ -407,6 +413,7 @@ const commands = {
   ModifyServerlessCacheCommand,
   ModifyUserCommand,
   ModifyUserGroupCommand,
+  PrepareMigrationCommand,
   PurchaseReservedCacheNodesOfferingCommand,
   RebalanceSlotsInGlobalReplicationGroupCommand,
   RebootCacheClusterCommand,
@@ -414,6 +421,7 @@ const commands = {
   ResetCacheParameterGroupCommand,
   RevokeCacheSecurityGroupIngressCommand,
   StartMigrationCommand,
+  StopMigrationCommand,
   TestFailoverCommand,
   TestMigrationCommand,
 };
@@ -524,9 +532,14 @@ export interface ElastiCacheService$ {
     CompleteMigrationCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | InvalidCacheClusterStateFaultError
+    | InvalidParameterCombinationError
+    | InvalidParameterValueError
     | InvalidReplicationGroupStateFaultError
+    | InvalidServerlessCacheStateFaultError
     | ReplicationGroupNotFoundFaultError
     | ReplicationGroupNotUnderMigrationFaultError
+    | ServerlessCacheNotFoundFaultError
   >;
 
   /**
@@ -1806,6 +1819,21 @@ export interface ElastiCacheService$ {
   >;
 
   /**
+   * @see {@link PrepareMigrationCommand}
+   */
+  prepareMigration(
+    args: PrepareMigrationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PrepareMigrationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | InvalidServerlessCacheStateFaultError
+    | ServerlessCacheNotFoundFaultError
+  >;
+
+  /**
    * @see {@link PurchaseReservedCacheNodesOfferingCommand}
    */
   purchaseReservedCacheNodesOffering(
@@ -1923,10 +1951,29 @@ export interface ElastiCacheService$ {
     StartMigrationCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | InvalidCacheClusterStateFaultError
+    | InvalidParameterCombinationError
     | InvalidParameterValueError
     | InvalidReplicationGroupStateFaultError
+    | InvalidServerlessCacheStateFaultError
     | ReplicationGroupAlreadyUnderMigrationFaultError
     | ReplicationGroupNotFoundFaultError
+    | ServerlessCacheNotFoundFaultError
+  >;
+
+  /**
+   * @see {@link StopMigrationCommand}
+   */
+  stopMigration(
+    args: StopMigrationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StopMigrationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | InvalidServerlessCacheStateFaultError
+    | ServerlessCacheNotFoundFaultError
   >;
 
   /**
@@ -1960,6 +2007,8 @@ export interface ElastiCacheService$ {
     TestMigrationCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | InvalidCacheClusterStateFaultError
+    | InvalidParameterCombinationError
     | InvalidParameterValueError
     | InvalidReplicationGroupStateFaultError
     | ReplicationGroupAlreadyUnderMigrationFaultError

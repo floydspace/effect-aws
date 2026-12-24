@@ -34,6 +34,9 @@ import {
   CreatePresignedNotebookUrlCommand,
   type CreatePresignedNotebookUrlCommandInput,
   type CreatePresignedNotebookUrlCommandOutput,
+  CreateSystemTableConfigurationCommand,
+  type CreateSystemTableConfigurationCommandInput,
+  type CreateSystemTableConfigurationCommandOutput,
   CreateWorkGroupCommand,
   type CreateWorkGroupCommandInput,
   type CreateWorkGroupCommandOutput,
@@ -52,6 +55,9 @@ import {
   DeletePreparedStatementCommand,
   type DeletePreparedStatementCommandInput,
   type DeletePreparedStatementCommandOutput,
+  DeleteSystemTableConfigurationCommand,
+  type DeleteSystemTableConfigurationCommandInput,
+  type DeleteSystemTableConfigurationCommandOutput,
   DeleteWorkGroupCommand,
   type DeleteWorkGroupCommandInput,
   type DeleteWorkGroupCommandOutput,
@@ -94,6 +100,9 @@ import {
   GetQueryResultsCommand,
   type GetQueryResultsCommandInput,
   type GetQueryResultsCommandOutput,
+  GetQueryResultStreamCommand,
+  type GetQueryResultStreamCommandInput,
+  type GetQueryResultStreamCommandOutput,
   GetQueryRuntimeStatisticsCommand,
   type GetQueryRuntimeStatisticsCommandInput,
   type GetQueryRuntimeStatisticsCommandOutput,
@@ -109,6 +118,9 @@ import {
   GetSessionStatusCommand,
   type GetSessionStatusCommandInput,
   type GetSessionStatusCommandOutput,
+  GetSystemTableConfigurationCommand,
+  type GetSystemTableConfigurationCommandInput,
+  type GetSystemTableConfigurationCommandOutput,
   GetTableMetadataCommand,
   type GetTableMetadataCommandInput,
   type GetTableMetadataCommandOutput,
@@ -157,6 +169,9 @@ import {
   ListSessionsCommand,
   type ListSessionsCommandInput,
   type ListSessionsCommandOutput,
+  ListSystemTableStatusesCommand,
+  type ListSystemTableStatusesCommandInput,
+  type ListSystemTableStatusesCommandOutput,
   ListTableMetadataCommand,
   type ListTableMetadataCommandInput,
   type ListTableMetadataCommandOutput,
@@ -226,6 +241,9 @@ import {
   UpdatePreparedStatementCommand,
   type UpdatePreparedStatementCommandInput,
   type UpdatePreparedStatementCommandOutput,
+  UpdateSystemTableConfigurationCommand,
+  type UpdateSystemTableConfigurationCommandInput,
+  type UpdateSystemTableConfigurationCommandOutput,
   UpdateWorkGroupCommand,
   type UpdateWorkGroupCommandInput,
   type UpdateWorkGroupCommandOutput,
@@ -262,12 +280,14 @@ const commands = {
   CreateNotebookCommand,
   CreatePreparedStatementCommand,
   CreatePresignedNotebookUrlCommand,
+  CreateSystemTableConfigurationCommand,
   CreateWorkGroupCommand,
   DeleteCapacityReservationCommand,
   DeleteDataCatalogCommand,
   DeleteNamedQueryCommand,
   DeleteNotebookCommand,
   DeletePreparedStatementCommand,
+  DeleteSystemTableConfigurationCommand,
   DeleteWorkGroupCommand,
   ExportNotebookCommand,
   GetCalculationExecutionCommand,
@@ -281,12 +301,14 @@ const commands = {
   GetNotebookMetadataCommand,
   GetPreparedStatementCommand,
   GetQueryExecutionCommand,
+  GetQueryResultStreamCommand,
   GetQueryResultsCommand,
   GetQueryRuntimeStatisticsCommand,
   GetResourceDashboardCommand,
   GetSessionCommand,
   GetSessionEndpointCommand,
   GetSessionStatusCommand,
+  GetSystemTableConfigurationCommand,
   GetTableMetadataCommand,
   GetWorkGroupCommand,
   ImportNotebookCommand,
@@ -303,6 +325,7 @@ const commands = {
   ListPreparedStatementsCommand,
   ListQueryExecutionsCommand,
   ListSessionsCommand,
+  ListSystemTableStatusesCommand,
   ListTableMetadataCommand,
   ListTagsForResourceCommand,
   ListWorkGroupsCommand,
@@ -321,6 +344,7 @@ const commands = {
   UpdateNotebookCommand,
   UpdateNotebookMetadataCommand,
   UpdatePreparedStatementCommand,
+  UpdateSystemTableConfigurationCommand,
   UpdateWorkGroupCommand,
 };
 
@@ -458,6 +482,17 @@ export interface AthenaService$ {
   >;
 
   /**
+   * @see {@link CreateSystemTableConfigurationCommand}
+   */
+  createSystemTableConfiguration(
+    args: CreateSystemTableConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateSystemTableConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link CreateWorkGroupCommand}
    */
   createWorkGroup(
@@ -521,6 +556,17 @@ export interface AthenaService$ {
   ): Effect.Effect<
     DeletePreparedStatementCommandOutput,
     Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link DeleteSystemTableConfigurationCommand}
+   */
+  deleteSystemTableConfiguration(
+    args: DeleteSystemTableConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteSystemTableConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
   >;
 
   /**
@@ -667,6 +713,17 @@ export interface AthenaService$ {
   >;
 
   /**
+   * @see {@link GetQueryResultStreamCommand}
+   */
+  getQueryResultStream(
+    args: GetQueryResultStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetQueryResultStreamCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link GetQueryResultsCommand}
    */
   getQueryResults(
@@ -738,6 +795,22 @@ export interface AthenaService$ {
   ): Effect.Effect<
     GetSessionStatusCommandOutput,
     Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link GetSystemTableConfigurationCommand}
+   */
+  getSystemTableConfiguration(
+    args: GetSystemTableConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetSystemTableConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServerError
+    | InvalidRequestError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1005,6 +1078,17 @@ export interface AthenaService$ {
   >;
 
   /**
+   * @see {@link ListSystemTableStatusesCommand}
+   */
+  listSystemTableStatuses(
+    args: ListSystemTableStatusesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListSystemTableStatusesCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link ListTableMetadataCommand}
    */
   listTableMetadata(
@@ -1230,6 +1314,22 @@ export interface AthenaService$ {
   ): Effect.Effect<
     UpdatePreparedStatementCommandOutput,
     Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link UpdateSystemTableConfigurationCommand}
+   */
+  updateSystemTableConfiguration(
+    args: UpdateSystemTableConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateSystemTableConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServerError
+    | InvalidRequestError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**

@@ -11,6 +11,9 @@ import {
   AddDirectQueryDataSourceCommand,
   type AddDirectQueryDataSourceCommandInput,
   type AddDirectQueryDataSourceCommandOutput,
+  AddReplicationPeerCommand,
+  type AddReplicationPeerCommandInput,
+  type AddReplicationPeerCommandOutput,
   AddTagsCommand,
   type AddTagsCommandInput,
   type AddTagsCommandOutput,
@@ -29,9 +32,15 @@ import {
   CancelDomainConfigChangeCommand,
   type CancelDomainConfigChangeCommandInput,
   type CancelDomainConfigChangeCommandOutput,
+  CancelIngestionJobCommand,
+  type CancelIngestionJobCommandInput,
+  type CancelIngestionJobCommandOutput,
   CancelServiceSoftwareUpdateCommand,
   type CancelServiceSoftwareUpdateCommandInput,
   type CancelServiceSoftwareUpdateCommandOutput,
+  CompareDomainConfigurationCommand,
+  type CompareDomainConfigurationCommandInput,
+  type CompareDomainConfigurationCommandOutput,
   CreateApplicationCommand,
   type CreateApplicationCommandInput,
   type CreateApplicationCommandOutput,
@@ -41,6 +50,12 @@ import {
   CreateIndexCommand,
   type CreateIndexCommandInput,
   type CreateIndexCommandOutput,
+  CreateIngestionJobCommand,
+  type CreateIngestionJobCommandInput,
+  type CreateIngestionJobCommandOutput,
+  CreateIngestionStreamCommand,
+  type CreateIngestionStreamCommandInput,
+  type CreateIngestionStreamCommandOutput,
   CreateOutboundConnectionCommand,
   type CreateOutboundConnectionCommandInput,
   type CreateOutboundConnectionCommandOutput,
@@ -68,6 +83,9 @@ import {
   DeleteIndexCommand,
   type DeleteIndexCommandInput,
   type DeleteIndexCommandOutput,
+  DeleteIngestionStreamCommand,
+  type DeleteIngestionStreamCommandInput,
+  type DeleteIngestionStreamCommandOutput,
   DeleteOutboundConnectionCommand,
   type DeleteOutboundConnectionCommandInput,
   type DeleteOutboundConnectionCommandOutput,
@@ -101,6 +119,9 @@ import {
   DescribeDomainNodesCommand,
   type DescribeDomainNodesCommandInput,
   type DescribeDomainNodesCommandOutput,
+  DescribeDomainReplicationCommand,
+  type DescribeDomainReplicationCommandInput,
+  type DescribeDomainReplicationCommandOutput,
   DescribeDomainsCommand,
   type DescribeDomainsCommandInput,
   type DescribeDomainsCommandOutput,
@@ -140,6 +161,9 @@ import {
   DissociatePackagesCommand,
   type DissociatePackagesCommandInput,
   type DissociatePackagesCommandOutput,
+  FailoverReplicationCommand,
+  type FailoverReplicationCommandInput,
+  type FailoverReplicationCommandOutput,
   GetApplicationCommand,
   type GetApplicationCommandInput,
   type GetApplicationCommandOutput,
@@ -164,6 +188,12 @@ import {
   GetIndexCommand,
   type GetIndexCommandInput,
   type GetIndexCommandOutput,
+  GetIngestionJobCommand,
+  type GetIngestionJobCommandInput,
+  type GetIngestionJobCommandOutput,
+  GetIngestionStreamCommand,
+  type GetIngestionStreamCommandInput,
+  type GetIngestionStreamCommandOutput,
   GetMigrationCommand,
   type GetMigrationCommandInput,
   type GetMigrationCommandOutput,
@@ -200,6 +230,12 @@ import {
   ListDomainsForPackageCommand,
   type ListDomainsForPackageCommandInput,
   type ListDomainsForPackageCommandOutput,
+  ListIngestionJobsCommand,
+  type ListIngestionJobsCommandInput,
+  type ListIngestionJobsCommandOutput,
+  ListIngestionStreamsCommand,
+  type ListIngestionStreamsCommandInput,
+  type ListIngestionStreamsCommandOutput,
   ListInsightsCommand,
   type ListInsightsCommandInput,
   type ListInsightsCommandOutput,
@@ -259,6 +295,9 @@ import {
   RejectInboundConnectionCommand,
   type RejectInboundConnectionCommandInput,
   type RejectInboundConnectionCommandOutput,
+  RemoveReplicationPeerCommand,
+  type RemoveReplicationPeerCommandInput,
+  type RemoveReplicationPeerCommandOutput,
   RemoveTagsCommand,
   type RemoveTagsCommandInput,
   type RemoveTagsCommandOutput,
@@ -277,9 +316,15 @@ import {
   StartServiceSoftwareUpdateCommand,
   type StartServiceSoftwareUpdateCommandInput,
   type StartServiceSoftwareUpdateCommandOutput,
+  SwitchoverReplicationCommand,
+  type SwitchoverReplicationCommandInput,
+  type SwitchoverReplicationCommandOutput,
   UpdateApplicationCommand,
   type UpdateApplicationCommandInput,
   type UpdateApplicationCommandOutput,
+  UpdateCloneCommand,
+  type UpdateCloneCommandInput,
+  type UpdateCloneCommandOutput,
   UpdateDataSourceCommand,
   type UpdateDataSourceCommandInput,
   type UpdateDataSourceCommandOutput,
@@ -342,16 +387,21 @@ const commands = {
   AcceptInboundConnectionCommand,
   AddDataSourceCommand,
   AddDirectQueryDataSourceCommand,
+  AddReplicationPeerCommand,
   AddTagsCommand,
   AssociatePackageCommand,
   AssociatePackagesCommand,
   AttachDataSourceCommand,
   AuthorizeVpcEndpointAccessCommand,
   CancelDomainConfigChangeCommand,
+  CancelIngestionJobCommand,
   CancelServiceSoftwareUpdateCommand,
+  CompareDomainConfigurationCommand,
   CreateApplicationCommand,
   CreateDomainCommand,
   CreateIndexCommand,
+  CreateIngestionJobCommand,
+  CreateIngestionStreamCommand,
   CreateOutboundConnectionCommand,
   CreatePackageCommand,
   CreateVpcEndpointCommand,
@@ -361,6 +411,7 @@ const commands = {
   DeleteDomainCommand,
   DeleteInboundConnectionCommand,
   DeleteIndexCommand,
+  DeleteIngestionStreamCommand,
   DeleteOutboundConnectionCommand,
   DeletePackageCommand,
   DeleteVpcEndpointCommand,
@@ -372,6 +423,7 @@ const commands = {
   DescribeDomainConfigCommand,
   DescribeDomainHealthCommand,
   DescribeDomainNodesCommand,
+  DescribeDomainReplicationCommand,
   DescribeDomainsCommand,
   DescribeDryRunProgressCommand,
   DescribeInboundConnectionsCommand,
@@ -385,6 +437,7 @@ const commands = {
   DetachDataSourceCommand,
   DissociatePackageCommand,
   DissociatePackagesCommand,
+  FailoverReplicationCommand,
   GetApplicationCommand,
   GetCapabilityCommand,
   GetCompatibleVersionsCommand,
@@ -393,6 +446,8 @@ const commands = {
   GetDirectQueryDataSourceCommand,
   GetDomainMaintenanceStatusCommand,
   GetIndexCommand,
+  GetIngestionJobCommand,
+  GetIngestionStreamCommand,
   GetMigrationCommand,
   GetPackageVersionHistoryCommand,
   GetUpgradeHistoryCommand,
@@ -405,6 +460,8 @@ const commands = {
   ListDomainMaintenancesCommand,
   ListDomainNamesCommand,
   ListDomainsForPackageCommand,
+  ListIngestionJobsCommand,
+  ListIngestionStreamsCommand,
   ListInsightsCommand,
   ListInstanceTypeDetailsCommand,
   ListMigrationsCommand,
@@ -419,13 +476,16 @@ const commands = {
   PutDefaultApplicationSettingCommand,
   RegisterCapabilityCommand,
   RejectInboundConnectionCommand,
+  RemoveReplicationPeerCommand,
   RemoveTagsCommand,
   RevokeVpcEndpointAccessCommand,
   RollbackServiceSoftwareUpdateCommand,
   StartDomainMaintenanceCommand,
   StartMigrationCommand,
   StartServiceSoftwareUpdateCommand,
+  SwitchoverReplicationCommand,
   UpdateApplicationCommand,
+  UpdateCloneCommand,
   UpdateDataSourceCommand,
   UpdateDirectQueryDataSourceCommand,
   UpdateDomainConfigCommand,
@@ -504,6 +564,23 @@ export interface OpenSearchService$ {
     | DisabledOperationError
     | InternalError
     | LimitExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link AddReplicationPeerCommand}
+   */
+  addReplicationPeer(
+    args: AddReplicationPeerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AddReplicationPeerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DisabledOperationError
+    | InternalError
+    | ResourceAlreadyExistsError
     | ResourceNotFoundError
     | ValidationError
   >;
@@ -609,6 +686,25 @@ export interface OpenSearchService$ {
   >;
 
   /**
+   * @see {@link CancelIngestionJobCommand}
+   */
+  cancelIngestionJob(
+    args: CancelIngestionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelIngestionJobCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link CancelServiceSoftwareUpdateCommand}
    */
   cancelServiceSoftwareUpdate(
@@ -617,6 +713,17 @@ export interface OpenSearchService$ {
   ): Effect.Effect<
     CancelServiceSoftwareUpdateCommandOutput,
     Cause.TimeoutError | SdkError | BaseError | InternalError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
+   * @see {@link CompareDomainConfigurationCommand}
+   */
+  compareDomainConfiguration(
+    args: CompareDomainConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CompareDomainConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | DisabledOperationError | InternalError | ResourceNotFoundError | ValidationError
   >;
 
   /**
@@ -672,6 +779,50 @@ export interface OpenSearchService$ {
     | InternalError
     | ResourceAlreadyExistsError
     | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateIngestionJobCommand}
+   */
+  createIngestionJob(
+    args: CreateIngestionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateIngestionJobCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | DependencyFailureError
+    | DisabledOperationError
+    | InternalError
+    | LimitExceededError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateIngestionStreamCommand}
+   */
+  createIngestionStream(
+    args: CreateIngestionStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateIngestionStreamCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | DependencyFailureError
+    | DisabledOperationError
+    | InternalError
+    | LimitExceededError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
     | ThrottlingError
     | ValidationError
   >;
@@ -817,6 +968,25 @@ export interface OpenSearchService$ {
     | SdkError
     | AccessDeniedError
     | DependencyFailureError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteIngestionStreamCommand}
+   */
+  deleteIngestionStream(
+    args: DeleteIngestionStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteIngestionStreamCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
     | DisabledOperationError
     | InternalError
     | ResourceNotFoundError
@@ -984,6 +1154,17 @@ export interface OpenSearchService$ {
     | InternalError
     | ResourceNotFoundError
     | ValidationError
+  >;
+
+  /**
+   * @see {@link DescribeDomainReplicationCommand}
+   */
+  describeDomainReplication(
+    args: DescribeDomainReplicationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDomainReplicationCommandOutput,
+    Cause.TimeoutError | SdkError | DisabledOperationError | InternalError | ResourceNotFoundError | ValidationError
   >;
 
   /**
@@ -1223,6 +1404,17 @@ export interface OpenSearchService$ {
   >;
 
   /**
+   * @see {@link FailoverReplicationCommand}
+   */
+  failoverReplication(
+    args: FailoverReplicationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    FailoverReplicationCommandOutput,
+    Cause.TimeoutError | SdkError | DisabledOperationError | InternalError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
    * @see {@link GetApplicationCommand}
    */
   getApplication(
@@ -1349,6 +1541,42 @@ export interface OpenSearchService$ {
     | SdkError
     | AccessDeniedError
     | DependencyFailureError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetIngestionJobCommand}
+   */
+  getIngestionJob(
+    args: GetIngestionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetIngestionJobCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetIngestionStreamCommand}
+   */
+  getIngestionStream(
+    args: GetIngestionStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetIngestionStreamCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
     | DisabledOperationError
     | InternalError
     | ResourceNotFoundError
@@ -1629,6 +1857,42 @@ export interface OpenSearchService$ {
   >;
 
   /**
+   * @see {@link ListIngestionJobsCommand}
+   */
+  listIngestionJobs(
+    args: ListIngestionJobsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListIngestionJobsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link ListIngestionStreamsCommand}
+   */
+  listIngestionStreams(
+    args: ListIngestionStreamsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListIngestionStreamsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link ListInsightsCommand}
    */
   listInsights(
@@ -1861,6 +2125,17 @@ export interface OpenSearchService$ {
   >;
 
   /**
+   * @see {@link RemoveReplicationPeerCommand}
+   */
+  removeReplicationPeer(
+    args: RemoveReplicationPeerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RemoveReplicationPeerCommandOutput,
+    Cause.TimeoutError | SdkError | DisabledOperationError | InternalError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
    * @see {@link RemoveTagsCommand}
    */
   removeTags(
@@ -1952,6 +2227,17 @@ export interface OpenSearchService$ {
   >;
 
   /**
+   * @see {@link SwitchoverReplicationCommand}
+   */
+  switchoverReplication(
+    args: SwitchoverReplicationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    SwitchoverReplicationCommandOutput,
+    Cause.TimeoutError | SdkError | DisabledOperationError | InternalError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
    * @see {@link UpdateApplicationCommand}
    */
   updateApplication(
@@ -1964,6 +2250,23 @@ export interface OpenSearchService$ {
     | AccessDeniedError
     | BaseError
     | ConflictError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateCloneCommand}
+   */
+  updateClone(
+    args: UpdateCloneCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateCloneCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BaseError
     | DisabledOperationError
     | InternalError
     | ResourceNotFoundError

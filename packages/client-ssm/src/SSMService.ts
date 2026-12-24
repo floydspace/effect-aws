@@ -83,6 +83,9 @@ import {
   DeleteResourcePolicyCommand,
   type DeleteResourcePolicyCommandInput,
   type DeleteResourcePolicyCommandOutput,
+  DeregisterDefaultHostManagementConfigurationCommand,
+  type DeregisterDefaultHostManagementConfigurationCommandInput,
+  type DeregisterDefaultHostManagementConfigurationCommandOutput,
   DeregisterManagedInstanceCommand,
   type DeregisterManagedInstanceCommandInput,
   type DeregisterManagedInstanceCommandOutput,
@@ -408,6 +411,9 @@ import {
   PutResourcePolicyCommand,
   type PutResourcePolicyCommandInput,
   type PutResourcePolicyCommandOutput,
+  RegisterDefaultHostManagementConfigurationCommand,
+  type RegisterDefaultHostManagementConfigurationCommandInput,
+  type RegisterDefaultHostManagementConfigurationCommandOutput,
   RegisterDefaultPatchBaselineCommand,
   type RegisterDefaultPatchBaselineCommandInput,
   type RegisterDefaultPatchBaselineCommandOutput,
@@ -696,6 +702,7 @@ const commands = {
   DeletePatchBaselineCommand,
   DeleteResourceDataSyncCommand,
   DeleteResourcePolicyCommand,
+  DeregisterDefaultHostManagementConfigurationCommand,
   DeregisterManagedInstanceCommand,
   DeregisterPatchBaselineForPatchGroupCommand,
   DeregisterTargetFromMaintenanceWindowCommand,
@@ -787,6 +794,7 @@ const commands = {
   PutInventoryCommand,
   PutParameterCommand,
   PutResourcePolicyCommand,
+  RegisterDefaultHostManagementConfigurationCommand,
   RegisterDefaultPatchBaselineCommand,
   RegisterPatchBaselineForPatchGroupCommand,
   RegisterTargetWithMaintenanceWindowCommand,
@@ -1283,6 +1291,17 @@ export interface SSMService$ {
     | ResourcePolicyConflictError
     | ResourcePolicyInvalidParameterError
     | ResourcePolicyNotFoundError
+  >;
+
+  /**
+   * @see {@link DeregisterDefaultHostManagementConfigurationCommand}
+   */
+  deregisterDefaultHostManagementConfiguration(
+    args: DeregisterDefaultHostManagementConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeregisterDefaultHostManagementConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError
   >;
 
   /**
@@ -3012,6 +3031,17 @@ export interface SSMService$ {
   >;
 
   /**
+   * @see {@link RegisterDefaultHostManagementConfigurationCommand}
+   */
+  registerDefaultHostManagementConfiguration(
+    args: RegisterDefaultHostManagementConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RegisterDefaultHostManagementConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError
+  >;
+
+  /**
    * @see {@link RegisterDefaultPatchBaselineCommand}
    */
   registerDefaultPatchBaseline(
@@ -3332,7 +3362,12 @@ export interface SSMService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     UpdateCloudConnectorCommandOutput,
-    Cause.TimeoutError | SdkError | ConflictError | InternalServerError | ResourceNotFoundError
+    | Cause.TimeoutError
+    | SdkError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
   >;
 
   /**

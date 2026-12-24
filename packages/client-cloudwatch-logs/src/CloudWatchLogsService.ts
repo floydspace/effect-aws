@@ -2028,10 +2028,12 @@ export interface CloudWatchLogsService$ {
     PutAccountPolicyCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | AccessDeniedError
     | InvalidParameterError
     | LimitExceededError
     | OperationAbortedError
     | ServiceUnavailableError
+    | ThrottlingError
   >;
 
   /**
@@ -2301,12 +2303,14 @@ export interface CloudWatchLogsService$ {
     PutSubscriptionFilterCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | AccessDeniedError
     | InvalidOperationError
     | InvalidParameterError
     | LimitExceededError
     | OperationAbortedError
     | ResourceNotFoundError
     | ServiceUnavailableError
+    | ThrottlingError
   >;
 
   /**

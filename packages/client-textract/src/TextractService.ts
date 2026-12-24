@@ -17,12 +17,27 @@ import {
   CreateAdapterVersionCommand,
   type CreateAdapterVersionCommandInput,
   type CreateAdapterVersionCommandOutput,
+  CreateBlueprintCommand,
+  type CreateBlueprintCommandInput,
+  type CreateBlueprintCommandOutput,
+  CreateBlueprintVersionCommand,
+  type CreateBlueprintVersionCommandInput,
+  type CreateBlueprintVersionCommandOutput,
+  CreateProjectCommand,
+  type CreateProjectCommandInput,
+  type CreateProjectCommandOutput,
   DeleteAdapterCommand,
   type DeleteAdapterCommandInput,
   type DeleteAdapterCommandOutput,
   DeleteAdapterVersionCommand,
   type DeleteAdapterVersionCommandInput,
   type DeleteAdapterVersionCommandOutput,
+  DeleteBlueprintCommand,
+  type DeleteBlueprintCommandInput,
+  type DeleteBlueprintCommandOutput,
+  DeleteProjectCommand,
+  type DeleteProjectCommandInput,
+  type DeleteProjectCommandOutput,
   DetectDocumentTextCommand,
   type DetectDocumentTextCommandInput,
   type DetectDocumentTextCommandOutput,
@@ -32,9 +47,15 @@ import {
   GetAdapterVersionCommand,
   type GetAdapterVersionCommandInput,
   type GetAdapterVersionCommandOutput,
+  GetBlueprintCommand,
+  type GetBlueprintCommandInput,
+  type GetBlueprintCommandOutput,
   GetDocumentAnalysisCommand,
   type GetDocumentAnalysisCommandInput,
   type GetDocumentAnalysisCommandOutput,
+  GetDocumentInsightsCommand,
+  type GetDocumentInsightsCommandInput,
+  type GetDocumentInsightsCommandOutput,
   GetDocumentTextDetectionCommand,
   type GetDocumentTextDetectionCommandInput,
   type GetDocumentTextDetectionCommandOutput,
@@ -47,12 +68,21 @@ import {
   GetLendingAnalysisSummaryCommand,
   type GetLendingAnalysisSummaryCommandInput,
   type GetLendingAnalysisSummaryCommandOutput,
+  GetProjectCommand,
+  type GetProjectCommandInput,
+  type GetProjectCommandOutput,
   ListAdaptersCommand,
   type ListAdaptersCommandInput,
   type ListAdaptersCommandOutput,
   ListAdapterVersionsCommand,
   type ListAdapterVersionsCommandInput,
   type ListAdapterVersionsCommandOutput,
+  ListBlueprintsCommand,
+  type ListBlueprintsCommandInput,
+  type ListBlueprintsCommandOutput,
+  ListProjectsCommand,
+  type ListProjectsCommandInput,
+  type ListProjectsCommandOutput,
   ListTagsForResourceCommand,
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
@@ -61,6 +91,9 @@ import {
   StartDocumentAnalysisCommand,
   type StartDocumentAnalysisCommandInput,
   type StartDocumentAnalysisCommandOutput,
+  StartDocumentInsightsCommand,
+  type StartDocumentInsightsCommandInput,
+  type StartDocumentInsightsCommandOutput,
   StartDocumentTextDetectionCommand,
   type StartDocumentTextDetectionCommandInput,
   type StartDocumentTextDetectionCommandOutput,
@@ -81,6 +114,12 @@ import {
   UpdateAdapterCommand,
   type UpdateAdapterCommandInput,
   type UpdateAdapterCommandOutput,
+  UpdateBlueprintCommand,
+  type UpdateBlueprintCommandInput,
+  type UpdateBlueprintCommandOutput,
+  UpdateProjectCommand,
+  type UpdateProjectCommandInput,
+  type UpdateProjectCommandOutput,
 } from "@aws-sdk/client-textract";
 import * as Service from "@effect-aws/commons/Service";
 import type * as ServiceLogger from "@effect-aws/commons/ServiceLogger";
@@ -121,26 +160,39 @@ const commands = {
   AnalyzeIDCommand,
   CreateAdapterCommand,
   CreateAdapterVersionCommand,
+  CreateBlueprintCommand,
+  CreateBlueprintVersionCommand,
+  CreateProjectCommand,
   DeleteAdapterCommand,
   DeleteAdapterVersionCommand,
+  DeleteBlueprintCommand,
+  DeleteProjectCommand,
   DetectDocumentTextCommand,
   GetAdapterCommand,
   GetAdapterVersionCommand,
+  GetBlueprintCommand,
   GetDocumentAnalysisCommand,
+  GetDocumentInsightsCommand,
   GetDocumentTextDetectionCommand,
   GetExpenseAnalysisCommand,
   GetLendingAnalysisCommand,
   GetLendingAnalysisSummaryCommand,
+  GetProjectCommand,
   ListAdapterVersionsCommand,
   ListAdaptersCommand,
+  ListBlueprintsCommand,
+  ListProjectsCommand,
   ListTagsForResourceCommand,
   StartDocumentAnalysisCommand,
+  StartDocumentInsightsCommand,
   StartDocumentTextDetectionCommand,
   StartExpenseAnalysisCommand,
   StartLendingAnalysisCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateAdapterCommand,
+  UpdateBlueprintCommand,
+  UpdateProjectCommand,
 };
 
 const paginators = {
@@ -265,6 +317,65 @@ export interface TextractService$ {
   >;
 
   /**
+   * @see {@link CreateBlueprintCommand}
+   */
+  createBlueprint(
+    args: CreateBlueprintCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateBlueprintCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | InvalidParameterError
+    | LimitExceededError
+    | ProvisionedThroughputExceededError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateBlueprintVersionCommand}
+   */
+  createBlueprintVersion(
+    args: CreateBlueprintVersionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateBlueprintVersionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | InvalidParameterError
+    | LimitExceededError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateProjectCommand}
+   */
+  createProject(
+    args: CreateProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | InvalidParameterError
+    | LimitExceededError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link DeleteAdapterCommand}
    */
   deleteAdapter(
@@ -301,6 +412,43 @@ export interface TextractService$ {
     | ProvisionedThroughputExceededError
     | ResourceNotFoundError
     | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteBlueprintCommand}
+   */
+  deleteBlueprint(
+    args: DeleteBlueprintCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteBlueprintCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteProjectCommand}
+   */
+  deleteProject(
+    args: DeleteProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
     | ValidationError
   >;
 
@@ -364,6 +512,24 @@ export interface TextractService$ {
   >;
 
   /**
+   * @see {@link GetBlueprintCommand}
+   */
+  getBlueprint(
+    args: GetBlueprintCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetBlueprintCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link GetDocumentAnalysisCommand}
    */
   getDocumentAnalysis(
@@ -381,6 +547,24 @@ export interface TextractService$ {
     | InvalidS3ObjectError
     | ProvisionedThroughputExceededError
     | ThrottlingError
+  >;
+
+  /**
+   * @see {@link GetDocumentInsightsCommand}
+   */
+  getDocumentInsights(
+    args: GetDocumentInsightsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetDocumentInsightsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidJobIdError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ValidationError
   >;
 
   /**
@@ -464,6 +648,24 @@ export interface TextractService$ {
   >;
 
   /**
+   * @see {@link GetProjectCommand}
+   */
+  getProject(
+    args: GetProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link ListAdapterVersionsCommand}
    */
   listAdapterVersions(
@@ -532,6 +734,42 @@ export interface TextractService$ {
   >;
 
   /**
+   * @see {@link ListBlueprintsCommand}
+   */
+  listBlueprints(
+    args: ListBlueprintsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListBlueprintsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link ListProjectsCommand}
+   */
+  listProjects(
+    args: ListProjectsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListProjectsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link ListTagsForResourceCommand}
    */
   listTagsForResource(
@@ -572,6 +810,25 @@ export interface TextractService$ {
     | ProvisionedThroughputExceededError
     | ThrottlingError
     | UnsupportedDocumentError
+  >;
+
+  /**
+   * @see {@link StartDocumentInsightsCommand}
+   */
+  startDocumentInsights(
+    args: StartDocumentInsightsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartDocumentInsightsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | LimitExceededError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -702,6 +959,45 @@ export interface TextractService$ {
     | ProvisionedThroughputExceededError
     | ResourceNotFoundError
     | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateBlueprintCommand}
+   */
+  updateBlueprint(
+    args: UpdateBlueprintCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateBlueprintCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateProjectCommand}
+   */
+  updateProject(
+    args: UpdateProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | InvalidParameterError
+    | LimitExceededError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
     | ValidationError
   >;
 }

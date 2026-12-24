@@ -17,6 +17,9 @@ import {
   BatchGetVpcEndpointCommand,
   type BatchGetVpcEndpointCommandInput,
   type BatchGetVpcEndpointCommandOutput,
+  CancelIngestionJobCommand,
+  type CancelIngestionJobCommandInput,
+  type CancelIngestionJobCommandOutput,
   CreateAccessPolicyCommand,
   type CreateAccessPolicyCommandInput,
   type CreateAccessPolicyCommandOutput,
@@ -29,6 +32,12 @@ import {
   CreateIndexCommand,
   type CreateIndexCommandInput,
   type CreateIndexCommandOutput,
+  CreateIngestionJobCommand,
+  type CreateIngestionJobCommandInput,
+  type CreateIngestionJobCommandOutput,
+  CreateIngestionStreamCommand,
+  type CreateIngestionStreamCommandInput,
+  type CreateIngestionStreamCommandOutput,
   CreateLifecyclePolicyCommand,
   type CreateLifecyclePolicyCommandInput,
   type CreateLifecyclePolicyCommandOutput,
@@ -53,6 +62,9 @@ import {
   DeleteIndexCommand,
   type DeleteIndexCommandInput,
   type DeleteIndexCommandOutput,
+  DeleteIngestionStreamCommand,
+  type DeleteIngestionStreamCommandInput,
+  type DeleteIngestionStreamCommandOutput,
   DeleteLifecyclePolicyCommand,
   type DeleteLifecyclePolicyCommandInput,
   type DeleteLifecyclePolicyCommandOutput,
@@ -74,6 +86,12 @@ import {
   GetIndexCommand,
   type GetIndexCommandInput,
   type GetIndexCommandOutput,
+  GetIngestionJobCommand,
+  type GetIngestionJobCommandInput,
+  type GetIngestionJobCommandOutput,
+  GetIngestionStreamCommand,
+  type GetIngestionStreamCommandInput,
+  type GetIngestionStreamCommandOutput,
   GetPoliciesStatsCommand,
   type GetPoliciesStatsCommandInput,
   type GetPoliciesStatsCommandOutput,
@@ -92,6 +110,12 @@ import {
   ListCollectionsCommand,
   type ListCollectionsCommandInput,
   type ListCollectionsCommandOutput,
+  ListIngestionJobsCommand,
+  type ListIngestionJobsCommandInput,
+  type ListIngestionJobsCommandOutput,
+  ListIngestionStreamsCommand,
+  type ListIngestionStreamsCommandInput,
+  type ListIngestionStreamsCommandOutput,
   ListLifecyclePoliciesCommand,
   type ListLifecyclePoliciesCommandInput,
   type ListLifecyclePoliciesCommandOutput,
@@ -177,10 +201,13 @@ const commands = {
   BatchGetEffectiveLifecyclePolicyCommand,
   BatchGetLifecyclePolicyCommand,
   BatchGetVpcEndpointCommand,
+  CancelIngestionJobCommand,
   CreateAccessPolicyCommand,
   CreateCollectionCommand,
   CreateCollectionGroupCommand,
   CreateIndexCommand,
+  CreateIngestionJobCommand,
+  CreateIngestionStreamCommand,
   CreateLifecyclePolicyCommand,
   CreateSecurityConfigCommand,
   CreateSecurityPolicyCommand,
@@ -189,6 +216,7 @@ const commands = {
   DeleteCollectionCommand,
   DeleteCollectionGroupCommand,
   DeleteIndexCommand,
+  DeleteIngestionStreamCommand,
   DeleteLifecyclePolicyCommand,
   DeleteSecurityConfigCommand,
   DeleteSecurityPolicyCommand,
@@ -196,12 +224,16 @@ const commands = {
   GetAccessPolicyCommand,
   GetAccountSettingsCommand,
   GetIndexCommand,
+  GetIngestionJobCommand,
+  GetIngestionStreamCommand,
   GetPoliciesStatsCommand,
   GetSecurityConfigCommand,
   GetSecurityPolicyCommand,
   ListAccessPoliciesCommand,
   ListCollectionGroupsCommand,
   ListCollectionsCommand,
+  ListIngestionJobsCommand,
+  ListIngestionStreamsCommand,
   ListLifecyclePoliciesCommand,
   ListSecurityConfigsCommand,
   ListSecurityPoliciesCommand,
@@ -291,6 +323,17 @@ export interface OpenSearchServerlessService$ {
   >;
 
   /**
+   * @see {@link CancelIngestionJobCommand}
+   */
+  cancelIngestionJob(
+    args: CancelIngestionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelIngestionJobCommandOutput,
+    Cause.TimeoutError | SdkError | ConflictError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
    * @see {@link CreateAccessPolicyCommand}
    */
   createAccessPolicy(
@@ -338,6 +381,40 @@ export interface OpenSearchServerlessService$ {
   ): Effect.Effect<
     CreateIndexCommandOutput,
     Cause.TimeoutError | SdkError | ConflictError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateIngestionJobCommand}
+   */
+  createIngestionJob(
+    args: CreateIngestionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateIngestionJobCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateIngestionStreamCommand}
+   */
+  createIngestionStream(
+    args: CreateIngestionStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateIngestionStreamCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
+    | ValidationError
   >;
 
   /**
@@ -429,6 +506,17 @@ export interface OpenSearchServerlessService$ {
   >;
 
   /**
+   * @see {@link DeleteIngestionStreamCommand}
+   */
+  deleteIngestionStream(
+    args: DeleteIngestionStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteIngestionStreamCommandOutput,
+    Cause.TimeoutError | SdkError | ConflictError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
    * @see {@link DeleteLifecyclePolicyCommand}
    */
   deleteLifecyclePolicy(
@@ -502,6 +590,28 @@ export interface OpenSearchServerlessService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetIndexCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
+   * @see {@link GetIngestionJobCommand}
+   */
+  getIngestionJob(
+    args: GetIngestionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetIngestionJobCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
+   * @see {@link GetIngestionStreamCommand}
+   */
+  getIngestionStream(
+    args: GetIngestionStreamCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetIngestionStreamCommandOutput,
     Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
   >;
 
@@ -591,6 +701,28 @@ export interface OpenSearchServerlessService$ {
     args: ListCollectionsCommandInput,
     options?: HttpHandlerOptions,
   ): Stream.Stream<ListCollectionsCommandOutput, Cause.TimeoutError | SdkError | InternalServerError | ValidationError>;
+
+  /**
+   * @see {@link ListIngestionJobsCommand}
+   */
+  listIngestionJobs(
+    args: ListIngestionJobsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListIngestionJobsCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
+   * @see {@link ListIngestionStreamsCommand}
+   */
+  listIngestionStreams(
+    args: ListIngestionStreamsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListIngestionStreamsCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
 
   /**
    * @see {@link ListLifecyclePoliciesCommand}

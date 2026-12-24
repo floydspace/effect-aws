@@ -2,6 +2,9 @@
  * @since 1.0.0
  */
 import {
+  AssociateCrossAccountReplicaCommand,
+  type AssociateCrossAccountReplicaCommandInput,
+  type AssociateCrossAccountReplicaCommandOutput,
   BatchGetSecretValueCommand,
   type BatchGetSecretValueCommandInput,
   type BatchGetSecretValueCommandOutput,
@@ -20,6 +23,9 @@ import {
   DescribeSecretCommand,
   type DescribeSecretCommandInput,
   type DescribeSecretCommandOutput,
+  DisassociateCrossAccountReplicaCommand,
+  type DisassociateCrossAccountReplicaCommandInput,
+  type DisassociateCrossAccountReplicaCommandOutput,
   GetRandomPasswordCommand,
   type GetRandomPasswordCommandInput,
   type GetRandomPasswordCommandOutput,
@@ -29,6 +35,9 @@ import {
   GetSecretValueCommand,
   type GetSecretValueCommandInput,
   type GetSecretValueCommandOutput,
+  ListResourcePoliciesCommand,
+  type ListResourcePoliciesCommandInput,
+  type ListResourcePoliciesCommandOutput,
   ListSecretsCommand,
   type ListSecretsCommandInput,
   type ListSecretsCommandOutput,
@@ -105,15 +114,18 @@ import * as Instance from "./SecretsManagerClientInstance.js";
 import * as SecretsManagerServiceConfig from "./SecretsManagerServiceConfig.js";
 
 const commands = {
+  AssociateCrossAccountReplicaCommand,
   BatchGetSecretValueCommand,
   CancelRotateSecretCommand,
   CreateSecretCommand,
   DeleteResourcePolicyCommand,
   DeleteSecretCommand,
   DescribeSecretCommand,
+  DisassociateCrossAccountReplicaCommand,
   GetRandomPasswordCommand,
   GetResourcePolicyCommand,
   GetSecretValueCommand,
+  ListResourcePoliciesCommand,
   ListSecretVersionIdsCommand,
   ListSecretsCommand,
   PutResourcePolicyCommand,
@@ -141,6 +153,23 @@ const paginators = {
  * @category models
  */
 export interface SecretsManagerService$ {
+  /**
+   * @see {@link AssociateCrossAccountReplicaCommand}
+   */
+  associateCrossAccountReplica(
+    args: AssociateCrossAccountReplicaCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AssociateCrossAccountReplicaCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServiceError
+    | InvalidParameterError
+    | InvalidRequestError
+    | LimitExceededError
+    | ResourceNotFoundError
+  >;
+
   /**
    * @see {@link BatchGetSecretValueCommand}
    */
@@ -256,6 +285,22 @@ export interface SecretsManagerService$ {
   >;
 
   /**
+   * @see {@link DisassociateCrossAccountReplicaCommand}
+   */
+  disassociateCrossAccountReplica(
+    args: DisassociateCrossAccountReplicaCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisassociateCrossAccountReplicaCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServiceError
+    | InvalidParameterError
+    | InvalidRequestError
+    | ResourceNotFoundError
+  >;
+
+  /**
    * @see {@link GetRandomPasswordCommand}
    */
   getRandomPassword(
@@ -294,6 +339,23 @@ export interface SecretsManagerService$ {
     | SdkError
     | DecryptionError
     | InternalServiceError
+    | InvalidParameterError
+    | InvalidRequestError
+    | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link ListResourcePoliciesCommand}
+   */
+  listResourcePolicies(
+    args: ListResourcePoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListResourcePoliciesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServiceError
+    | InvalidNextTokenError
     | InvalidParameterError
     | InvalidRequestError
     | ResourceNotFoundError

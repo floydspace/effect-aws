@@ -11,6 +11,9 @@ import {
   BatchWriteItemCommand,
   type BatchWriteItemCommandInput,
   type BatchWriteItemCommandOutput,
+  CancelBulkOperationCommand,
+  type CancelBulkOperationCommandInput,
+  type CancelBulkOperationCommandOutput,
   CreateBackupCommand,
   type CreateBackupCommandInput,
   type CreateBackupCommandOutput,
@@ -35,6 +38,9 @@ import {
   DescribeBackupCommand,
   type DescribeBackupCommandInput,
   type DescribeBackupCommandOutput,
+  DescribeBulkOperationCommand,
+  type DescribeBulkOperationCommandInput,
+  type DescribeBulkOperationCommandOutput,
   DescribeContinuousBackupsCommand,
   type DescribeContinuousBackupsCommandInput,
   type DescribeContinuousBackupsCommandOutput,
@@ -100,6 +106,9 @@ import {
   ListBackupsCommand,
   type ListBackupsCommandInput,
   type ListBackupsCommandOutput,
+  ListBulkOperationsCommand,
+  type ListBulkOperationsCommandInput,
+  type ListBulkOperationsCommandOutput,
   ListContributorInsightsCommand,
   type ListContributorInsightsCommandInput,
   type ListContributorInsightsCommandOutput,
@@ -145,6 +154,9 @@ import {
   SearchVectorsCommand,
   type SearchVectorsCommandInput,
   type SearchVectorsCommandOutput,
+  StartBulkPutItemsCommand,
+  type StartBulkPutItemsCommandInput,
+  type StartBulkPutItemsCommandOutput,
   TagResourceCommand,
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -239,6 +251,7 @@ const commands = {
   BatchExecuteStatementCommand,
   BatchGetItemCommand,
   BatchWriteItemCommand,
+  CancelBulkOperationCommand,
   CreateBackupCommand,
   CreateGlobalTableCommand,
   CreateTableCommand,
@@ -247,6 +260,7 @@ const commands = {
   DeleteResourcePolicyCommand,
   DeleteTableCommand,
   DescribeBackupCommand,
+  DescribeBulkOperationCommand,
   DescribeContinuousBackupsCommand,
   DescribeContributorInsightsCommand,
   DescribeEndpointsCommand,
@@ -268,6 +282,7 @@ const commands = {
   GetResourcePolicyCommand,
   ImportTableCommand,
   ListBackupsCommand,
+  ListBulkOperationsCommand,
   ListContributorInsightsCommand,
   ListExportsCommand,
   ListGlobalTablesCommand,
@@ -281,6 +296,7 @@ const commands = {
   RestoreTableToPointInTimeCommand,
   ScanCommand,
   SearchVectorsCommand,
+  StartBulkPutItemsCommand,
   TagResourceCommand,
   TransactGetItemsCommand,
   TransactWriteItemsCommand,
@@ -357,6 +373,17 @@ export interface DynamoDBService$ {
     | RequestLimitExceededError
     | ResourceNotFoundError
     | ThrottlingError
+  >;
+
+  /**
+   * @see {@link CancelBulkOperationCommand}
+   */
+  cancelBulkOperation(
+    args: CancelBulkOperationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelBulkOperationCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidEndpointError | ResourceNotFoundError
   >;
 
   /**
@@ -489,6 +516,17 @@ export interface DynamoDBService$ {
   ): Effect.Effect<
     DescribeBackupCommandOutput,
     Cause.TimeoutError | SdkError | BackupNotFoundError | InternalServerError | InvalidEndpointError
+  >;
+
+  /**
+   * @see {@link DescribeBulkOperationCommand}
+   */
+  describeBulkOperation(
+    args: DescribeBulkOperationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeBulkOperationCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidEndpointError | ResourceNotFoundError
   >;
 
   /**
@@ -773,6 +811,17 @@ export interface DynamoDBService$ {
   >;
 
   /**
+   * @see {@link ListBulkOperationsCommand}
+   */
+  listBulkOperations(
+    args: ListBulkOperationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListBulkOperationsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidEndpointError
+  >;
+
+  /**
    * @see {@link ListContributorInsightsCommand}
    */
   listContributorInsights(
@@ -1020,6 +1069,23 @@ export interface DynamoDBService$ {
     | RequestLimitExceededError
     | ResourceNotFoundError
     | ThrottlingError
+  >;
+
+  /**
+   * @see {@link StartBulkPutItemsCommand}
+   */
+  startBulkPutItems(
+    args: StartBulkPutItemsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartBulkPutItemsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | IdempotentParameterMismatchError
+    | InvalidEndpointError
+    | LimitExceededError
+    | ResourceInUseError
+    | ResourceNotFoundError
   >;
 
   /**

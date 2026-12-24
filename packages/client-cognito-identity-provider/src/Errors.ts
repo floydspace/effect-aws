@@ -1,6 +1,7 @@
 import type {
   AccessDeniedException,
   AliasExistsException,
+  CachedCIMDURLDoesNotExistException,
   CodeDeliveryFailureException,
   CodeMismatchException,
   ConcurrentModificationException,
@@ -64,6 +65,7 @@ import type { TaggedException } from "@effect-aws/commons/Errors";
 export const AllServiceErrors = [
   "AccessDeniedException",
   "AliasExistsException",
+  "CachedCIMDURLDoesNotExistException",
   "CodeDeliveryFailureException",
   "CodeMismatchException",
   "ConcurrentModificationException",
@@ -125,6 +127,7 @@ export const AllServiceErrors = [
 
 export type AccessDeniedError = TaggedException<AccessDeniedException>;
 export type AliasExistsError = TaggedException<AliasExistsException>;
+export type CachedCIMDURLDoesNotExistError = TaggedException<CachedCIMDURLDoesNotExistException>;
 export type CodeDeliveryFailureError = TaggedException<CodeDeliveryFailureException>;
 export type CodeMismatchError = TaggedException<CodeMismatchException>;
 export type ConcurrentModificationError = TaggedException<ConcurrentModificationException>;

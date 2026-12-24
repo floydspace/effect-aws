@@ -113,7 +113,7 @@ export interface DSQLService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateClusterCommandOutput,
-    Cause.TimeoutError | SdkError | ConflictError | ServiceQuotaExceededError | ValidationError
+    Cause.TimeoutError | SdkError | ConflictError | ResourceNotFoundError | ServiceQuotaExceededError | ValidationError
   >;
 
   /**

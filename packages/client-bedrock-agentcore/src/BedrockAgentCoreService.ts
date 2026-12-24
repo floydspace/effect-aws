@@ -2,6 +2,9 @@
  * @since 1.0.0
  */
 import {
+  AuthorizePaymentIntentCommand,
+  type AuthorizePaymentIntentCommandInput,
+  type AuthorizePaymentIntentCommandOutput,
   BatchCreateMemoryRecordsCommand,
   type BatchCreateMemoryRecordsCommandInput,
   type BatchCreateMemoryRecordsCommandOutput,
@@ -13,18 +16,30 @@ import {
   type BatchUpdateMemoryRecordsCommandOutput,
   type BedrockAgentCoreClient,
   type BedrockAgentCoreClientConfig,
+  CancelPaymentIntentCommand,
+  type CancelPaymentIntentCommandInput,
+  type CancelPaymentIntentCommandOutput,
+  CapturePaymentIntentCommand,
+  type CapturePaymentIntentCommandInput,
+  type CapturePaymentIntentCommandOutput,
   CompleteResourceTokenAuthCommand,
   type CompleteResourceTokenAuthCommandInput,
   type CompleteResourceTokenAuthCommandOutput,
   CreateABTestCommand,
   type CreateABTestCommandInput,
   type CreateABTestCommandOutput,
+  CreateBuyerApprovalUrlCommand,
+  type CreateBuyerApprovalUrlCommandInput,
+  type CreateBuyerApprovalUrlCommandOutput,
   CreateEventCommand,
   type CreateEventCommandInput,
   type CreateEventCommandOutput,
   CreatePaymentInstrumentCommand,
   type CreatePaymentInstrumentCommandInput,
   type CreatePaymentInstrumentCommandOutput,
+  CreatePaymentIntentCommand,
+  type CreatePaymentIntentCommandInput,
+  type CreatePaymentIntentCommandOutput,
   CreatePaymentSessionCommand,
   type CreatePaymentSessionCommandInput,
   type CreatePaymentSessionCommandOutput,
@@ -37,6 +52,9 @@ import {
   DeleteCapacityProviderSessionCommand,
   type DeleteCapacityProviderSessionCommandInput,
   type DeleteCapacityProviderSessionCommandOutput,
+  DeleteDatasetGenerationCommand,
+  type DeleteDatasetGenerationCommandInput,
+  type DeleteDatasetGenerationCommandOutput,
   DeleteEventCommand,
   type DeleteEventCommandInput,
   type DeleteEventCommandOutput,
@@ -61,6 +79,9 @@ import {
   GetAgentCardCommand,
   type GetAgentCardCommandInput,
   type GetAgentCardCommandOutput,
+  GetAgentInsightCommand,
+  type GetAgentInsightCommandInput,
+  type GetAgentInsightCommandOutput,
   GetBatchEvaluationCommand,
   type GetBatchEvaluationCommandInput,
   type GetBatchEvaluationCommandOutput,
@@ -70,6 +91,9 @@ import {
   GetCodeInterpreterSessionCommand,
   type GetCodeInterpreterSessionCommandInput,
   type GetCodeInterpreterSessionCommandOutput,
+  GetDatasetGenerationCommand,
+  type GetDatasetGenerationCommandInput,
+  type GetDatasetGenerationCommandOutput,
   GetEventCommand,
   type GetEventCommandInput,
   type GetEventCommandOutput,
@@ -82,6 +106,9 @@ import {
   GetPaymentInstrumentCommand,
   type GetPaymentInstrumentCommandInput,
   type GetPaymentInstrumentCommandOutput,
+  GetPaymentIntentCommand,
+  type GetPaymentIntentCommandInput,
+  type GetPaymentIntentCommandOutput,
   GetPaymentSessionCommand,
   type GetPaymentSessionCommandInput,
   type GetPaymentSessionCommandOutput,
@@ -109,6 +136,9 @@ import {
   IngestDataCommand,
   type IngestDataCommandInput,
   type IngestDataCommandOutput,
+  InitiatePaymentIntentCommand,
+  type InitiatePaymentIntentCommandInput,
+  type InitiatePaymentIntentCommandOutput,
   InvokeAgentRuntimeCommand,
   InvokeAgentRuntimeCommandCommand,
   type InvokeAgentRuntimeCommandCommandInput,
@@ -124,12 +154,18 @@ import {
   InvokeHarnessCommand,
   type InvokeHarnessCommandInput,
   type InvokeHarnessCommandOutput,
+  InvokeWebSearchCommand,
+  type InvokeWebSearchCommandInput,
+  type InvokeWebSearchCommandOutput,
   ListABTestsCommand,
   type ListABTestsCommandInput,
   type ListABTestsCommandOutput,
   ListActorsCommand,
   type ListActorsCommandInput,
   type ListActorsCommandOutput,
+  ListAgentInsightsCommand,
+  type ListAgentInsightsCommandInput,
+  type ListAgentInsightsCommandOutput,
   ListBatchEvaluationsCommand,
   type ListBatchEvaluationsCommandInput,
   type ListBatchEvaluationsCommandOutput,
@@ -139,6 +175,9 @@ import {
   ListCodeInterpreterSessionsCommand,
   type ListCodeInterpreterSessionsCommandInput,
   type ListCodeInterpreterSessionsCommandOutput,
+  ListDatasetGenerationsCommand,
+  type ListDatasetGenerationsCommandInput,
+  type ListDatasetGenerationsCommandOutput,
   ListEventsCommand,
   type ListEventsCommandInput,
   type ListEventsCommandOutput,
@@ -192,6 +231,9 @@ import {
   StartCodeInterpreterSessionCommand,
   type StartCodeInterpreterSessionCommandInput,
   type StartCodeInterpreterSessionCommandOutput,
+  StartDatasetGenerationCommand,
+  type StartDatasetGenerationCommandInput,
+  type StartDatasetGenerationCommandOutput,
   StartMemoryExtractionJobCommand,
   type StartMemoryExtractionJobCommandInput,
   type StartMemoryExtractionJobCommandOutput,
@@ -213,6 +255,9 @@ import {
   UpdateABTestCommand,
   type UpdateABTestCommandInput,
   type UpdateABTestCommandOutput,
+  UpdateAgentInsightCommand,
+  type UpdateAgentInsightCommandInput,
+  type UpdateAgentInsightCommandOutput,
   UpdateBrowserStreamCommand,
   type UpdateBrowserStreamCommandInput,
   type UpdateBrowserStreamCommandOutput,
@@ -248,17 +293,23 @@ import type {
 import { AllServiceErrors } from "./Errors.js";
 
 const commands = {
+  AuthorizePaymentIntentCommand,
   BatchCreateMemoryRecordsCommand,
   BatchDeleteMemoryRecordsCommand,
   BatchUpdateMemoryRecordsCommand,
+  CancelPaymentIntentCommand,
+  CapturePaymentIntentCommand,
   CompleteResourceTokenAuthCommand,
   CreateABTestCommand,
+  CreateBuyerApprovalUrlCommand,
   CreateEventCommand,
   CreatePaymentInstrumentCommand,
+  CreatePaymentIntentCommand,
   CreatePaymentSessionCommand,
   DeleteABTestCommand,
   DeleteBatchEvaluationCommand,
   DeleteCapacityProviderSessionCommand,
+  DeleteDatasetGenerationCommand,
   DeleteEventCommand,
   DeleteMemoryRecordCommand,
   DeletePaymentInstrumentCommand,
@@ -267,13 +318,16 @@ const commands = {
   EvaluateCommand,
   GetABTestCommand,
   GetAgentCardCommand,
+  GetAgentInsightCommand,
   GetBatchEvaluationCommand,
   GetBrowserSessionCommand,
   GetCodeInterpreterSessionCommand,
+  GetDatasetGenerationCommand,
   GetEventCommand,
   GetMemoryRecordCommand,
   GetPaymentInstrumentCommand,
   GetPaymentInstrumentBalanceCommand,
+  GetPaymentIntentCommand,
   GetPaymentSessionCommand,
   GetRecommendationCommand,
   GetResourceApiKeyCommand,
@@ -283,16 +337,20 @@ const commands = {
   GetWorkloadAccessTokenForJWTCommand,
   GetWorkloadAccessTokenForUserIdCommand,
   IngestDataCommand,
+  InitiatePaymentIntentCommand,
   InvokeAgentRuntimeCommand,
   InvokeAgentRuntimeCommandCommand,
   InvokeBrowserCommand,
   InvokeCodeInterpreterCommand,
   InvokeHarnessCommand,
+  InvokeWebSearchCommand,
   ListABTestsCommand,
   ListActorsCommand,
+  ListAgentInsightsCommand,
   ListBatchEvaluationsCommand,
   ListBrowserSessionsCommand,
   ListCodeInterpreterSessionsCommand,
+  ListDatasetGenerationsCommand,
   ListEventsCommand,
   ListMemoryExtractionJobsCommand,
   ListMemoryRecordsCommand,
@@ -307,6 +365,7 @@ const commands = {
   StartBatchEvaluationCommand,
   StartBrowserSessionCommand,
   StartCodeInterpreterSessionCommand,
+  StartDatasetGenerationCommand,
   StartMemoryExtractionJobCommand,
   StartRecommendationCommand,
   StopBatchEvaluationCommand,
@@ -314,6 +373,7 @@ const commands = {
   StopCodeInterpreterSessionCommand,
   StopRuntimeSessionCommand,
   UpdateABTestCommand,
+  UpdateAgentInsightCommand,
   UpdateBrowserStreamCommand,
 };
 
@@ -336,6 +396,24 @@ const paginators = {
  * @category models
  */
 export interface BedrockAgentCoreService$ {
+  /**
+   * @see {@link AuthorizePaymentIntentCommand}
+   */
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AuthorizePaymentIntentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
   /**
    * @see {@link BatchCreateMemoryRecordsCommand}
    */
@@ -391,6 +469,42 @@ export interface BedrockAgentCoreService$ {
   >;
 
   /**
+   * @see {@link CancelPaymentIntentCommand}
+   */
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelPaymentIntentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CapturePaymentIntentCommand}
+   */
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CapturePaymentIntentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link CompleteResourceTokenAuthCommand}
    */
   completeResourceTokenAuth(
@@ -424,6 +538,24 @@ export interface BedrockAgentCoreService$ {
     | ServiceQuotaExceededError
     | ThrottlingError
     | UnauthorizedError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateBuyerApprovalUrlCommand}
+   */
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateBuyerApprovalUrlCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
     | ValidationError
   >;
 
@@ -463,6 +595,25 @@ export interface BedrockAgentCoreService$ {
     | ResourceNotFoundError
     | ServiceQuotaExceededError
     | SubscriptionRequiredError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreatePaymentIntentCommand}
+   */
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreatePaymentIntentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
     | ThrottlingError
     | ValidationError
   >;
@@ -538,6 +689,25 @@ export interface BedrockAgentCoreService$ {
     | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteDatasetGenerationCommand}
+   */
+  deleteDatasetGeneration(
+    args: DeleteDatasetGenerationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDatasetGenerationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | UnauthorizedError
     | ValidationError
   >;
 
@@ -691,6 +861,23 @@ export interface BedrockAgentCoreService$ {
   >;
 
   /**
+   * @see {@link GetAgentInsightCommand}
+   */
+  getAgentInsight(
+    args: GetAgentInsightCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetAgentInsightCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link GetBatchEvaluationCommand}
    */
   getBatchEvaluation(
@@ -739,6 +926,24 @@ export interface BedrockAgentCoreService$ {
     | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetDatasetGenerationCommand}
+   */
+  getDatasetGeneration(
+    args: GetDatasetGenerationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetDatasetGenerationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | UnauthorizedError
     | ValidationError
   >;
 
@@ -805,6 +1010,23 @@ export interface BedrockAgentCoreService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetPaymentInstrumentBalanceCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetPaymentIntentCommand}
+   */
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetPaymentIntentCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
@@ -975,6 +1197,24 @@ export interface BedrockAgentCoreService$ {
   >;
 
   /**
+   * @see {@link InitiatePaymentIntentCommand}
+   */
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    InitiatePaymentIntentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link InvokeAgentRuntimeCommand}
    */
   invokeAgentRuntime(
@@ -1071,6 +1311,23 @@ export interface BedrockAgentCoreService$ {
   >;
 
   /**
+   * @see {@link InvokeWebSearchCommand}
+   */
+  invokeWebSearch(
+    args: InvokeWebSearchCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    InvokeWebSearchCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link ListABTestsCommand}
    */
   listABTests(
@@ -1137,6 +1394,17 @@ export interface BedrockAgentCoreService$ {
   >;
 
   /**
+   * @see {@link ListAgentInsightsCommand}
+   */
+  listAgentInsights(
+    args: ListAgentInsightsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListAgentInsightsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  /**
    * @see {@link ListBatchEvaluationsCommand}
    */
   listBatchEvaluations(
@@ -1198,6 +1466,24 @@ export interface BedrockAgentCoreService$ {
     | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link ListDatasetGenerationsCommand}
+   */
+  listDatasetGenerations(
+    args: ListDatasetGenerationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListDatasetGenerationsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | UnauthorizedError
     | ValidationError
   >;
 
@@ -1545,6 +1831,26 @@ export interface BedrockAgentCoreService$ {
   >;
 
   /**
+   * @see {@link StartDatasetGenerationCommand}
+   */
+  startDatasetGeneration(
+    args: StartDatasetGenerationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartDatasetGenerationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
+    | ThrottlingError
+    | UnauthorizedError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link StartMemoryExtractionJobCommand}
    */
   startMemoryExtractionJob(
@@ -1676,6 +1982,24 @@ export interface BedrockAgentCoreService$ {
     | ServiceQuotaExceededError
     | ThrottlingError
     | UnauthorizedError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateAgentInsightCommand}
+   */
+  updateAgentInsight(
+    args: UpdateAgentInsightCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateAgentInsightCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
     | ValidationError
   >;
 

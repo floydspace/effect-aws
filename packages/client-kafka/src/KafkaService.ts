@@ -8,6 +8,9 @@ import {
   BatchDisassociateScramSecretCommand,
   type BatchDisassociateScramSecretCommandInput,
   type BatchDisassociateScramSecretCommandOutput,
+  CreateAssessmentCommand,
+  type CreateAssessmentCommandInput,
+  type CreateAssessmentCommandOutput,
   CreateChannelCommand,
   type CreateChannelCommandInput,
   type CreateChannelCommandOutput,
@@ -29,6 +32,9 @@ import {
   CreateVpcConnectionCommand,
   type CreateVpcConnectionCommandInput,
   type CreateVpcConnectionCommandOutput,
+  DeleteAssessmentCommand,
+  type DeleteAssessmentCommandInput,
+  type DeleteAssessmentCommandOutput,
   DeleteChannelCommand,
   type DeleteChannelCommandInput,
   type DeleteChannelCommandOutput,
@@ -50,6 +56,9 @@ import {
   DeleteVpcConnectionCommand,
   type DeleteVpcConnectionCommandInput,
   type DeleteVpcConnectionCommandOutput,
+  DescribeAssessmentCommand,
+  type DescribeAssessmentCommandInput,
+  type DescribeAssessmentCommandOutput,
   DescribeChannelCommand,
   type DescribeChannelCommandInput,
   type DescribeChannelCommandOutput,
@@ -80,6 +89,9 @@ import {
   DescribeTopicPartitionsCommand,
   type DescribeTopicPartitionsCommandInput,
   type DescribeTopicPartitionsCommandOutput,
+  DescribeTopicReassignmentCommand,
+  type DescribeTopicReassignmentCommandInput,
+  type DescribeTopicReassignmentCommandOutput,
   DescribeVpcConnectionCommand,
   type DescribeVpcConnectionCommandInput,
   type DescribeVpcConnectionCommandOutput,
@@ -94,6 +106,12 @@ import {
   type GetCompatibleKafkaVersionsCommandOutput,
   type KafkaClient,
   type KafkaClientConfig,
+  ListAssessmentFindingsCommand,
+  type ListAssessmentFindingsCommandInput,
+  type ListAssessmentFindingsCommandOutput,
+  ListAssessmentsCommand,
+  type ListAssessmentsCommandInput,
+  type ListAssessmentsCommandOutput,
   ListChannelsCommand,
   type ListChannelsCommandInput,
   type ListChannelsCommandOutput,
@@ -133,6 +151,9 @@ import {
   ListTagsForResourceCommand,
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
+  ListTopicReassignmentsCommand,
+  type ListTopicReassignmentsCommandInput,
+  type ListTopicReassignmentsCommandOutput,
   ListTopicsCommand,
   type ListTopicsCommandInput,
   type ListTopicsCommandOutput,
@@ -162,6 +183,12 @@ import {
   RejectClientVpcConnectionCommand,
   type RejectClientVpcConnectionCommandInput,
   type RejectClientVpcConnectionCommandOutput,
+  StartTopicReassignmentCommand,
+  type StartTopicReassignmentCommandInput,
+  type StartTopicReassignmentCommandOutput,
+  StopTopicReassignmentCommand,
+  type StopTopicReassignmentCommandInput,
+  type StopTopicReassignmentCommandOutput,
   TagResourceCommand,
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -246,6 +273,7 @@ import * as KafkaServiceConfig from "./KafkaServiceConfig.js";
 const commands = {
   BatchAssociateScramSecretCommand,
   BatchDisassociateScramSecretCommand,
+  CreateAssessmentCommand,
   CreateChannelCommand,
   CreateClusterCommand,
   CreateClusterV2Command,
@@ -253,6 +281,7 @@ const commands = {
   CreateReplicatorCommand,
   CreateTopicCommand,
   CreateVpcConnectionCommand,
+  DeleteAssessmentCommand,
   DeleteChannelCommand,
   DeleteClusterCommand,
   DeleteClusterPolicyCommand,
@@ -260,6 +289,7 @@ const commands = {
   DeleteReplicatorCommand,
   DeleteTopicCommand,
   DeleteVpcConnectionCommand,
+  DescribeAssessmentCommand,
   DescribeChannelCommand,
   DescribeClusterCommand,
   DescribeClusterOperationCommand,
@@ -270,10 +300,13 @@ const commands = {
   DescribeReplicatorCommand,
   DescribeTopicCommand,
   DescribeTopicPartitionsCommand,
+  DescribeTopicReassignmentCommand,
   DescribeVpcConnectionCommand,
   GetBootstrapBrokersCommand,
   GetClusterPolicyCommand,
   GetCompatibleKafkaVersionsCommand,
+  ListAssessmentFindingsCommand,
+  ListAssessmentsCommand,
   ListChannelsCommand,
   ListClientVpcConnectionsCommand,
   ListClusterOperationsCommand,
@@ -287,11 +320,14 @@ const commands = {
   ListReplicatorsCommand,
   ListScramSecretsCommand,
   ListTagsForResourceCommand,
+  ListTopicReassignmentsCommand,
   ListTopicsCommand,
   ListVpcConnectionsCommand,
   PutClusterPolicyCommand,
   RebootBrokerCommand,
   RejectClientVpcConnectionCommand,
+  StartTopicReassignmentCommand,
+  StopTopicReassignmentCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateBrokerCountCommand,
@@ -362,6 +398,26 @@ export interface KafkaService$ {
     | Cause.TimeoutError
     | SdkError
     | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
+   * @see {@link CreateAssessmentCommand}
+   */
+  createAssessment(
+    args: CreateAssessmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateAssessmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
     | ForbiddenError
     | InternalServerError
     | NotFoundError
@@ -514,6 +570,26 @@ export interface KafkaService$ {
   >;
 
   /**
+   * @see {@link DeleteAssessmentCommand}
+   */
+  deleteAssessment(
+    args: DeleteAssessmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteAssessmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
    * @see {@link DeleteChannelCommand}
    */
   deleteChannel(
@@ -617,6 +693,25 @@ export interface KafkaService$ {
   ): Effect.Effect<
     DeleteVpcConnectionCommandOutput,
     Cause.TimeoutError | SdkError | BadRequestError | ForbiddenError | InternalServerError | NotFoundError
+  >;
+
+  /**
+   * @see {@link DescribeAssessmentCommand}
+   */
+  describeAssessment(
+    args: DescribeAssessmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeAssessmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
   >;
 
   /**
@@ -812,6 +907,25 @@ export interface KafkaService$ {
   >;
 
   /**
+   * @see {@link DescribeTopicReassignmentCommand}
+   */
+  describeTopicReassignment(
+    args: DescribeTopicReassignmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeTopicReassignmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
    * @see {@link DescribeVpcConnectionCommand}
    */
   describeVpcConnection(
@@ -865,6 +979,45 @@ export interface KafkaService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetCompatibleKafkaVersionsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
+   * @see {@link ListAssessmentFindingsCommand}
+   */
+  listAssessmentFindings(
+    args: ListAssessmentFindingsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListAssessmentFindingsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
+   * @see {@link ListAssessmentsCommand}
+   */
+  listAssessments(
+    args: ListAssessmentsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListAssessmentsCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | BadRequestError
@@ -1202,6 +1355,25 @@ export interface KafkaService$ {
   >;
 
   /**
+   * @see {@link ListTopicReassignmentsCommand}
+   */
+  listTopicReassignments(
+    args: ListTopicReassignmentsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListTopicReassignmentsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
    * @see {@link ListTopicsCommand}
    */
   listTopics(
@@ -1307,6 +1479,45 @@ export interface KafkaService$ {
     | ForbiddenError
     | InternalServerError
     | ServiceUnavailableError
+    | UnauthorizedError
+  >;
+
+  /**
+   * @see {@link StartTopicReassignmentCommand}
+   */
+  startTopicReassignment(
+    args: StartTopicReassignmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartTopicReassignmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
+   * @see {@link StopTopicReassignmentCommand}
+   */
+  stopTopicReassignment(
+    args: StopTopicReassignmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StopTopicReassignmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
     | UnauthorizedError
   >;
 

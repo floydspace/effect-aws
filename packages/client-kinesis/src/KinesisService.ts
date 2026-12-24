@@ -2,12 +2,21 @@
  * @since 1.0.0
  */
 import {
+  AcknowledgeDeadLetterQueueRecordsCommand,
+  type AcknowledgeDeadLetterQueueRecordsCommandInput,
+  type AcknowledgeDeadLetterQueueRecordsCommandOutput,
+  AcknowledgeQueueRecordsCommand,
+  type AcknowledgeQueueRecordsCommandInput,
+  type AcknowledgeQueueRecordsCommandOutput,
   AddTagsToStreamCommand,
   type AddTagsToStreamCommandInput,
   type AddTagsToStreamCommandOutput,
   CreateChannelCommand,
   type CreateChannelCommandInput,
   type CreateChannelCommandOutput,
+  CreateQueueCommand,
+  type CreateQueueCommandInput,
+  type CreateQueueCommandOutput,
   CreateStreamCommand,
   type CreateStreamCommandInput,
   type CreateStreamCommandOutput,
@@ -17,6 +26,9 @@ import {
   DeleteChannelCommand,
   type DeleteChannelCommandInput,
   type DeleteChannelCommandOutput,
+  DeleteQueueCommand,
+  type DeleteQueueCommandInput,
+  type DeleteQueueCommandOutput,
   DeleteResourcePolicyCommand,
   type DeleteResourcePolicyCommandInput,
   type DeleteResourcePolicyCommandOutput,
@@ -35,6 +47,9 @@ import {
   DescribeLimitsCommand,
   type DescribeLimitsCommandInput,
   type DescribeLimitsCommandOutput,
+  DescribeQueueCommand,
+  type DescribeQueueCommandInput,
+  type DescribeQueueCommandOutput,
   DescribeStreamCommand,
   type DescribeStreamCommandInput,
   type DescribeStreamCommandOutput,
@@ -67,6 +82,9 @@ import {
   ListChannelsCommand,
   type ListChannelsCommandInput,
   type ListChannelsCommandOutput,
+  ListQueuesCommand,
+  type ListQueuesCommandInput,
+  type ListQueuesCommandOutput,
   ListShardsCommand,
   type ListShardsCommandInput,
   type ListShardsCommandOutput,
@@ -97,12 +115,21 @@ import {
   PutResourcePolicyCommand,
   type PutResourcePolicyCommandInput,
   type PutResourcePolicyCommandOutput,
+  ReceiveDeadLetterQueueRecordsCommand,
+  type ReceiveDeadLetterQueueRecordsCommandInput,
+  type ReceiveDeadLetterQueueRecordsCommandOutput,
+  ReceiveQueueRecordsCommand,
+  type ReceiveQueueRecordsCommandInput,
+  type ReceiveQueueRecordsCommandOutput,
   RegisterStreamConsumerCommand,
   type RegisterStreamConsumerCommandInput,
   type RegisterStreamConsumerCommandOutput,
   RemoveTagsFromStreamCommand,
   type RemoveTagsFromStreamCommandInput,
   type RemoveTagsFromStreamCommandOutput,
+  RestoreDeadLetterQueueRecordsCommand,
+  type RestoreDeadLetterQueueRecordsCommandInput,
+  type RestoreDeadLetterQueueRecordsCommandOutput,
   SplitShardCommand,
   type SplitShardCommandInput,
   type SplitShardCommandOutput,
@@ -127,9 +154,18 @@ import {
   UpdateChannelCommand,
   type UpdateChannelCommandInput,
   type UpdateChannelCommandOutput,
+  UpdateDeadLetterQueueRecordsVisibilityCommand,
+  type UpdateDeadLetterQueueRecordsVisibilityCommandInput,
+  type UpdateDeadLetterQueueRecordsVisibilityCommandOutput,
   UpdateMaxRecordSizeCommand,
   type UpdateMaxRecordSizeCommandInput,
   type UpdateMaxRecordSizeCommandOutput,
+  UpdateQueueCommand,
+  type UpdateQueueCommandInput,
+  type UpdateQueueCommandOutput,
+  UpdateQueueRecordsVisibilityCommand,
+  type UpdateQueueRecordsVisibilityCommandInput,
+  type UpdateQueueRecordsVisibilityCommandOutput,
   UpdateShardCountCommand,
   type UpdateShardCountCommandInput,
   type UpdateShardCountCommandOutput,
@@ -176,17 +212,22 @@ import * as Instance from "./KinesisClientInstance.js";
 import * as KinesisServiceConfig from "./KinesisServiceConfig.js";
 
 const commands = {
+  AcknowledgeDeadLetterQueueRecordsCommand,
+  AcknowledgeQueueRecordsCommand,
   AddTagsToStreamCommand,
   CreateChannelCommand,
+  CreateQueueCommand,
   CreateStreamCommand,
   DecreaseStreamRetentionPeriodCommand,
   DeleteChannelCommand,
+  DeleteQueueCommand,
   DeleteResourcePolicyCommand,
   DeleteStreamCommand,
   DeregisterStreamConsumerCommand,
   DescribeAccountSettingsCommand,
   DescribeChannelCommand,
   DescribeLimitsCommand,
+  DescribeQueueCommand,
   DescribeStreamCommand,
   DescribeStreamConsumerCommand,
   DescribeStreamSummaryCommand,
@@ -197,6 +238,7 @@ const commands = {
   GetShardIteratorCommand,
   IncreaseStreamRetentionPeriodCommand,
   ListChannelsCommand,
+  ListQueuesCommand,
   ListShardsCommand,
   ListStreamConsumersCommand,
   ListStreamsCommand,
@@ -206,8 +248,11 @@ const commands = {
   PutRecordCommand,
   PutRecordsCommand,
   PutResourcePolicyCommand,
+  ReceiveDeadLetterQueueRecordsCommand,
+  ReceiveQueueRecordsCommand,
   RegisterStreamConsumerCommand,
   RemoveTagsFromStreamCommand,
+  RestoreDeadLetterQueueRecordsCommand,
   SplitShardCommand,
   StartStreamEncryptionCommand,
   StopStreamEncryptionCommand,
@@ -216,7 +261,10 @@ const commands = {
   UntagResourceCommand,
   UpdateAccountSettingsCommand,
   UpdateChannelCommand,
+  UpdateDeadLetterQueueRecordsVisibilityCommand,
   UpdateMaxRecordSizeCommand,
+  UpdateQueueCommand,
+  UpdateQueueRecordsVisibilityCommand,
   UpdateShardCountCommand,
   UpdateStreamModeCommand,
   UpdateStreamRecordDistributionStrategyCommand,
@@ -234,6 +282,38 @@ const paginators = {
  * @category models
  */
 export interface KinesisService$ {
+  /**
+   * @see {@link AcknowledgeDeadLetterQueueRecordsCommand}
+   */
+  acknowledgeDeadLetterQueueRecords(
+    args: AcknowledgeDeadLetterQueueRecordsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AcknowledgeDeadLetterQueueRecordsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link AcknowledgeQueueRecordsCommand}
+   */
+  acknowledgeQueueRecords(
+    args: AcknowledgeQueueRecordsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AcknowledgeQueueRecordsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | ResourceNotFoundError
+  >;
+
   /**
    * @see {@link AddTagsToStreamCommand}
    */
@@ -269,6 +349,25 @@ export interface KinesisService$ {
     | KMSNotFoundError
     | KMSOptInRequiredError
     | KMSThrottlingError
+    | LimitExceededError
+    | ResourceInUseError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateQueueCommand}
+   */
+  createQueue(
+    args: CreateQueueCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateQueueCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
     | ResourceNotFoundError
@@ -321,6 +420,24 @@ export interface KinesisService$ {
   >;
 
   /**
+   * @see {@link DeleteQueueCommand}
+   */
+  deleteQueue(
+    args: DeleteQueueCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteQueueCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | LimitExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link DeleteResourcePolicyCommand}
    */
   deleteResourcePolicy(
@@ -331,10 +448,12 @@ export interface KinesisService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
     | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -402,6 +521,24 @@ export interface KinesisService$ {
   ): Effect.Effect<
     DescribeLimitsCommandOutput,
     Cause.TimeoutError | SdkError | LimitExceededError
+  >;
+
+  /**
+   * @see {@link DescribeQueueCommand}
+   */
+  describeQueue(
+    args: DescribeQueueCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeQueueCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | LimitExceededError
+    | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -517,10 +654,12 @@ export interface KinesisService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
     | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -584,6 +723,24 @@ export interface KinesisService$ {
     | SdkError
     | AccessDeniedError
     | ExpiredNextTokenError
+    | InvalidArgumentError
+    | LimitExceededError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link ListQueuesCommand}
+   */
+  listQueues(
+    args: ListQueuesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListQueuesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ExpiredNextTokenError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ValidationError
@@ -668,10 +825,12 @@ export interface KinesisService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
     | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -767,9 +926,55 @@ export interface KinesisService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link ReceiveDeadLetterQueueRecordsCommand}
+   */
+  receiveDeadLetterQueueRecords(
+    args: ReceiveDeadLetterQueueRecordsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ReceiveDeadLetterQueueRecordsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | KMSAccessDeniedError
+    | KMSDisabledError
+    | KMSInvalidStateError
+    | KMSNotFoundError
+    | KMSOptInRequiredError
+    | KMSThrottlingError
+    | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link ReceiveQueueRecordsCommand}
+   */
+  receiveQueueRecords(
+    args: ReceiveQueueRecordsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ReceiveQueueRecordsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | KMSAccessDeniedError
+    | KMSDisabledError
+    | KMSInvalidStateError
+    | KMSNotFoundError
+    | KMSOptInRequiredError
+    | KMSThrottlingError
     | ResourceNotFoundError
   >;
 
@@ -803,6 +1008,22 @@ export interface KinesisService$ {
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
+    | ResourceNotFoundError
+  >;
+
+  /**
+   * @see {@link RestoreDeadLetterQueueRecordsCommand}
+   */
+  restoreDeadLetterQueueRecords(
+    args: RestoreDeadLetterQueueRecordsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RestoreDeadLetterQueueRecordsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
     | ResourceNotFoundError
   >;
 
@@ -893,10 +1114,12 @@ export interface KinesisService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
     | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -910,10 +1133,12 @@ export interface KinesisService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | InternalFailureError
     | InvalidArgumentError
     | LimitExceededError
     | ResourceInUseError
     | ResourceNotFoundError
+    | ValidationError
   >;
 
   /**
@@ -946,6 +1171,22 @@ export interface KinesisService$ {
   >;
 
   /**
+   * @see {@link UpdateDeadLetterQueueRecordsVisibilityCommand}
+   */
+  updateDeadLetterQueueRecordsVisibility(
+    args: UpdateDeadLetterQueueRecordsVisibilityCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateDeadLetterQueueRecordsVisibilityCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | ResourceNotFoundError
+  >;
+
+  /**
    * @see {@link UpdateMaxRecordSizeCommand}
    */
   updateMaxRecordSize(
@@ -961,6 +1202,41 @@ export interface KinesisService$ {
     | ResourceInUseError
     | ResourceNotFoundError
     | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateQueueCommand}
+   */
+  updateQueue(
+    args: UpdateQueueCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateQueueCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | LimitExceededError
+    | ResourceInUseError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateQueueRecordsVisibilityCommand}
+   */
+  updateQueueRecordsVisibility(
+    args: UpdateQueueRecordsVisibilityCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateQueueRecordsVisibilityCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalFailureError
+    | InvalidArgumentError
+    | ResourceNotFoundError
   >;
 
   /**

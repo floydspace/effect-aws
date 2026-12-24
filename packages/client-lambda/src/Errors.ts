@@ -42,6 +42,8 @@ import type {
   ResourceInUseException,
   ResourceNotFoundException,
   ResourceNotReadyException,
+  RuntimeAliasDeletedException,
+  RuntimeVersionDeletedException,
   S3FilesMountConnectivityException,
   S3FilesMountFailureException,
   S3FilesMountTimeoutException,
@@ -102,6 +104,8 @@ export const AllServiceErrors = [
   "ResourceInUseException",
   "ResourceNotFoundException",
   "ResourceNotReadyException",
+  "RuntimeAliasDeletedException",
+  "RuntimeVersionDeletedException",
   "S3FilesMountConnectivityException",
   "S3FilesMountFailureException",
   "S3FilesMountTimeoutException",
@@ -162,6 +166,8 @@ export type ResourceConflictError = TaggedException<ResourceConflictException>;
 export type ResourceInUseError = TaggedException<ResourceInUseException>;
 export type ResourceNotFoundError = TaggedException<ResourceNotFoundException>;
 export type ResourceNotReadyError = TaggedException<ResourceNotReadyException>;
+export type RuntimeAliasDeletedError = TaggedException<RuntimeAliasDeletedException>;
+export type RuntimeVersionDeletedError = TaggedException<RuntimeVersionDeletedException>;
 export type S3FilesMountConnectivityError = TaggedException<S3FilesMountConnectivityException>;
 export type S3FilesMountFailureError = TaggedException<S3FilesMountFailureException>;
 export type S3FilesMountTimeoutError = TaggedException<S3FilesMountTimeoutException>;

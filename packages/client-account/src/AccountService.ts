@@ -10,6 +10,9 @@ import {
   DeleteAlternateContactCommand,
   type DeleteAlternateContactCommandInput,
   type DeleteAlternateContactCommandOutput,
+  DeleteMpaConfigurationCommand,
+  type DeleteMpaConfigurationCommandInput,
+  type DeleteMpaConfigurationCommandOutput,
   DisableRegionCommand,
   type DisableRegionCommandInput,
   type DisableRegionCommandOutput,
@@ -28,6 +31,9 @@ import {
   GetGovCloudAccountInformationCommand,
   type GetGovCloudAccountInformationCommandInput,
   type GetGovCloudAccountInformationCommandOutput,
+  GetMpaConfigurationCommand,
+  type GetMpaConfigurationCommandInput,
+  type GetMpaConfigurationCommandOutput,
   GetPrimaryEmailCommand,
   type GetPrimaryEmailCommandInput,
   type GetPrimaryEmailCommandOutput,
@@ -50,9 +56,18 @@ import {
   PutContactInformationCommand,
   type PutContactInformationCommandInput,
   type PutContactInformationCommandOutput,
+  PutMpaConfigurationCommand,
+  type PutMpaConfigurationCommandInput,
+  type PutMpaConfigurationCommandOutput,
+  SendPhoneNumberVerificationCommand,
+  type SendPhoneNumberVerificationCommandInput,
+  type SendPhoneNumberVerificationCommandOutput,
   StartPrimaryEmailUpdateCommand,
   type StartPrimaryEmailUpdateCommandInput,
   type StartPrimaryEmailUpdateCommandOutput,
+  VerifyPhoneNumberCommand,
+  type VerifyPhoneNumberCommandInput,
+  type VerifyPhoneNumberCommandOutput,
 } from "@aws-sdk/client-account";
 import * as Service from "@effect-aws/commons/Service";
 import type * as ServiceLogger from "@effect-aws/commons/ServiceLogger";
@@ -79,12 +94,14 @@ import { AllServiceErrors } from "./Errors.js";
 const commands = {
   AcceptPrimaryEmailUpdateCommand,
   DeleteAlternateContactCommand,
+  DeleteMpaConfigurationCommand,
   DisableRegionCommand,
   EnableRegionCommand,
   GetAccountInformationCommand,
   GetAlternateContactCommand,
   GetContactInformationCommand,
   GetGovCloudAccountInformationCommand,
+  GetMpaConfigurationCommand,
   GetPrimaryEmailCommand,
   GetPrimaryEmailUpdateStatusCommand,
   GetRegionOptStatusCommand,
@@ -92,7 +109,10 @@ const commands = {
   PutAccountNameCommand,
   PutAlternateContactCommand,
   PutContactInformationCommand,
+  PutMpaConfigurationCommand,
+  SendPhoneNumberVerificationCommand,
   StartPrimaryEmailUpdateCommand,
+  VerifyPhoneNumberCommand,
 };
 
 const paginators = {
@@ -135,6 +155,23 @@ export interface AccountService$ {
     | AccessDeniedError
     | InternalServerError
     | ResourceNotFoundError
+    | TooManyRequestsError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteMpaConfigurationCommand}
+   */
+  deleteMpaConfiguration(
+    args: DeleteMpaConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteMpaConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
     | TooManyRequestsError
     | ValidationError
   >;
@@ -237,6 +274,17 @@ export interface AccountService$ {
   >;
 
   /**
+   * @see {@link GetMpaConfigurationCommand}
+   */
+  getMpaConfiguration(
+    args: GetMpaConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetMpaConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link GetPrimaryEmailCommand}
    */
   getPrimaryEmail(
@@ -334,6 +382,41 @@ export interface AccountService$ {
   >;
 
   /**
+   * @see {@link PutMpaConfigurationCommand}
+   */
+  putMpaConfiguration(
+    args: PutMpaConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutMpaConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | TooManyRequestsError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link SendPhoneNumberVerificationCommand}
+   */
+  sendPhoneNumberVerification(
+    args: SendPhoneNumberVerificationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    SendPhoneNumberVerificationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link StartPrimaryEmailUpdateCommand}
    */
   startPrimaryEmailUpdate(
@@ -341,6 +424,24 @@ export interface AccountService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     StartPrimaryEmailUpdateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link VerifyPhoneNumberCommand}
+   */
+  verifyPhoneNumber(
+    args: VerifyPhoneNumberCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    VerifyPhoneNumberCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError

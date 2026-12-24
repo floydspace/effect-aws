@@ -58,6 +58,9 @@ import {
   DeleteStackSetCommand,
   type DeleteStackSetCommandInput,
   type DeleteStackSetCommandOutput,
+  DeleteTypePolicyCommand,
+  type DeleteTypePolicyCommandInput,
+  type DeleteTypePolicyCommandOutput,
   DeregisterTypeCommand,
   type DeregisterTypeCommandInput,
   type DeregisterTypeCommandOutput,
@@ -154,6 +157,9 @@ import {
   GetTemplateSummaryCommand,
   type GetTemplateSummaryCommandInput,
   type GetTemplateSummaryCommandOutput,
+  GetTypePolicyCommand,
+  type GetTypePolicyCommandInput,
+  type GetTypePolicyCommandOutput,
   ImportStacksToStackSetCommand,
   type ImportStacksToStackSetCommandInput,
   type ImportStacksToStackSetCommandOutput,
@@ -247,6 +253,9 @@ import {
   PublishTypeCommand,
   type PublishTypeCommandInput,
   type PublishTypeCommandOutput,
+  PutTypePolicyCommand,
+  type PutTypePolicyCommandInput,
+  type PutTypePolicyCommandOutput,
   RecordHandlerProgressCommand,
   type RecordHandlerProgressCommandInput,
   type RecordHandlerProgressCommandOutput,
@@ -256,9 +265,15 @@ import {
   RegisterTypeCommand,
   type RegisterTypeCommandInput,
   type RegisterTypeCommandOutput,
+  RemoveAliasCommand,
+  type RemoveAliasCommandInput,
+  type RemoveAliasCommandOutput,
   RollbackStackCommand,
   type RollbackStackCommandInput,
   type RollbackStackCommandOutput,
+  SetAliasCommand,
+  type SetAliasCommandInput,
+  type SetAliasCommandOutput,
   SetStackPolicyCommand,
   type SetStackPolicyCommandInput,
   type SetStackPolicyCommandOutput,
@@ -340,6 +355,8 @@ import type {
   TokenAlreadyExistsError,
   TypeConfigurationNotFoundError,
   TypeNotFoundError,
+  TypePolicyNotFoundError,
+  ValidationError,
 } from "./Errors.js";
 import { AllServiceErrors } from "./Errors.js";
 
@@ -362,6 +379,7 @@ const commands = {
   DeleteStackCommand,
   DeleteStackInstancesCommand,
   DeleteStackSetCommand,
+  DeleteTypePolicyCommand,
   DeregisterTypeCommand,
   DescribeAccountLimitsCommand,
   DescribeChangeSetCommand,
@@ -394,6 +412,7 @@ const commands = {
   GetStackPolicyCommand,
   GetTemplateCommand,
   GetTemplateSummaryCommand,
+  GetTypePolicyCommand,
   ImportStacksToStackSetCommand,
   ListChangeSetsCommand,
   ListExportsCommand,
@@ -417,10 +436,13 @@ const commands = {
   ListTypeVersionsCommand,
   ListTypesCommand,
   PublishTypeCommand,
+  PutTypePolicyCommand,
   RecordHandlerProgressCommand,
   RegisterPublisherCommand,
   RegisterTypeCommand,
+  RemoveAliasCommand,
   RollbackStackCommand,
+  SetAliasCommand,
   SetStackPolicyCommand,
   SetTypeConfigurationCommand,
   SetTypeDefaultVersionCommand,
@@ -682,6 +704,17 @@ export interface CloudFormationService$ {
   ): Effect.Effect<
     DeleteStackSetCommandOutput,
     Cause.TimeoutError | SdkError | OperationInProgressError | StackSetNotEmptyError
+  >;
+
+  /**
+   * @see {@link DeleteTypePolicyCommand}
+   */
+  deleteTypePolicy(
+    args: DeleteTypePolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteTypePolicyCommandOutput,
+    Cause.TimeoutError | SdkError | CFNRegistryError | TypeNotFoundError
   >;
 
   /**
@@ -1072,6 +1105,17 @@ export interface CloudFormationService$ {
   >;
 
   /**
+   * @see {@link GetTypePolicyCommand}
+   */
+  getTypePolicy(
+    args: GetTypePolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTypePolicyCommandOutput,
+    Cause.TimeoutError | SdkError | CFNRegistryError | TypeNotFoundError | TypePolicyNotFoundError
+  >;
+
+  /**
    * @see {@link ImportStacksToStackSetCommand}
    */
   importStacksToStackSet(
@@ -1432,6 +1476,17 @@ export interface CloudFormationService$ {
   >;
 
   /**
+   * @see {@link PutTypePolicyCommand}
+   */
+  putTypePolicy(
+    args: PutTypePolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutTypePolicyCommandOutput,
+    Cause.TimeoutError | SdkError | CFNRegistryError | TypeNotFoundError | ValidationError
+  >;
+
+  /**
    * @see {@link RecordHandlerProgressCommand}
    */
   recordHandlerProgress(
@@ -1465,6 +1520,17 @@ export interface CloudFormationService$ {
   >;
 
   /**
+   * @see {@link RemoveAliasCommand}
+   */
+  removeAlias(
+    args: RemoveAliasCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RemoveAliasCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
    * @see {@link RollbackStackCommand}
    */
   rollbackStack(
@@ -1473,6 +1539,17 @@ export interface CloudFormationService$ {
   ): Effect.Effect<
     RollbackStackCommandOutput,
     Cause.TimeoutError | SdkError | TokenAlreadyExistsError
+  >;
+
+  /**
+   * @see {@link SetAliasCommand}
+   */
+  setAlias(
+    args: SetAliasCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    SetAliasCommandOutput,
+    Cause.TimeoutError | SdkError | AlreadyExistsError | LimitExceededError
   >;
 
   /**

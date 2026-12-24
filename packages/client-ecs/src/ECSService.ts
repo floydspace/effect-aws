@@ -2,6 +2,9 @@
  * @since 1.0.0
  */
 import {
+  AssociateGatewayWithClusterCommand,
+  type AssociateGatewayWithClusterCommandInput,
+  type AssociateGatewayWithClusterCommandOutput,
   ContinueServiceDeploymentCommand,
   type ContinueServiceDeploymentCommandInput,
   type ContinueServiceDeploymentCommandOutput,
@@ -17,6 +20,9 @@ import {
   CreateExpressGatewayServiceCommand,
   type CreateExpressGatewayServiceCommandInput,
   type CreateExpressGatewayServiceCommandOutput,
+  CreateGatewayCommand,
+  type CreateGatewayCommandInput,
+  type CreateGatewayCommandOutput,
   CreateServiceCommand,
   type CreateServiceCommandInput,
   type CreateServiceCommandOutput,
@@ -44,6 +50,9 @@ import {
   DeleteExpressGatewayServiceCommand,
   type DeleteExpressGatewayServiceCommandInput,
   type DeleteExpressGatewayServiceCommandOutput,
+  DeleteGatewayCommand,
+  type DeleteGatewayCommandInput,
+  type DeleteGatewayCommandOutput,
   DeleteServiceCommand,
   type DeleteServiceCommandInput,
   type DeleteServiceCommandOutput,
@@ -83,6 +92,15 @@ import {
   DescribeExpressGatewayServiceCommand,
   type DescribeExpressGatewayServiceCommandInput,
   type DescribeExpressGatewayServiceCommandOutput,
+  DescribeGatewayCommand,
+  type DescribeGatewayCommandInput,
+  type DescribeGatewayCommandOutput,
+  DescribeGatewayResourcesCommand,
+  type DescribeGatewayResourcesCommandInput,
+  type DescribeGatewayResourcesCommandOutput,
+  DescribeGatewayRouteCommand,
+  type DescribeGatewayRouteCommandInput,
+  type DescribeGatewayRouteCommandOutput,
   DescribeServiceDeploymentsCommand,
   type DescribeServiceDeploymentsCommandInput,
   type DescribeServiceDeploymentsCommandOutput,
@@ -101,6 +119,9 @@ import {
   DescribeTaskSetsCommand,
   type DescribeTaskSetsCommandInput,
   type DescribeTaskSetsCommandOutput,
+  DisassociateGatewayFromClusterCommand,
+  type DisassociateGatewayFromClusterCommandInput,
+  type DisassociateGatewayFromClusterCommandOutput,
   DiscoverPollEndpointCommand,
   type DiscoverPollEndpointCommandInput,
   type DiscoverPollEndpointCommandOutput,
@@ -133,6 +154,15 @@ import {
   ListDaemonTaskDefinitionsCommand,
   type ListDaemonTaskDefinitionsCommandInput,
   type ListDaemonTaskDefinitionsCommandOutput,
+  ListGatewayClusterAssociationsCommand,
+  type ListGatewayClusterAssociationsCommandInput,
+  type ListGatewayClusterAssociationsCommandOutput,
+  ListGatewayRoutesCommand,
+  type ListGatewayRoutesCommandInput,
+  type ListGatewayRoutesCommandOutput,
+  ListGatewaysCommand,
+  type ListGatewaysCommandInput,
+  type ListGatewaysCommandOutput,
   ListServiceDeploymentsCommand,
   type ListServiceDeploymentsCommandInput,
   type ListServiceDeploymentsCommandOutput,
@@ -232,6 +262,9 @@ import {
   UpdateExpressGatewayServiceCommand,
   type UpdateExpressGatewayServiceCommandInput,
   type UpdateExpressGatewayServiceCommandOutput,
+  UpdateGatewayCommand,
+  type UpdateGatewayCommandInput,
+  type UpdateGatewayCommandOutput,
   UpdateServiceCommand,
   type UpdateServiceCommandInput,
   type UpdateServiceCommandOutput,
@@ -291,11 +324,13 @@ import type {
 import { AllServiceErrors } from "./Errors.js";
 
 const commands = {
+  AssociateGatewayWithClusterCommand,
   ContinueServiceDeploymentCommand,
   CreateCapacityProviderCommand,
   CreateClusterCommand,
   CreateDaemonCommand,
   CreateExpressGatewayServiceCommand,
+  CreateGatewayCommand,
   CreateServiceCommand,
   CreateTaskSetCommand,
   DeleteAccountSettingCommand,
@@ -305,6 +340,7 @@ const commands = {
   DeleteDaemonCommand,
   DeleteDaemonTaskDefinitionCommand,
   DeleteExpressGatewayServiceCommand,
+  DeleteGatewayCommand,
   DeleteServiceCommand,
   DeleteTaskDefinitionsCommand,
   DeleteTaskSetCommand,
@@ -318,12 +354,16 @@ const commands = {
   DescribeDaemonRevisionsCommand,
   DescribeDaemonTaskDefinitionCommand,
   DescribeExpressGatewayServiceCommand,
+  DescribeGatewayCommand,
+  DescribeGatewayResourcesCommand,
+  DescribeGatewayRouteCommand,
   DescribeServiceDeploymentsCommand,
   DescribeServiceRevisionsCommand,
   DescribeServicesCommand,
   DescribeTaskDefinitionCommand,
   DescribeTaskSetsCommand,
   DescribeTasksCommand,
+  DisassociateGatewayFromClusterCommand,
   DiscoverPollEndpointCommand,
   ExecuteCommandCommand,
   GetTaskProtectionCommand,
@@ -334,6 +374,9 @@ const commands = {
   ListDaemonDeploymentsCommand,
   ListDaemonTaskDefinitionsCommand,
   ListDaemonsCommand,
+  ListGatewayClusterAssociationsCommand,
+  ListGatewayRoutesCommand,
+  ListGatewaysCommand,
   ListServiceDeploymentsCommand,
   ListServicesCommand,
   ListServicesByNamespaceCommand,
@@ -364,6 +407,7 @@ const commands = {
   UpdateContainerInstancesStateCommand,
   UpdateDaemonCommand,
   UpdateExpressGatewayServiceCommand,
+  UpdateGatewayCommand,
   UpdateServiceCommand,
   UpdateServicePrimaryTaskSetCommand,
   UpdateTaskProtectionCommand,
@@ -387,6 +431,24 @@ const paginators = {
  * @category models
  */
 export interface ECSService$ {
+  /**
+   * @see {@link AssociateGatewayWithClusterCommand}
+   */
+  associateGatewayWithCluster(
+    args: AssociateGatewayWithClusterCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AssociateGatewayWithClusterCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | ClusterNotFoundError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
   /**
    * @see {@link ContinueServiceDeploymentCommand}
    */
@@ -477,6 +539,23 @@ export interface ECSService$ {
     | InvalidParameterError
     | PlatformTaskDefinitionIncompatibilityError
     | PlatformUnknownError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link CreateGatewayCommand}
+   */
+  createGateway(
+    args: CreateGatewayCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateGatewayCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
   >;
@@ -644,6 +723,23 @@ export interface ECSService$ {
     | ServerError
     | ServiceNotActiveError
     | ServiceNotFoundError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link DeleteGatewayCommand}
+   */
+  deleteGateway(
+    args: DeleteGatewayCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteGatewayCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
     | UnsupportedFeatureError
   >;
 
@@ -858,6 +954,58 @@ export interface ECSService$ {
   >;
 
   /**
+   * @see {@link DescribeGatewayCommand}
+   */
+  describeGateway(
+    args: DescribeGatewayCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeGatewayCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link DescribeGatewayResourcesCommand}
+   */
+  describeGatewayResources(
+    args: DescribeGatewayResourcesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeGatewayResourcesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link DescribeGatewayRouteCommand}
+   */
+  describeGatewayRoute(
+    args: DescribeGatewayRouteCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeGatewayRouteCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ResourceNotFoundError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
    * @see {@link DescribeServiceDeploymentsCommand}
    */
   describeServiceDeployments(
@@ -958,6 +1106,25 @@ export interface ECSService$ {
     | ClusterNotFoundError
     | InvalidParameterError
     | ServerError
+  >;
+
+  /**
+   * @see {@link DisassociateGatewayFromClusterCommand}
+   */
+  disassociateGatewayFromCluster(
+    args: DisassociateGatewayFromClusterCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisassociateGatewayFromClusterCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | ClusterNotFoundError
+    | InvalidParameterError
+    | ResourceNotFoundError
+    | ServerError
+    | UnsupportedFeatureError
   >;
 
   /**
@@ -1150,6 +1317,57 @@ export interface ECSService$ {
     | AccessDeniedError
     | ClientError
     | ClusterNotFoundError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link ListGatewayClusterAssociationsCommand}
+   */
+  listGatewayClusterAssociations(
+    args: ListGatewayClusterAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListGatewayClusterAssociationsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link ListGatewayRoutesCommand}
+   */
+  listGatewayRoutes(
+    args: ListGatewayRoutesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListGatewayRoutesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link ListGatewaysCommand}
+   */
+  listGateways(
+    args: ListGatewaysCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListGatewaysCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
@@ -1729,6 +1947,23 @@ export interface ECSService$ {
     | ServerError
     | ServiceNotActiveError
     | ServiceNotFoundError
+    | UnsupportedFeatureError
+  >;
+
+  /**
+   * @see {@link UpdateGatewayCommand}
+   */
+  updateGateway(
+    args: UpdateGatewayCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateGatewayCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
     | UnsupportedFeatureError
   >;
 
