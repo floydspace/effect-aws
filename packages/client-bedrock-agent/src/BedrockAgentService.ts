@@ -219,6 +219,8 @@ import {
   paginateListKnowledgeBaseDocuments,
   paginateListKnowledgeBases,
   paginateListPrompts,
+  paginateListRetrievalInstructions,
+  paginateListRetrievalInstructionVersions,
   paginateListVpcConfigurations,
   PrepareAgentCommand,
   type PrepareAgentCommandInput,
@@ -404,6 +406,8 @@ const paginators = {
   paginateListKnowledgeBaseDocuments,
   paginateListKnowledgeBases,
   paginateListPrompts,
+  paginateListRetrievalInstructionVersions,
+  paginateListRetrievalInstructions,
   paginateListVpcConfigurations,
 };
 
@@ -1704,6 +1708,20 @@ export interface BedrockAgentService$ {
     | ValidationError
   >;
 
+  listRetrievalInstructionVersionsStream(
+    args: ListRetrievalInstructionVersionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListRetrievalInstructionVersionsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
   /**
    * @see {@link ListRetrievalInstructionsCommand}
    */
@@ -1711,6 +1729,14 @@ export interface BedrockAgentService$ {
     args: ListRetrievalInstructionsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListRetrievalInstructionsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  listRetrievalInstructionsStream(
+    args: ListRetrievalInstructionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListRetrievalInstructionsCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
   >;

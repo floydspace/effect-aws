@@ -9,6 +9,7 @@ import type {
   RuntimeClientError as RuntimeClientException,
   ServiceException,
   ServiceQuotaExceededException,
+  ServiceUnavailableException,
   SubscriptionRequiredException,
   ThrottledException,
   ThrottlingException,
@@ -28,6 +29,7 @@ export const AllServiceErrors = [
   "RuntimeClientError",
   "ServiceException",
   "ServiceQuotaExceededException",
+  "ServiceUnavailableException",
   "SubscriptionRequiredException",
   "ThrottledException",
   "ThrottlingException",
@@ -45,6 +47,7 @@ export type RetryableConflictError = TaggedException<RetryableConflictException>
 export type RuntimeClientError = TaggedException<RuntimeClientException>;
 export type ServiceError = TaggedException<ServiceException>;
 export type ServiceQuotaExceededError = TaggedException<ServiceQuotaExceededException>;
+export type ServiceUnavailableError = TaggedException<ServiceUnavailableException>;
 export type SubscriptionRequiredError = TaggedException<SubscriptionRequiredException>;
 export type ThrottledError = TaggedException<ThrottledException>;
 export type ThrottlingError = TaggedException<ThrottlingException>;

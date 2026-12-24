@@ -201,7 +201,9 @@ import {
   type ListSessionsCommandOutput,
   paginateListABTests,
   paginateListActors,
+  paginateListAgentInsights,
   paginateListBatchEvaluations,
+  paginateListDatasetGenerations,
   paginateListEvents,
   paginateListMemoryExtractionJobs,
   paginateListMemoryRecords,
@@ -284,6 +286,7 @@ import type {
   SdkError,
   ServiceError,
   ServiceQuotaExceededError,
+  ServiceUnavailableError,
   SubscriptionRequiredError,
   ThrottledError,
   ThrottlingError,
@@ -380,7 +383,9 @@ const commands = {
 const paginators = {
   paginateListABTests,
   paginateListActors,
+  paginateListAgentInsights,
   paginateListBatchEvaluations,
+  paginateListDatasetGenerations,
   paginateListEvents,
   paginateListMemoryExtractionJobs,
   paginateListMemoryRecords,
@@ -1323,6 +1328,7 @@ export interface BedrockAgentCoreService$ {
     | AccessDeniedError
     | InternalServerError
     | ResourceNotFoundError
+    | ServiceUnavailableError
     | ThrottlingError
     | ValidationError
   >;
@@ -1404,6 +1410,14 @@ export interface BedrockAgentCoreService$ {
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
   >;
 
+  listAgentInsightsStream(
+    args: ListAgentInsightsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListAgentInsightsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
   /**
    * @see {@link ListBatchEvaluationsCommand}
    */
@@ -1476,6 +1490,21 @@ export interface BedrockAgentCoreService$ {
     args: ListDatasetGenerationsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListDatasetGenerationsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | UnauthorizedError
+    | ValidationError
+  >;
+
+  listDatasetGenerationsStream(
+    args: ListDatasetGenerationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListDatasetGenerationsCommandOutput,
     | Cause.TimeoutError
     | SdkError

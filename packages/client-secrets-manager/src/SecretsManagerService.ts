@@ -45,6 +45,7 @@ import {
   type ListSecretVersionIdsCommandInput,
   type ListSecretVersionIdsCommandOutput,
   paginateBatchGetSecretValue,
+  paginateListResourcePolicies,
   paginateListSecrets,
   paginateListSecretVersionIds,
   PutResourcePolicyCommand,
@@ -144,6 +145,7 @@ const commands = {
 
 const paginators = {
   paginateBatchGetSecretValue,
+  paginateListResourcePolicies,
   paginateListSecretVersionIds,
   paginateListSecrets,
 };
@@ -351,6 +353,20 @@ export interface SecretsManagerService$ {
     args: ListResourcePoliciesCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListResourcePoliciesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServiceError
+    | InvalidNextTokenError
+    | InvalidParameterError
+    | InvalidRequestError
+    | ResourceNotFoundError
+  >;
+
+  listResourcePoliciesStream(
+    args: ListResourcePoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListResourcePoliciesCommandOutput,
     | Cause.TimeoutError
     | SdkError

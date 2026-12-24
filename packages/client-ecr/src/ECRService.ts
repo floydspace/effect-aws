@@ -127,10 +127,12 @@ import {
   paginateDescribeImages,
   paginateDescribeImageScanFindings,
   paginateDescribePullThroughCacheRules,
+  paginateDescribeReplicationBackfillResults,
   paginateDescribeRepositories,
   paginateDescribeRepositoryCreationTemplates,
   paginateGetLifecyclePolicyPreview,
   paginateListImages,
+  paginateListReplicationBackfills,
   PutAccountSettingCommand,
   type PutAccountSettingCommandInput,
   type PutAccountSettingCommandOutput,
@@ -236,6 +238,9 @@ import type {
   PullThroughCacheRuleNotFoundError,
   ReferencedImagesNotFoundError,
   RegistryPolicyNotFoundError,
+  ReplicationBackfillInProgressError,
+  ReplicationBackfillInvalidStatusError,
+  ReplicationBackfillNotFoundError,
   RepositoryAlreadyExistsError,
   RepositoryNotEmptyError,
   RepositoryNotFoundError,
@@ -329,10 +334,12 @@ const paginators = {
   paginateDescribeImageScanFindings,
   paginateDescribeImages,
   paginateDescribePullThroughCacheRules,
+  paginateDescribeReplicationBackfillResults,
   paginateDescribeRepositories,
   paginateDescribeRepositoryCreationTemplates,
   paginateGetLifecyclePolicyPreview,
   paginateListImages,
+  paginateListReplicationBackfills,
 };
 
 /**
@@ -718,7 +725,25 @@ export interface ECRService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeReplicationBackfillResultsCommandOutput,
-    Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterError
+    | ReplicationBackfillNotFoundError
+    | ServerError
+    | ValidationError
+  >;
+
+  describeReplicationBackfillResultsStream(
+    args: DescribeReplicationBackfillResultsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeReplicationBackfillResultsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterError
+    | ReplicationBackfillNotFoundError
+    | ServerError
+    | ValidationError
   >;
 
   /**
@@ -970,6 +995,14 @@ export interface ECRService$ {
     Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
   >;
 
+  listReplicationBackfillsStream(
+    args: ListReplicationBackfillsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListReplicationBackfillsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
+  >;
+
   /**
    * @see {@link ListTagsForResourceCommand}
    */
@@ -1170,7 +1203,13 @@ export interface ECRService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     StartReplicationBackfillCommandOutput,
-    Cause.TimeoutError | SdkError | InvalidParameterError | LimitExceededError | ServerError | ValidationError
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterError
+    | LimitExceededError
+    | ReplicationBackfillInProgressError
+    | ServerError
+    | ValidationError
   >;
 
   /**
@@ -1181,7 +1220,13 @@ export interface ECRService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     StopReplicationBackfillCommandOutput,
-    Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterError
+    | ReplicationBackfillInvalidStatusError
+    | ReplicationBackfillNotFoundError
+    | ServerError
+    | ValidationError
   >;
 
   /**

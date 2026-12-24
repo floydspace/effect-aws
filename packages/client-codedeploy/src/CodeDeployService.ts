@@ -208,6 +208,7 @@ import type {
   InvalidArnError,
   InvalidAutoRollbackConfigError,
   InvalidAutoScalingGroupError,
+  InvalidAutoScalingGroupProcessToSuspendError,
   InvalidBlueGreenDeploymentConfigurationError,
   InvalidBucketNameFilterError,
   InvalidComputePlatformError,
@@ -536,6 +537,7 @@ export interface CodeDeployService$ {
     | InvalidApplicationNameError
     | InvalidAutoRollbackConfigError
     | InvalidAutoScalingGroupError
+    | InvalidAutoScalingGroupProcessToSuspendError
     | InvalidComputePlatformError
     | InvalidDeploymentConfigNameError
     | InvalidDeploymentGroupNameError
@@ -597,6 +599,7 @@ export interface CodeDeployService$ {
     | InvalidApplicationNameError
     | InvalidAutoRollbackConfigError
     | InvalidAutoScalingGroupError
+    | InvalidAutoScalingGroupProcessToSuspendError
     | InvalidBlueGreenDeploymentConfigurationError
     | InvalidDeploymentConfigNameError
     | InvalidDeploymentGroupNameError
@@ -1270,6 +1273,7 @@ export interface CodeDeployService$ {
     | InvalidApplicationNameError
     | InvalidAutoRollbackConfigError
     | InvalidAutoScalingGroupError
+    | InvalidAutoScalingGroupProcessToSuspendError
     | InvalidBlueGreenDeploymentConfigurationError
     | InvalidDeploymentConfigNameError
     | InvalidDeploymentGroupNameError

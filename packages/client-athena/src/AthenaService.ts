@@ -193,6 +193,7 @@ import {
   paginateListPreparedStatements,
   paginateListQueryExecutions,
   paginateListSessions,
+  paginateListSystemTableStatuses,
   paginateListTableMetadata,
   paginateListTagsForResource,
   paginateListWorkGroups,
@@ -262,6 +263,7 @@ import type {
   InternalServerError,
   InvalidRequestError,
   MetadataError,
+  RangeNotSatisfiableError,
   ResourceNotFoundError,
   SdkError,
   SessionAlreadyExistsError,
@@ -361,6 +363,7 @@ const paginators = {
   paginateListPreparedStatements,
   paginateListQueryExecutions,
   paginateListSessions,
+  paginateListSystemTableStatuses,
   paginateListTableMetadata,
   paginateListTagsForResource,
   paginateListWorkGroups,
@@ -720,7 +723,12 @@ export interface AthenaService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetQueryResultStreamCommandOutput,
-    Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
+    | Cause.TimeoutError
+    | SdkError
+    | InternalServerError
+    | InvalidRequestError
+    | RangeNotSatisfiableError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1084,6 +1092,14 @@ export interface AthenaService$ {
     args: ListSystemTableStatusesCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListSystemTableStatusesCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
+  >;
+
+  listSystemTableStatusesStream(
+    args: ListSystemTableStatusesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListSystemTableStatusesCommandOutput,
     Cause.TimeoutError | SdkError | InternalServerError | InvalidRequestError | TooManyRequestsError
   >;

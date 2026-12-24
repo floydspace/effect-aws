@@ -259,6 +259,7 @@ import {
   paginateListExportJobs,
   paginateListImportJobs,
   paginateListMultiRegionEndpoints,
+  paginateListRecommendationEvents,
   paginateListRecommendations,
   paginateListReputationEntities,
   paginateListResourceTenants,
@@ -405,6 +406,7 @@ import type {
   BadRequestError,
   ConcurrentModificationError,
   ConflictError,
+  DnsSetupNotSupportedError,
   InternalServiceError,
   InvalidNextTokenError,
   LimitExceededError,
@@ -559,6 +561,7 @@ const paginators = {
   paginateListExportJobs,
   paginateListImportJobs,
   paginateListMultiRegionEndpoints,
+  paginateListRecommendationEvents,
   paginateListRecommendations,
   paginateListReputationEntities,
   paginateListResourceTenants,
@@ -725,7 +728,13 @@ export interface SESv2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateDnsSetupUrlCommandOutput,
-    Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | DnsSetupNotSupportedError
+    | InternalServiceError
+    | NotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1536,6 +1545,14 @@ export interface SESv2Service$ {
     args: ListRecommendationEventsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListRecommendationEventsCommandOutput,
+    Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
+  >;
+
+  listRecommendationEventsStream(
+    args: ListRecommendationEventsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListRecommendationEventsCommandOutput,
     Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
   >;

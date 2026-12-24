@@ -2,6 +2,7 @@ import type {
   InternalServerException,
   InvalidRequestException,
   MetadataException,
+  RangeNotSatisfiableException,
   ResourceNotFoundException,
   SessionAlreadyExistsException,
   TooManyRequestsException,
@@ -12,6 +13,7 @@ export const AllServiceErrors = [
   "InternalServerException",
   "InvalidRequestException",
   "MetadataException",
+  "RangeNotSatisfiableException",
   "ResourceNotFoundException",
   "SessionAlreadyExistsException",
   "TooManyRequestsException",
@@ -20,6 +22,7 @@ export const AllServiceErrors = [
 export type InternalServerError = TaggedException<InternalServerException>;
 export type InvalidRequestError = TaggedException<InvalidRequestException>;
 export type MetadataError = TaggedException<MetadataException>;
+export type RangeNotSatisfiableError = TaggedException<RangeNotSatisfiableException>;
 export type ResourceNotFoundError = TaggedException<ResourceNotFoundException>;
 export type SessionAlreadyExistsError = TaggedException<SessionAlreadyExistsException>;
 export type TooManyRequestsError = TaggedException<TooManyRequestsException>;

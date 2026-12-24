@@ -11,6 +11,7 @@ import type {
   ConflictException,
   DaemonNotActiveException,
   DaemonNotFoundException,
+  GatewayNotFoundException,
   InvalidParameterException,
   LimitExceededException,
   MissingVersionException,
@@ -45,6 +46,7 @@ export const AllServiceErrors = [
   "ConflictException",
   "DaemonNotActiveException",
   "DaemonNotFoundException",
+  "GatewayNotFoundException",
   "InvalidParameterException",
   "LimitExceededException",
   "MissingVersionException",
@@ -77,6 +79,7 @@ export type ClusterNotFoundError = TaggedException<ClusterNotFoundException>;
 export type ConflictError = TaggedException<ConflictException>;
 export type DaemonNotActiveError = TaggedException<DaemonNotActiveException>;
 export type DaemonNotFoundError = TaggedException<DaemonNotFoundException>;
+export type GatewayNotFoundError = TaggedException<GatewayNotFoundException>;
 export type InvalidParameterError = TaggedException<InvalidParameterException>;
 export type LimitExceededError = TaggedException<LimitExceededException>;
 export type MissingVersionError = TaggedException<MissingVersionException>;

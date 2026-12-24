@@ -418,6 +418,7 @@ import {
   ListWorkloadIdentitiesCommand,
   type ListWorkloadIdentitiesCommandInput,
   type ListWorkloadIdentitiesCommandOutput,
+  paginateListAgentInsightStores,
   paginateListAgentRuntimeEndpoints,
   paginateListAgentRuntimes,
   paginateListAgentRuntimeVersions,
@@ -779,6 +780,7 @@ const commands = {
 };
 
 const paginators = {
+  paginateListAgentInsightStores,
   paginateListAgentRuntimeEndpoints,
   paginateListAgentRuntimeVersions,
   paginateListAgentRuntimeVersionsByCapacityProvider,
@@ -2587,6 +2589,14 @@ export interface BedrockAgentCoreControlService$ {
     args: ListAgentInsightStoresCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListAgentInsightStoresCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  listAgentInsightStoresStream(
+    args: ListAgentInsightStoresCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListAgentInsightStoresCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
   >;

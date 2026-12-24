@@ -327,8 +327,10 @@ import {
   paginateListModelCustomizationJobs,
   paginateListModelImportJobs,
   paginateListModelInvocationJobs,
+  paginateListProjects,
   paginateListPromptRouters,
   paginateListProvisionedModelThroughputs,
+  paginateListTrustedAccessPrograms,
   PutAccountDataRetentionCommand,
   type PutAccountDataRetentionCommandInput,
   type PutAccountDataRetentionCommandOutput,
@@ -602,8 +604,10 @@ const paginators = {
   paginateListModelCustomizationJobs,
   paginateListModelImportJobs,
   paginateListModelInvocationJobs,
+  paginateListProjects,
   paginateListPromptRouters,
   paginateListProvisionedModelThroughputs,
+  paginateListTrustedAccessPrograms,
 };
 
 /**
@@ -2410,6 +2414,14 @@ export interface BedrockService$ {
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
   >;
 
+  listProjectsStream(
+    args: ListProjectsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListProjectsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
   /**
    * @see {@link ListPromptRoutersCommand}
    */
@@ -2472,6 +2484,20 @@ export interface BedrockService$ {
     args: ListTrustedAccessProgramsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListTrustedAccessProgramsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  listTrustedAccessProgramsStream(
+    args: ListTrustedAccessProgramsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListTrustedAccessProgramsCommandOutput,
     | Cause.TimeoutError
     | SdkError

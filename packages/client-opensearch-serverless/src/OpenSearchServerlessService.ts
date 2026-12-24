@@ -136,6 +136,8 @@ import {
   paginateListAccessPolicies,
   paginateListCollectionGroups,
   paginateListCollections,
+  paginateListIngestionJobs,
+  paginateListIngestionStreams,
   paginateListLifecyclePolicies,
   paginateListSecurityConfigs,
   paginateListSecurityPolicies,
@@ -256,6 +258,8 @@ const paginators = {
   paginateListAccessPolicies,
   paginateListCollectionGroups,
   paginateListCollections,
+  paginateListIngestionJobs,
+  paginateListIngestionStreams,
   paginateListLifecyclePolicies,
   paginateListSecurityConfigs,
   paginateListSecurityPolicies,
@@ -713,6 +717,14 @@ export interface OpenSearchServerlessService$ {
     Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
   >;
 
+  listIngestionJobsStream(
+    args: ListIngestionJobsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListIngestionJobsCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
   /**
    * @see {@link ListIngestionStreamsCommand}
    */
@@ -720,6 +732,14 @@ export interface OpenSearchServerlessService$ {
     args: ListIngestionStreamsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListIngestionStreamsCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
+  >;
+
+  listIngestionStreamsStream(
+    args: ListIngestionStreamsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListIngestionStreamsCommandOutput,
     Cause.TimeoutError | SdkError | InternalServerError | ResourceNotFoundError | ValidationError
   >;

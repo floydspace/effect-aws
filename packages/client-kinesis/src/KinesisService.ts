@@ -104,6 +104,7 @@ import {
   type MergeShardsCommandInput,
   type MergeShardsCommandOutput,
   paginateListChannels,
+  paginateListQueues,
   paginateListStreamConsumers,
   paginateListStreams,
   PutRecordCommand,
@@ -205,6 +206,7 @@ import type {
   ResourceInUseError,
   ResourceNotFoundError,
   SdkError,
+  ThrottlingError,
   ValidationError,
 } from "./Errors.js";
 import { AllServiceErrors } from "./Errors.js";
@@ -273,6 +275,7 @@ const commands = {
 
 const paginators = {
   paginateListChannels,
+  paginateListQueues,
   paginateListStreamConsumers,
   paginateListStreams,
 };
@@ -296,6 +299,7 @@ export interface KinesisService$ {
     | InternalFailureError
     | InvalidArgumentError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**
@@ -312,6 +316,7 @@ export interface KinesisService$ {
     | InternalFailureError
     | InvalidArgumentError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**
@@ -746,6 +751,21 @@ export interface KinesisService$ {
     | ValidationError
   >;
 
+  listQueuesStream(
+    args: ListQueuesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListQueuesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ExpiredNextTokenError
+    | InternalFailureError
+    | InvalidArgumentError
+    | LimitExceededError
+    | ValidationError
+  >;
+
   /**
    * @see {@link ListShardsCommand}
    */
@@ -954,6 +974,7 @@ export interface KinesisService$ {
     | KMSOptInRequiredError
     | KMSThrottlingError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**
@@ -976,6 +997,7 @@ export interface KinesisService$ {
     | KMSOptInRequiredError
     | KMSThrottlingError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**
@@ -1025,6 +1047,7 @@ export interface KinesisService$ {
     | InternalFailureError
     | InvalidArgumentError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**
@@ -1184,6 +1207,7 @@ export interface KinesisService$ {
     | InternalFailureError
     | InvalidArgumentError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**
@@ -1237,6 +1261,7 @@ export interface KinesisService$ {
     | InternalFailureError
     | InvalidArgumentError
     | ResourceNotFoundError
+    | ThrottlingError
   >;
 
   /**

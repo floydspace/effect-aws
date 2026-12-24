@@ -88,6 +88,8 @@ import {
   type ListTagsForResourceCommandOutput,
   paginateListAdapters,
   paginateListAdapterVersions,
+  paginateListBlueprints,
+  paginateListProjects,
   StartDocumentAnalysisCommand,
   type StartDocumentAnalysisCommandInput,
   type StartDocumentAnalysisCommandOutput,
@@ -198,6 +200,8 @@ const commands = {
 const paginators = {
   paginateListAdapterVersions,
   paginateListAdapters,
+  paginateListBlueprints,
+  paginateListProjects,
 };
 
 /**
@@ -751,6 +755,21 @@ export interface TextractService$ {
     | ValidationError
   >;
 
+  listBlueprintsStream(
+    args: ListBlueprintsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListBlueprintsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
   /**
    * @see {@link ListProjectsCommand}
    */
@@ -758,6 +777,21 @@ export interface TextractService$ {
     args: ListProjectsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListProjectsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | InvalidParameterError
+    | ProvisionedThroughputExceededError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  listProjectsStream(
+    args: ListProjectsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListProjectsCommandOutput,
     | Cause.TimeoutError
     | SdkError

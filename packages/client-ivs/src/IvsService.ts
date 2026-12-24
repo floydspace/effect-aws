@@ -117,6 +117,7 @@ import {
   type ListTagsForResourceCommandOutput,
   paginateListAdConfigurations,
   paginateListChannels,
+  paginateListFailoverSlateConfigurations,
   paginateListPlaybackKeyPairs,
   paginateListPlaybackRestrictionPolicies,
   paginateListRecordingConfigurations,
@@ -229,6 +230,7 @@ const commands = {
 const paginators = {
   paginateListAdConfigurations,
   paginateListChannels,
+  paginateListFailoverSlateConfigurations,
   paginateListPlaybackKeyPairs,
   paginateListPlaybackRestrictionPolicies,
   paginateListRecordingConfigurations,
@@ -689,6 +691,14 @@ export interface IvsService$ {
     args: ListFailoverSlateConfigurationsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListFailoverSlateConfigurationsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ValidationError
+  >;
+
+  listFailoverSlateConfigurationsStream(
+    args: ListFailoverSlateConfigurationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListFailoverSlateConfigurationsCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ValidationError
   >;

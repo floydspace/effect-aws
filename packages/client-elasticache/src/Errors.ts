@@ -39,6 +39,7 @@ import type {
   InvalidUserGroupStateFault,
   InvalidUserStateFault,
   InvalidVPCNetworkStateFault,
+  MigrationHealthFault,
   NodeGroupNotFoundFault,
   NodeGroupsPerReplicationGroupQuotaExceededFault,
   NodeQuotaForClusterExceededFault,
@@ -53,7 +54,9 @@ import type {
   ReservedCacheNodeQuotaExceededFault,
   ReservedCacheNodesOfferingNotFoundFault,
   ServerlessCacheAlreadyExistsFault,
+  ServerlessCacheAlreadyUnderMigrationFault,
   ServerlessCacheNotFoundFault,
+  ServerlessCacheNotUnderMigrationFault,
   ServerlessCacheQuotaForCustomerExceededFault,
   ServerlessCacheSnapshotAlreadyExistsFault,
   ServerlessCacheSnapshotNotFoundFault,
@@ -119,6 +122,7 @@ export const AllServiceErrors = [
   "InvalidUserGroupStateFault",
   "InvalidUserStateFault",
   "InvalidVPCNetworkStateFault",
+  "MigrationHealthFault",
   "NoOperationFault",
   "NodeGroupNotFoundFault",
   "NodeGroupsPerReplicationGroupQuotaExceededFault",
@@ -133,7 +137,9 @@ export const AllServiceErrors = [
   "ReservedCacheNodeQuotaExceededFault",
   "ReservedCacheNodesOfferingNotFoundFault",
   "ServerlessCacheAlreadyExistsFault",
+  "ServerlessCacheAlreadyUnderMigrationFault",
   "ServerlessCacheNotFoundFault",
+  "ServerlessCacheNotUnderMigrationFault",
   "ServerlessCacheQuotaForCustomerExceededFault",
   "ServerlessCacheSnapshotAlreadyExistsFault",
   "ServerlessCacheSnapshotNotFoundFault",
@@ -197,6 +203,7 @@ export type InvalidSubnetError = TaggedException<InvalidSubnet>;
 export type InvalidUserGroupStateFaultError = TaggedException<InvalidUserGroupStateFault>;
 export type InvalidUserStateFaultError = TaggedException<InvalidUserStateFault>;
 export type InvalidVPCNetworkStateFaultError = TaggedException<InvalidVPCNetworkStateFault>;
+export type MigrationHealthFaultError = TaggedException<MigrationHealthFault>;
 export type NoOperationFaultError = TaggedException<NoOperationFault>;
 export type NodeGroupNotFoundFaultError = TaggedException<NodeGroupNotFoundFault>;
 export type NodeGroupsPerReplicationGroupQuotaExceededFaultError = TaggedException<
@@ -215,7 +222,9 @@ export type ReservedCacheNodeNotFoundFaultError = TaggedException<ReservedCacheN
 export type ReservedCacheNodeQuotaExceededFaultError = TaggedException<ReservedCacheNodeQuotaExceededFault>;
 export type ReservedCacheNodesOfferingNotFoundFaultError = TaggedException<ReservedCacheNodesOfferingNotFoundFault>;
 export type ServerlessCacheAlreadyExistsFaultError = TaggedException<ServerlessCacheAlreadyExistsFault>;
+export type ServerlessCacheAlreadyUnderMigrationFaultError = TaggedException<ServerlessCacheAlreadyUnderMigrationFault>;
 export type ServerlessCacheNotFoundFaultError = TaggedException<ServerlessCacheNotFoundFault>;
+export type ServerlessCacheNotUnderMigrationFaultError = TaggedException<ServerlessCacheNotUnderMigrationFault>;
 export type ServerlessCacheQuotaForCustomerExceededFaultError = TaggedException<
   ServerlessCacheQuotaForCustomerExceededFault
 >;

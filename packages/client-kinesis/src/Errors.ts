@@ -15,6 +15,7 @@ import type {
   ProvisionedThroughputExceededException,
   ResourceInUseException,
   ResourceNotFoundException,
+  ThrottlingException,
   ValidationException,
 } from "@aws-sdk/client-kinesis";
 import type { TaggedException } from "@effect-aws/commons/Errors";
@@ -36,6 +37,7 @@ export const AllServiceErrors = [
   "ProvisionedThroughputExceededException",
   "ResourceInUseException",
   "ResourceNotFoundException",
+  "ThrottlingException",
   "ValidationException",
 ] as const;
 
@@ -55,5 +57,6 @@ export type LimitExceededError = TaggedException<LimitExceededException>;
 export type ProvisionedThroughputExceededError = TaggedException<ProvisionedThroughputExceededException>;
 export type ResourceInUseError = TaggedException<ResourceInUseException>;
 export type ResourceNotFoundError = TaggedException<ResourceNotFoundException>;
+export type ThrottlingError = TaggedException<ThrottlingException>;
 export type ValidationError = TaggedException<ValidationException>;
 export type SdkError = TaggedException<Error & { name: "SdkError" }>;
