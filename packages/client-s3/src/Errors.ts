@@ -14,6 +14,7 @@ import type {
   NoSuchAnnotation,
   NoSuchBucket,
   NoSuchKey,
+  NoSuchPart,
   NoSuchUpload,
   NotFound,
   ObjectAlreadyInActiveTierError as ObjectAlreadyInActiveTierException,
@@ -41,6 +42,7 @@ export const AllServiceErrors = [
   "NoSuchAnnotation",
   "NoSuchBucket",
   "NoSuchKey",
+  "NoSuchPart",
   "NoSuchUpload",
   "NotFound",
   "ObjectAlreadyInActiveTierError",
@@ -64,6 +66,7 @@ export type InvalidWriteOffsetError = TaggedException<InvalidWriteOffset>;
 export type NoSuchAnnotationError = TaggedException<NoSuchAnnotation>;
 export type NoSuchBucketError = TaggedException<NoSuchBucket>;
 export type NoSuchKeyError = TaggedException<NoSuchKey>;
+export type NoSuchPartError = TaggedException<NoSuchPart>;
 export type NoSuchUploadError = TaggedException<NoSuchUpload>;
 export type NotFoundError = TaggedException<NotFound>;
 export type ObjectAlreadyInActiveTierError = TaggedException<ObjectAlreadyInActiveTierException>;

@@ -101,6 +101,9 @@ import {
   GetBucketCorsCommand,
   type GetBucketCorsCommandInput,
   type GetBucketCorsCommandOutput,
+  GetBucketDefaultStorageClassCommand,
+  type GetBucketDefaultStorageClassCommandInput,
+  type GetBucketDefaultStorageClassCommandOutput,
   GetBucketEncryptionCommand,
   type GetBucketEncryptionCommandInput,
   type GetBucketEncryptionCommandOutput,
@@ -182,6 +185,9 @@ import {
   GetObjectTorrentCommand,
   type GetObjectTorrentCommandInput,
   type GetObjectTorrentCommandOutput,
+  GetPartCommand,
+  type GetPartCommandInput,
+  type GetPartCommandOutput,
   GetPublicAccessBlockCommand,
   type GetPublicAccessBlockCommandInput,
   type GetPublicAccessBlockCommandOutput,
@@ -247,6 +253,9 @@ import {
   PutBucketCorsCommand,
   type PutBucketCorsCommandInput,
   type PutBucketCorsCommandOutput,
+  PutBucketDefaultStorageClassCommand,
+  type PutBucketDefaultStorageClassCommandInput,
+  type PutBucketDefaultStorageClassCommandOutput,
   PutBucketEncryptionCommand,
   type PutBucketEncryptionCommandInput,
   type PutBucketEncryptionCommandOutput,
@@ -372,6 +381,7 @@ import type {
   NoSuchAnnotationError,
   NoSuchBucketError,
   NoSuchKeyError,
+  NoSuchPartError,
   NoSuchUploadError,
   NotFoundError,
   ObjectAlreadyInActiveTierError,
@@ -419,6 +429,7 @@ const commands = {
   GetBucketAclCommand,
   GetBucketAnalyticsConfigurationCommand,
   GetBucketCorsCommand,
+  GetBucketDefaultStorageClassCommand,
   GetBucketEncryptionCommand,
   GetBucketIntelligentTieringConfigurationCommand,
   GetBucketInventoryConfigurationCommand,
@@ -446,6 +457,7 @@ const commands = {
   GetObjectRetentionCommand,
   GetObjectTaggingCommand,
   GetObjectTorrentCommand,
+  GetPartCommand,
   GetPublicAccessBlockCommand,
   HeadBucketCommand,
   HeadObjectCommand,
@@ -466,6 +478,7 @@ const commands = {
   PutBucketAclCommand,
   PutBucketAnalyticsConfigurationCommand,
   PutBucketCorsCommand,
+  PutBucketDefaultStorageClassCommand,
   PutBucketEncryptionCommand,
   PutBucketIntelligentTieringConfigurationCommand,
   PutBucketInventoryConfigurationCommand,
@@ -877,6 +890,17 @@ export interface S3Service$ {
   >;
 
   /**
+   * @see {@link GetBucketDefaultStorageClassCommand}
+   */
+  getBucketDefaultStorageClass(
+    args: GetBucketDefaultStorageClassCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetBucketDefaultStorageClassCommandOutput,
+    Cause.TimeoutError | SdkError | S3ServiceError
+  >;
+
+  /**
    * @see {@link GetBucketEncryptionCommand}
    */
   getBucketEncryption(
@@ -1178,6 +1202,17 @@ export interface S3Service$ {
   >;
 
   /**
+   * @see {@link GetPartCommand}
+   */
+  getPart(
+    args: GetPartCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetPartCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidObjectStateError | NoSuchBucketError | NoSuchPartError | NoSuchUploadError
+  >;
+
+  /**
    * @see {@link GetPublicAccessBlockCommand}
    */
   getPublicAccessBlock(
@@ -1422,6 +1457,17 @@ export interface S3Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     PutBucketCorsCommandOutput,
+    Cause.TimeoutError | SdkError | S3ServiceError
+  >;
+
+  /**
+   * @see {@link PutBucketDefaultStorageClassCommand}
+   */
+  putBucketDefaultStorageClass(
+    args: PutBucketDefaultStorageClassCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutBucketDefaultStorageClassCommandOutput,
     Cause.TimeoutError | SdkError | S3ServiceError
   >;
 

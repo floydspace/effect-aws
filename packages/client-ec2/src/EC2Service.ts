@@ -20,6 +20,9 @@ import {
   AcceptTransitGatewayPeeringAttachmentCommand,
   type AcceptTransitGatewayPeeringAttachmentCommandInput,
   type AcceptTransitGatewayPeeringAttachmentCommandOutput,
+  AcceptTransitGatewaySseConnectAttachmentCommand,
+  type AcceptTransitGatewaySseConnectAttachmentCommandInput,
+  type AcceptTransitGatewaySseConnectAttachmentCommandOutput,
   AcceptTransitGatewayVpcAttachmentCommand,
   type AcceptTransitGatewayVpcAttachmentCommandInput,
   type AcceptTransitGatewayVpcAttachmentCommandOutput,
@@ -83,9 +86,15 @@ import {
   AssociateIpamResourceDiscoveryCommand,
   type AssociateIpamResourceDiscoveryCommandInput,
   type AssociateIpamResourceDiscoveryCommandOutput,
+  AssociateKmsKeyIdCommand,
+  type AssociateKmsKeyIdCommandInput,
+  type AssociateKmsKeyIdCommandOutput,
   AssociateNatGatewayAddressCommand,
   type AssociateNatGatewayAddressCommandInput,
   type AssociateNatGatewayAddressCommandOutput,
+  AssociateNetworkingFlexCostAllocationPolicyCommand,
+  type AssociateNetworkingFlexCostAllocationPolicyCommandInput,
+  type AssociateNetworkingFlexCostAllocationPolicyCommandOutput,
   AssociateRouteServerCommand,
   type AssociateRouteServerCommandInput,
   type AssociateRouteServerCommandOutput,
@@ -344,6 +353,9 @@ import {
   CreateManagedPrefixListCommand,
   type CreateManagedPrefixListCommandInput,
   type CreateManagedPrefixListCommandOutput,
+  CreateMetricCategoryCommand,
+  type CreateMetricCategoryCommandInput,
+  type CreateMetricCategoryCommandOutput,
   CreateNatGatewayCommand,
   type CreateNatGatewayCommandInput,
   type CreateNatGatewayCommandOutput,
@@ -353,6 +365,9 @@ import {
   CreateNetworkAclEntryCommand,
   type CreateNetworkAclEntryCommandInput,
   type CreateNetworkAclEntryCommandOutput,
+  CreateNetworkingFlexCostAllocationPolicyCommand,
+  type CreateNetworkingFlexCostAllocationPolicyCommandInput,
+  type CreateNetworkingFlexCostAllocationPolicyCommandOutput,
   CreateNetworkInsightsAccessScopeCommand,
   type CreateNetworkInsightsAccessScopeCommandInput,
   type CreateNetworkInsightsAccessScopeCommandOutput,
@@ -395,6 +410,15 @@ import {
   CreateRouteTableCommand,
   type CreateRouteTableCommandInput,
   type CreateRouteTableCommandOutput,
+  CreateSecondaryNetworkAclAssociationCommand,
+  type CreateSecondaryNetworkAclAssociationCommandInput,
+  type CreateSecondaryNetworkAclAssociationCommandOutput,
+  CreateSecondaryNetworkAclCommand,
+  type CreateSecondaryNetworkAclCommandInput,
+  type CreateSecondaryNetworkAclCommandOutput,
+  CreateSecondaryNetworkAclEntriesCommand,
+  type CreateSecondaryNetworkAclEntriesCommandInput,
+  type CreateSecondaryNetworkAclEntriesCommandOutput,
   CreateSecondaryNetworkCommand,
   type CreateSecondaryNetworkCommandInput,
   type CreateSecondaryNetworkCommandOutput,
@@ -455,6 +479,9 @@ import {
   CreateTransitGatewayMulticastDomainCommand,
   type CreateTransitGatewayMulticastDomainCommandInput,
   type CreateTransitGatewayMulticastDomainCommandOutput,
+  CreateTransitGatewayNetworkFunctionAttachmentCommand,
+  type CreateTransitGatewayNetworkFunctionAttachmentCommandInput,
+  type CreateTransitGatewayNetworkFunctionAttachmentCommandOutput,
   CreateTransitGatewayPeeringAttachmentCommand,
   type CreateTransitGatewayPeeringAttachmentCommandInput,
   type CreateTransitGatewayPeeringAttachmentCommandOutput,
@@ -491,6 +518,24 @@ import {
   CreateVerifiedAccessTrustProviderCommand,
   type CreateVerifiedAccessTrustProviderCommandInput,
   type CreateVerifiedAccessTrustProviderCommandOutput,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  type CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+  type CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+  CreateVirtualEdgeNetworkGatewayCommand,
+  type CreateVirtualEdgeNetworkGatewayCommandInput,
+  type CreateVirtualEdgeNetworkGatewayCommandOutput,
+  CreateVirtualEdgeNetworkGatewayRoutesCommand,
+  type CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+  type CreateVirtualEdgeNetworkGatewayRoutesCommandOutput,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  type CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+  type CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+  CreateVirtualEdgeNetworkGatewayRouteTableCommand,
+  type CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+  type CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+  CreateVirtualEdgeNetworkRouteServerPeerCommand,
+  type CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+  type CreateVirtualEdgeNetworkRouteServerPeerCommandOutput,
   CreateVolumeCommand,
   type CreateVolumeCommandInput,
   type CreateVolumeCommandOutput,
@@ -536,6 +581,9 @@ import {
   DeleteCarrierGatewayCommand,
   type DeleteCarrierGatewayCommandInput,
   type DeleteCarrierGatewayCommandOutput,
+  DeleteClientVpnEndpointAuthorizationPolicyCommand,
+  type DeleteClientVpnEndpointAuthorizationPolicyCommandInput,
+  type DeleteClientVpnEndpointAuthorizationPolicyCommandOutput,
   DeleteClientVpnEndpointCommand,
   type DeleteClientVpnEndpointCommandInput,
   type DeleteClientVpnEndpointCommandOutput,
@@ -638,6 +686,9 @@ import {
   DeleteManagedPrefixListCommand,
   type DeleteManagedPrefixListCommandInput,
   type DeleteManagedPrefixListCommandOutput,
+  DeleteMetricCategoryCommand,
+  type DeleteMetricCategoryCommandInput,
+  type DeleteMetricCategoryCommandOutput,
   DeleteNatGatewayCommand,
   type DeleteNatGatewayCommandInput,
   type DeleteNatGatewayCommandOutput,
@@ -647,6 +698,9 @@ import {
   DeleteNetworkAclEntryCommand,
   type DeleteNetworkAclEntryCommandInput,
   type DeleteNetworkAclEntryCommandOutput,
+  DeleteNetworkingFlexCostAllocationPoliciesCommand,
+  type DeleteNetworkingFlexCostAllocationPoliciesCommandInput,
+  type DeleteNetworkingFlexCostAllocationPoliciesCommandOutput,
   DeleteNetworkInsightsAccessScopeAnalysisCommand,
   type DeleteNetworkInsightsAccessScopeAnalysisCommandInput,
   type DeleteNetworkInsightsAccessScopeAnalysisCommandOutput,
@@ -689,6 +743,15 @@ import {
   DeleteRouteTableCommand,
   type DeleteRouteTableCommandInput,
   type DeleteRouteTableCommandOutput,
+  DeleteSecondaryNetworkAclAssociationCommand,
+  type DeleteSecondaryNetworkAclAssociationCommandInput,
+  type DeleteSecondaryNetworkAclAssociationCommandOutput,
+  DeleteSecondaryNetworkAclCommand,
+  type DeleteSecondaryNetworkAclCommandInput,
+  type DeleteSecondaryNetworkAclCommandOutput,
+  DeleteSecondaryNetworkAclEntriesCommand,
+  type DeleteSecondaryNetworkAclEntriesCommandInput,
+  type DeleteSecondaryNetworkAclEntriesCommandOutput,
   DeleteSecondaryNetworkCommand,
   type DeleteSecondaryNetworkCommandInput,
   type DeleteSecondaryNetworkCommandOutput,
@@ -746,6 +809,9 @@ import {
   DeleteTransitGatewayMulticastDomainCommand,
   type DeleteTransitGatewayMulticastDomainCommandInput,
   type DeleteTransitGatewayMulticastDomainCommandOutput,
+  DeleteTransitGatewayNetworkFunctionAttachmentCommand,
+  type DeleteTransitGatewayNetworkFunctionAttachmentCommandInput,
+  type DeleteTransitGatewayNetworkFunctionAttachmentCommandOutput,
   DeleteTransitGatewayPeeringAttachmentCommand,
   type DeleteTransitGatewayPeeringAttachmentCommandInput,
   type DeleteTransitGatewayPeeringAttachmentCommandOutput,
@@ -782,6 +848,24 @@ import {
   DeleteVerifiedAccessTrustProviderCommand,
   type DeleteVerifiedAccessTrustProviderCommandInput,
   type DeleteVerifiedAccessTrustProviderCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  type DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayCommand,
+  type DeleteVirtualEdgeNetworkGatewayCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayRoutesCommand,
+  type DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  type DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommand,
+  type DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+  DeleteVirtualEdgeNetworkRouteServerPeerCommand,
+  type DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+  type DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput,
   DeleteVolumeCommand,
   type DeleteVolumeCommandInput,
   type DeleteVolumeCommandOutput,
@@ -1148,6 +1232,9 @@ import {
   DescribeManagedPrefixListsCommand,
   type DescribeManagedPrefixListsCommandInput,
   type DescribeManagedPrefixListsCommandOutput,
+  DescribeMetricCategoriesCommand,
+  type DescribeMetricCategoriesCommandInput,
+  type DescribeMetricCategoriesCommandOutput,
   DescribeMovingAddressesCommand,
   type DescribeMovingAddressesCommandInput,
   type DescribeMovingAddressesCommandOutput,
@@ -1157,6 +1244,12 @@ import {
   DescribeNetworkAclsCommand,
   type DescribeNetworkAclsCommandInput,
   type DescribeNetworkAclsCommandOutput,
+  DescribeNetworkingFlexCostAllocationPoliciesCommand,
+  type DescribeNetworkingFlexCostAllocationPoliciesCommandInput,
+  type DescribeNetworkingFlexCostAllocationPoliciesCommandOutput,
+  DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand,
+  type DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandInput,
+  type DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandOutput,
   DescribeNetworkInsightsAccessScopeAnalysesCommand,
   type DescribeNetworkInsightsAccessScopeAnalysesCommandInput,
   type DescribeNetworkInsightsAccessScopeAnalysesCommandOutput,
@@ -1232,6 +1325,15 @@ import {
   DescribeSecondaryInterfacesCommand,
   type DescribeSecondaryInterfacesCommandInput,
   type DescribeSecondaryInterfacesCommandOutput,
+  DescribeSecondaryNetworkAclAssociationsCommand,
+  type DescribeSecondaryNetworkAclAssociationsCommandInput,
+  type DescribeSecondaryNetworkAclAssociationsCommandOutput,
+  DescribeSecondaryNetworkAclEntriesCommand,
+  type DescribeSecondaryNetworkAclEntriesCommandInput,
+  type DescribeSecondaryNetworkAclEntriesCommandOutput,
+  DescribeSecondaryNetworkAclsCommand,
+  type DescribeSecondaryNetworkAclsCommandInput,
+  type DescribeSecondaryNetworkAclsCommandOutput,
   DescribeSecondaryNetworksCommand,
   type DescribeSecondaryNetworksCommandInput,
   type DescribeSecondaryNetworksCommandOutput,
@@ -1319,6 +1421,9 @@ import {
   DescribeTransitGatewayMulticastDomainsCommand,
   type DescribeTransitGatewayMulticastDomainsCommandInput,
   type DescribeTransitGatewayMulticastDomainsCommandOutput,
+  DescribeTransitGatewayNetworkFunctionAttachmentsCommand,
+  type DescribeTransitGatewayNetworkFunctionAttachmentsCommandInput,
+  type DescribeTransitGatewayNetworkFunctionAttachmentsCommandOutput,
   DescribeTransitGatewayPeeringAttachmentsCommand,
   type DescribeTransitGatewayPeeringAttachmentsCommandInput,
   type DescribeTransitGatewayPeeringAttachmentsCommandOutput,
@@ -1355,6 +1460,30 @@ import {
   DescribeVerifiedAccessTrustProvidersCommand,
   type DescribeVerifiedAccessTrustProvidersCommandInput,
   type DescribeVerifiedAccessTrustProvidersCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
+  type DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRoutesCommand,
+  type DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+  type DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput,
+  DescribeVirtualEdgeNetworkGatewaysCommand,
+  type DescribeVirtualEdgeNetworkGatewaysCommandInput,
+  type DescribeVirtualEdgeNetworkGatewaysCommandOutput,
+  DescribeVirtualEdgeNetworkRouteServerPeersCommand,
+  type DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+  type DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput,
   DescribeVolumeAttributeCommand,
   type DescribeVolumeAttributeCommandInput,
   type DescribeVolumeAttributeCommandOutput,
@@ -1454,6 +1583,12 @@ import {
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
   type DisableAwsNetworkPerformanceMetricSubscriptionCommandInput,
   type DisableAwsNetworkPerformanceMetricSubscriptionCommandOutput,
+  DisableAwsOrganizationsFeatureCommand,
+  type DisableAwsOrganizationsFeatureCommandInput,
+  type DisableAwsOrganizationsFeatureCommandOutput,
+  DisableAwsOrganizationsManagementCommand,
+  type DisableAwsOrganizationsManagementCommandInput,
+  type DisableAwsOrganizationsManagementCommandOutput,
   DisableCapacityManagerCommand,
   type DisableCapacityManagerCommandInput,
   type DisableCapacityManagerCommandOutput,
@@ -1535,9 +1670,15 @@ import {
   DisassociateIpamResourceDiscoveryCommand,
   type DisassociateIpamResourceDiscoveryCommandInput,
   type DisassociateIpamResourceDiscoveryCommandOutput,
+  DisassociateKmsKeyIdCommand,
+  type DisassociateKmsKeyIdCommandInput,
+  type DisassociateKmsKeyIdCommandOutput,
   DisassociateNatGatewayAddressCommand,
   type DisassociateNatGatewayAddressCommandInput,
   type DisassociateNatGatewayAddressCommandOutput,
+  DisassociateNetworkingFlexCostAllocationPolicyCommand,
+  type DisassociateNetworkingFlexCostAllocationPolicyCommandInput,
+  type DisassociateNetworkingFlexCostAllocationPolicyCommandOutput,
   DisassociateRouteServerCommand,
   type DisassociateRouteServerCommandInput,
   type DisassociateRouteServerCommandOutput,
@@ -1579,6 +1720,12 @@ import {
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
   type EnableAwsNetworkPerformanceMetricSubscriptionCommandInput,
   type EnableAwsNetworkPerformanceMetricSubscriptionCommandOutput,
+  EnableAwsOrganizationsFeatureCommand,
+  type EnableAwsOrganizationsFeatureCommandInput,
+  type EnableAwsOrganizationsFeatureCommandOutput,
+  EnableAwsOrganizationsManagementCommand,
+  type EnableAwsOrganizationsManagementCommandInput,
+  type EnableAwsOrganizationsManagementCommandOutput,
   EnableCapacityManagerCommand,
   type EnableCapacityManagerCommandInput,
   type EnableCapacityManagerCommandOutput,
@@ -1657,6 +1804,9 @@ import {
   ExportVerifiedAccessInstanceClientConfigurationCommand,
   type ExportVerifiedAccessInstanceClientConfigurationCommandInput,
   type ExportVerifiedAccessInstanceClientConfigurationCommandOutput,
+  FailoverVolumesCommand,
+  type FailoverVolumesCommandInput,
+  type FailoverVolumesCommandOutput,
   GetActiveVpnTunnelStatusCommand,
   type GetActiveVpnTunnelStatusCommandInput,
   type GetActiveVpnTunnelStatusCommandOutput,
@@ -1672,6 +1822,9 @@ import {
   GetAwsNetworkPerformanceDataCommand,
   type GetAwsNetworkPerformanceDataCommandInput,
   type GetAwsNetworkPerformanceDataCommandOutput,
+  GetAwsOrganizationsFeatureStateCommand,
+  type GetAwsOrganizationsFeatureStateCommandInput,
+  type GetAwsOrganizationsFeatureStateCommandOutput,
   GetCapacityManagerAttributesCommand,
   type GetCapacityManagerAttributesCommandInput,
   type GetCapacityManagerAttributesCommandOutput,
@@ -1684,9 +1837,15 @@ import {
   GetCapacityManagerMonitoredTagKeysCommand,
   type GetCapacityManagerMonitoredTagKeysCommandInput,
   type GetCapacityManagerMonitoredTagKeysCommandOutput,
+  GetCapacityManagerSupportabilityScoresCommand,
+  type GetCapacityManagerSupportabilityScoresCommandInput,
+  type GetCapacityManagerSupportabilityScoresCommandOutput,
   GetCapacityReservationUsageCommand,
   type GetCapacityReservationUsageCommandInput,
   type GetCapacityReservationUsageCommandOutput,
+  GetClientVpnEndpointAuthorizationPolicyCommand,
+  type GetClientVpnEndpointAuthorizationPolicyCommandInput,
+  type GetClientVpnEndpointAuthorizationPolicyCommandOutput,
   GetCoipPoolUsageCommand,
   type GetCoipPoolUsageCommandInput,
   type GetCoipPoolUsageCommandOutput,
@@ -1726,6 +1885,9 @@ import {
   GetImageBlockPublicAccessStateCommand,
   type GetImageBlockPublicAccessStateCommandInput,
   type GetImageBlockPublicAccessStateCommandOutput,
+  GetImageFindingsCommand,
+  type GetImageFindingsCommandInput,
+  type GetImageFindingsCommandOutput,
   GetInstanceMetadataDefaultsCommand,
   type GetInstanceMetadataDefaultsCommandInput,
   type GetInstanceMetadataDefaultsCommandOutput,
@@ -1807,6 +1969,9 @@ import {
   GetManagedResourceVisibilityCommand,
   type GetManagedResourceVisibilityCommandInput,
   type GetManagedResourceVisibilityCommandOutput,
+  GetNetworkingFlexCostAllocationPolicyVersionsCommand,
+  type GetNetworkingFlexCostAllocationPolicyVersionsCommandInput,
+  type GetNetworkingFlexCostAllocationPolicyVersionsCommandOutput,
   GetNetworkInsightsAccessScopeAnalysisFindingsCommand,
   type GetNetworkInsightsAccessScopeAnalysisFindingsCommandInput,
   type GetNetworkInsightsAccessScopeAnalysisFindingsCommandOutput,
@@ -1843,6 +2008,9 @@ import {
   GetSubnetCidrReservationsCommand,
   type GetSubnetCidrReservationsCommandInput,
   type GetSubnetCidrReservationsCommandOutput,
+  GetTransitGatewayAttachmentNatConfigurationCommand,
+  type GetTransitGatewayAttachmentNatConfigurationCommandInput,
+  type GetTransitGatewayAttachmentNatConfigurationCommandOutput,
   GetTransitGatewayAttachmentPropagationsCommand,
   type GetTransitGatewayAttachmentPropagationsCommandInput,
   type GetTransitGatewayAttachmentPropagationsCommandOutput,
@@ -1936,6 +2104,9 @@ import {
   ModifyCapacityReservationFleetCommand,
   type ModifyCapacityReservationFleetCommandInput,
   type ModifyCapacityReservationFleetCommandOutput,
+  ModifyClientVpnEndpointAuthorizationPolicyCommand,
+  type ModifyClientVpnEndpointAuthorizationPolicyCommandInput,
+  type ModifyClientVpnEndpointAuthorizationPolicyCommandOutput,
   ModifyClientVpnEndpointCommand,
   type ModifyClientVpnEndpointCommandInput,
   type ModifyClientVpnEndpointCommandOutput,
@@ -2041,6 +2212,12 @@ import {
   ModifyManagedResourceVisibilityCommand,
   type ModifyManagedResourceVisibilityCommandInput,
   type ModifyManagedResourceVisibilityCommandOutput,
+  ModifyMetricCategoryCommand,
+  type ModifyMetricCategoryCommandInput,
+  type ModifyMetricCategoryCommandOutput,
+  ModifyNetworkingFlexCostAllocationPolicyCommand,
+  type ModifyNetworkingFlexCostAllocationPolicyCommandInput,
+  type ModifyNetworkingFlexCostAllocationPolicyCommandOutput,
   ModifyNetworkInterfaceAttributeCommand,
   type ModifyNetworkInterfaceAttributeCommandInput,
   type ModifyNetworkInterfaceAttributeCommandOutput,
@@ -2056,6 +2233,9 @@ import {
   ModifyRouteServerCommand,
   type ModifyRouteServerCommandInput,
   type ModifyRouteServerCommandOutput,
+  ModifySecurityGroupAttributeCommand,
+  type ModifySecurityGroupAttributeCommandInput,
+  type ModifySecurityGroupAttributeCommandOutput,
   ModifySecurityGroupRulesCommand,
   type ModifySecurityGroupRulesCommandInput,
   type ModifySecurityGroupRulesCommandOutput,
@@ -2080,12 +2260,21 @@ import {
   ModifyTrafficMirrorSessionCommand,
   type ModifyTrafficMirrorSessionCommandInput,
   type ModifyTrafficMirrorSessionCommandOutput,
+  ModifyTransitGatewayAttachmentNatConfigurationCommand,
+  type ModifyTransitGatewayAttachmentNatConfigurationCommandInput,
+  type ModifyTransitGatewayAttachmentNatConfigurationCommandOutput,
   ModifyTransitGatewayCommand,
   type ModifyTransitGatewayCommandInput,
   type ModifyTransitGatewayCommandOutput,
   ModifyTransitGatewayMeteringPolicyCommand,
   type ModifyTransitGatewayMeteringPolicyCommandInput,
   type ModifyTransitGatewayMeteringPolicyCommandOutput,
+  ModifyTransitGatewayNetworkFunctionAttachmentCommand,
+  type ModifyTransitGatewayNetworkFunctionAttachmentCommandInput,
+  type ModifyTransitGatewayNetworkFunctionAttachmentCommandOutput,
+  ModifyTransitGatewayPeeringAttachmentCommand,
+  type ModifyTransitGatewayPeeringAttachmentCommandInput,
+  type ModifyTransitGatewayPeeringAttachmentCommandOutput,
   ModifyTransitGatewayPolicyTableEntryCommand,
   type ModifyTransitGatewayPolicyTableEntryCommandInput,
   type ModifyTransitGatewayPolicyTableEntryCommandOutput,
@@ -2252,9 +2441,12 @@ import {
   paginateDescribeMacHosts,
   paginateDescribeMacModificationTasks,
   paginateDescribeManagedPrefixLists,
+  paginateDescribeMetricCategories,
   paginateDescribeMovingAddresses,
   paginateDescribeNatGateways,
   paginateDescribeNetworkAcls,
+  paginateDescribeNetworkingFlexCostAllocationPolicies,
+  paginateDescribeNetworkingFlexCostAllocationPolicyAssociations,
   paginateDescribeNetworkInsightsAccessScopeAnalyses,
   paginateDescribeNetworkInsightsAccessScopes,
   paginateDescribeNetworkInsightsAnalyses,
@@ -2274,6 +2466,9 @@ import {
   paginateDescribeScheduledInstanceAvailability,
   paginateDescribeScheduledInstances,
   paginateDescribeSecondaryInterfaces,
+  paginateDescribeSecondaryNetworkAclAssociations,
+  paginateDescribeSecondaryNetworkAclEntries,
+  paginateDescribeSecondaryNetworkAcls,
   paginateDescribeSecondaryNetworks,
   paginateDescribeSecondarySubnets,
   paginateDescribeSecurityGroupRules,
@@ -2307,6 +2502,14 @@ import {
   paginateDescribeVerifiedAccessInstanceLoggingConfigurations,
   paginateDescribeVerifiedAccessInstances,
   paginateDescribeVerifiedAccessTrustProviders,
+  paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements,
+  paginateDescribeVirtualEdgeNetworkGatewayRoutes,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTables,
+  paginateDescribeVirtualEdgeNetworkGateways,
+  paginateDescribeVirtualEdgeNetworkRouteServerPeers,
   paginateDescribeVolumes,
   paginateDescribeVolumesModifications,
   paginateDescribeVolumeStatus,
@@ -2325,6 +2528,7 @@ import {
   paginateGetCapacityManagerMetricDimensions,
   paginateGetCapacityManagerMonitoredTagKeys,
   paginateGetGroupsForCapacityReservation,
+  paginateGetImageFindings,
   paginateGetInstanceTypesFromInstanceRequirements,
   paginateGetIpamAddressHistory,
   paginateGetIpamDiscoveredAccounts,
@@ -2407,6 +2611,9 @@ import {
   RejectTransitGatewayPeeringAttachmentCommand,
   type RejectTransitGatewayPeeringAttachmentCommandInput,
   type RejectTransitGatewayPeeringAttachmentCommandOutput,
+  RejectTransitGatewaySseConnectAttachmentCommand,
+  type RejectTransitGatewaySseConnectAttachmentCommandInput,
+  type RejectTransitGatewaySseConnectAttachmentCommandOutput,
   RejectTransitGatewayVpcAttachmentCommand,
   type RejectTransitGatewayVpcAttachmentCommandInput,
   type RejectTransitGatewayVpcAttachmentCommandOutput,
@@ -2479,6 +2686,9 @@ import {
   ResetNetworkInterfaceAttributeCommand,
   type ResetNetworkInterfaceAttributeCommandInput,
   type ResetNetworkInterfaceAttributeCommandOutput,
+  ResetSecurityGroupAttributeCommand,
+  type ResetSecurityGroupAttributeCommandInput,
+  type ResetSecurityGroupAttributeCommandOutput,
   ResetSnapshotAttributeCommand,
   type ResetSnapshotAttributeCommandInput,
   type ResetSnapshotAttributeCommandOutput,
@@ -2607,6 +2817,7 @@ const commands = {
   AcceptTransitGatewayClientVpnAttachmentCommand,
   AcceptTransitGatewayMulticastDomainAssociationsCommand,
   AcceptTransitGatewayPeeringAttachmentCommand,
+  AcceptTransitGatewaySseConnectAttachmentCommand,
   AcceptTransitGatewayVpcAttachmentCommand,
   AcceptVpcEndpointConnectionsCommand,
   AcceptVpcPeeringConnectionCommand,
@@ -2628,7 +2839,9 @@ const commands = {
   AssociateInstanceEventWindowCommand,
   AssociateIpamByoasnCommand,
   AssociateIpamResourceDiscoveryCommand,
+  AssociateKmsKeyIdCommand,
   AssociateNatGatewayAddressCommand,
+  AssociateNetworkingFlexCostAllocationPolicyCommand,
   AssociateRouteServerCommand,
   AssociateRouteTableCommand,
   AssociateSecurityGroupVpcCommand,
@@ -2715,6 +2928,7 @@ const commands = {
   CreateLocalGatewayVirtualInterfaceGroupCommand,
   CreateMacSystemIntegrityProtectionModificationTaskCommand,
   CreateManagedPrefixListCommand,
+  CreateMetricCategoryCommand,
   CreateNatGatewayCommand,
   CreateNetworkAclCommand,
   CreateNetworkAclEntryCommand,
@@ -2722,6 +2936,7 @@ const commands = {
   CreateNetworkInsightsPathCommand,
   CreateNetworkInterfaceCommand,
   CreateNetworkInterfacePermissionCommand,
+  CreateNetworkingFlexCostAllocationPolicyCommand,
   CreatePlacementGroupCommand,
   CreatePublicIpv4PoolCommand,
   CreateReplaceRootVolumeTaskCommand,
@@ -2733,6 +2948,9 @@ const commands = {
   CreateRouteServerPeerCommand,
   CreateRouteTableCommand,
   CreateSecondaryNetworkCommand,
+  CreateSecondaryNetworkAclCommand,
+  CreateSecondaryNetworkAclAssociationCommand,
+  CreateSecondaryNetworkAclEntriesCommand,
   CreateSecondarySubnetCommand,
   CreateSecurityGroupCommand,
   CreateSnapshotCommand,
@@ -2752,6 +2970,7 @@ const commands = {
   CreateTransitGatewayMeteringPolicyCommand,
   CreateTransitGatewayMeteringPolicyEntryCommand,
   CreateTransitGatewayMulticastDomainCommand,
+  CreateTransitGatewayNetworkFunctionAttachmentCommand,
   CreateTransitGatewayPeeringAttachmentCommand,
   CreateTransitGatewayPolicyTableCommand,
   CreateTransitGatewayPolicyTableEntryCommand,
@@ -2764,6 +2983,12 @@ const commands = {
   CreateVerifiedAccessGroupCommand,
   CreateVerifiedAccessInstanceCommand,
   CreateVerifiedAccessTrustProviderCommand,
+  CreateVirtualEdgeNetworkGatewayCommand,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  CreateVirtualEdgeNetworkGatewayRouteTableCommand,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  CreateVirtualEdgeNetworkGatewayRoutesCommand,
+  CreateVirtualEdgeNetworkRouteServerPeerCommand,
   CreateVolumeCommand,
   CreateVpcCommand,
   CreateVpcBlockPublicAccessExclusionCommand,
@@ -2780,6 +3005,7 @@ const commands = {
   DeleteCapacityManagerDataExportCommand,
   DeleteCarrierGatewayCommand,
   DeleteClientVpnEndpointCommand,
+  DeleteClientVpnEndpointAuthorizationPolicyCommand,
   DeleteClientVpnRouteCommand,
   DeleteCoipCidrCommand,
   DeleteCoipPoolCommand,
@@ -2813,6 +3039,7 @@ const commands = {
   DeleteLocalGatewayVirtualInterfaceCommand,
   DeleteLocalGatewayVirtualInterfaceGroupCommand,
   DeleteManagedPrefixListCommand,
+  DeleteMetricCategoryCommand,
   DeleteNatGatewayCommand,
   DeleteNetworkAclCommand,
   DeleteNetworkAclEntryCommand,
@@ -2822,6 +3049,7 @@ const commands = {
   DeleteNetworkInsightsPathCommand,
   DeleteNetworkInterfaceCommand,
   DeleteNetworkInterfacePermissionCommand,
+  DeleteNetworkingFlexCostAllocationPoliciesCommand,
   DeletePlacementGroupCommand,
   DeletePublicIpv4PoolCommand,
   DeleteQueuedReservedInstancesCommand,
@@ -2831,6 +3059,9 @@ const commands = {
   DeleteRouteServerPeerCommand,
   DeleteRouteTableCommand,
   DeleteSecondaryNetworkCommand,
+  DeleteSecondaryNetworkAclCommand,
+  DeleteSecondaryNetworkAclAssociationCommand,
+  DeleteSecondaryNetworkAclEntriesCommand,
   DeleteSecondarySubnetCommand,
   DeleteSecurityGroupCommand,
   DeleteSnapshotCommand,
@@ -2849,6 +3080,7 @@ const commands = {
   DeleteTransitGatewayMeteringPolicyCommand,
   DeleteTransitGatewayMeteringPolicyEntryCommand,
   DeleteTransitGatewayMulticastDomainCommand,
+  DeleteTransitGatewayNetworkFunctionAttachmentCommand,
   DeleteTransitGatewayPeeringAttachmentCommand,
   DeleteTransitGatewayPolicyTableCommand,
   DeleteTransitGatewayPolicyTableEntryCommand,
@@ -2861,6 +3093,12 @@ const commands = {
   DeleteVerifiedAccessGroupCommand,
   DeleteVerifiedAccessInstanceCommand,
   DeleteVerifiedAccessTrustProviderCommand,
+  DeleteVirtualEdgeNetworkGatewayCommand,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommand,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  DeleteVirtualEdgeNetworkGatewayRoutesCommand,
+  DeleteVirtualEdgeNetworkRouteServerPeerCommand,
   DeleteVolumeCommand,
   DeleteVpcCommand,
   DeleteVpcBlockPublicAccessExclusionCommand,
@@ -2983,6 +3221,7 @@ const commands = {
   DescribeMacHostsCommand,
   DescribeMacModificationTasksCommand,
   DescribeManagedPrefixListsCommand,
+  DescribeMetricCategoriesCommand,
   DescribeMovingAddressesCommand,
   DescribeNatGatewaysCommand,
   DescribeNetworkAclsCommand,
@@ -2993,6 +3232,8 @@ const commands = {
   DescribeNetworkInterfaceAttributeCommand,
   DescribeNetworkInterfacePermissionsCommand,
   DescribeNetworkInterfacesCommand,
+  DescribeNetworkingFlexCostAllocationPoliciesCommand,
+  DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand,
   DescribeOutpostLagsCommand,
   DescribePlacementGroupsCommand,
   DescribePrefixListsCommand,
@@ -3011,6 +3252,9 @@ const commands = {
   DescribeScheduledInstanceAvailabilityCommand,
   DescribeScheduledInstancesCommand,
   DescribeSecondaryInterfacesCommand,
+  DescribeSecondaryNetworkAclAssociationsCommand,
+  DescribeSecondaryNetworkAclEntriesCommand,
+  DescribeSecondaryNetworkAclsCommand,
   DescribeSecondaryNetworksCommand,
   DescribeSecondarySubnetsCommand,
   DescribeSecurityGroupReferencesCommand,
@@ -3040,6 +3284,7 @@ const commands = {
   DescribeTransitGatewayConnectsCommand,
   DescribeTransitGatewayMeteringPoliciesCommand,
   DescribeTransitGatewayMulticastDomainsCommand,
+  DescribeTransitGatewayNetworkFunctionAttachmentsCommand,
   DescribeTransitGatewayPeeringAttachmentsCommand,
   DescribeTransitGatewayPolicyTablesCommand,
   DescribeTransitGatewayRouteTableAnnouncementsCommand,
@@ -3052,6 +3297,14 @@ const commands = {
   DescribeVerifiedAccessInstanceLoggingConfigurationsCommand,
   DescribeVerifiedAccessInstancesCommand,
   DescribeVerifiedAccessTrustProvidersCommand,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+  DescribeVirtualEdgeNetworkGatewayRoutesCommand,
+  DescribeVirtualEdgeNetworkGatewaysCommand,
+  DescribeVirtualEdgeNetworkRouteServerPeersCommand,
   DescribeVolumeAttributeCommand,
   DescribeVolumeStatusCommand,
   DescribeVolumesCommand,
@@ -3085,6 +3338,8 @@ const commands = {
   DisableAllowedImagesSettingsCommand,
   DisableApplicationStatusCheckSuppressionCommand,
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
+  DisableAwsOrganizationsFeatureCommand,
+  DisableAwsOrganizationsManagementCommand,
   DisableCapacityManagerCommand,
   DisableEbsEncryptionByDefaultCommand,
   DisableFastLaunchCommand,
@@ -3112,7 +3367,9 @@ const commands = {
   DisassociateInstanceEventWindowCommand,
   DisassociateIpamByoasnCommand,
   DisassociateIpamResourceDiscoveryCommand,
+  DisassociateKmsKeyIdCommand,
   DisassociateNatGatewayAddressCommand,
+  DisassociateNetworkingFlexCostAllocationPolicyCommand,
   DisassociateRouteServerCommand,
   DisassociateRouteTableCommand,
   DisassociateSecurityGroupVpcCommand,
@@ -3126,6 +3383,8 @@ const commands = {
   EnableAllowedImagesSettingsCommand,
   EnableApplicationStatusCheckSuppressionCommand,
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
+  EnableAwsOrganizationsFeatureCommand,
+  EnableAwsOrganizationsManagementCommand,
   EnableCapacityManagerCommand,
   EnableEbsEncryptionByDefaultCommand,
   EnableFastLaunchCommand,
@@ -3152,16 +3411,20 @@ const commands = {
   ExportImageCommand,
   ExportTransitGatewayRoutesCommand,
   ExportVerifiedAccessInstanceClientConfigurationCommand,
+  FailoverVolumesCommand,
   GetActiveVpnTunnelStatusCommand,
   GetAllowedImagesSettingsCommand,
   GetAssociatedEnclaveCertificateIamRolesCommand,
   GetAssociatedIpv6PoolCidrsCommand,
   GetAwsNetworkPerformanceDataCommand,
+  GetAwsOrganizationsFeatureStateCommand,
   GetCapacityManagerAttributesCommand,
   GetCapacityManagerMetricDataCommand,
   GetCapacityManagerMetricDimensionsCommand,
   GetCapacityManagerMonitoredTagKeysCommand,
+  GetCapacityManagerSupportabilityScoresCommand,
   GetCapacityReservationUsageCommand,
+  GetClientVpnEndpointAuthorizationPolicyCommand,
   GetCoipPoolUsageCommand,
   GetConsoleOutputCommand,
   GetConsoleScreenshotCommand,
@@ -3175,6 +3438,7 @@ const commands = {
   GetHostReservationPurchasePreviewCommand,
   GetImageAncestryCommand,
   GetImageBlockPublicAccessStateCommand,
+  GetImageFindingsCommand,
   GetInstanceMetadataDefaultsCommand,
   GetInstanceTpmEkPubCommand,
   GetInstanceTypesFromInstanceRequirementsCommand,
@@ -3204,6 +3468,7 @@ const commands = {
   GetManagedResourceVisibilityCommand,
   GetNetworkInsightsAccessScopeAnalysisFindingsCommand,
   GetNetworkInsightsAccessScopeContentCommand,
+  GetNetworkingFlexCostAllocationPolicyVersionsCommand,
   GetPasswordDataCommand,
   GetReservedInstancesExchangeQuoteCommand,
   GetRouteServerAssociationsCommand,
@@ -3214,6 +3479,7 @@ const commands = {
   GetSnapshotBlockPublicAccessStateCommand,
   GetSpotPlacementScoresCommand,
   GetSubnetCidrReservationsCommand,
+  GetTransitGatewayAttachmentNatConfigurationCommand,
   GetTransitGatewayAttachmentPropagationsCommand,
   GetTransitGatewayMeteringPolicyEntriesCommand,
   GetTransitGatewayMulticastDomainAssociationsCommand,
@@ -3246,6 +3512,7 @@ const commands = {
   ModifyCapacityReservationCommand,
   ModifyCapacityReservationFleetCommand,
   ModifyClientVpnEndpointCommand,
+  ModifyClientVpnEndpointAuthorizationPolicyCommand,
   ModifyDefaultCreditSpecificationCommand,
   ModifyEbsDefaultKmsKeyIdCommand,
   ModifyFleetCommand,
@@ -3280,11 +3547,14 @@ const commands = {
   ModifyLocalGatewayRouteCommand,
   ModifyManagedPrefixListCommand,
   ModifyManagedResourceVisibilityCommand,
+  ModifyMetricCategoryCommand,
   ModifyNetworkInterfaceAttributeCommand,
+  ModifyNetworkingFlexCostAllocationPolicyCommand,
   ModifyPrivateDnsNameOptionsCommand,
   ModifyPublicIpDnsNameOptionsCommand,
   ModifyReservedInstancesCommand,
   ModifyRouteServerCommand,
+  ModifySecurityGroupAttributeCommand,
   ModifySecurityGroupRulesCommand,
   ModifySnapshotAttributeCommand,
   ModifySnapshotTierCommand,
@@ -3294,7 +3564,10 @@ const commands = {
   ModifyTrafficMirrorFilterRuleCommand,
   ModifyTrafficMirrorSessionCommand,
   ModifyTransitGatewayCommand,
+  ModifyTransitGatewayAttachmentNatConfigurationCommand,
   ModifyTransitGatewayMeteringPolicyCommand,
+  ModifyTransitGatewayNetworkFunctionAttachmentCommand,
+  ModifyTransitGatewayPeeringAttachmentCommand,
   ModifyTransitGatewayPolicyTableEntryCommand,
   ModifyTransitGatewayPrefixListReferenceCommand,
   ModifyTransitGatewayVpcAttachmentCommand,
@@ -3345,6 +3618,7 @@ const commands = {
   RejectTransitGatewayClientVpnAttachmentCommand,
   RejectTransitGatewayMulticastDomainAssociationsCommand,
   RejectTransitGatewayPeeringAttachmentCommand,
+  RejectTransitGatewaySseConnectAttachmentCommand,
   RejectTransitGatewayVpcAttachmentCommand,
   RejectVpcEndpointConnectionsCommand,
   RejectVpcPeeringConnectionCommand,
@@ -3369,6 +3643,7 @@ const commands = {
   ResetImageAttributeCommand,
   ResetInstanceAttributeCommand,
   ResetNetworkInterfaceAttributeCommand,
+  ResetSecurityGroupAttributeCommand,
   ResetSnapshotAttributeCommand,
   RestoreAddressToClassicCommand,
   RestoreImageFromRecycleBinCommand,
@@ -3478,6 +3753,7 @@ const paginators = {
   paginateDescribeMacHosts,
   paginateDescribeMacModificationTasks,
   paginateDescribeManagedPrefixLists,
+  paginateDescribeMetricCategories,
   paginateDescribeMovingAddresses,
   paginateDescribeNatGateways,
   paginateDescribeNetworkAcls,
@@ -3487,6 +3763,8 @@ const paginators = {
   paginateDescribeNetworkInsightsPaths,
   paginateDescribeNetworkInterfacePermissions,
   paginateDescribeNetworkInterfaces,
+  paginateDescribeNetworkingFlexCostAllocationPolicies,
+  paginateDescribeNetworkingFlexCostAllocationPolicyAssociations,
   paginateDescribePrefixLists,
   paginateDescribePrincipalIdFormat,
   paginateDescribePublicIpv4Pools,
@@ -3500,6 +3778,9 @@ const paginators = {
   paginateDescribeScheduledInstanceAvailability,
   paginateDescribeScheduledInstances,
   paginateDescribeSecondaryInterfaces,
+  paginateDescribeSecondaryNetworkAclAssociations,
+  paginateDescribeSecondaryNetworkAclEntries,
+  paginateDescribeSecondaryNetworkAcls,
   paginateDescribeSecondaryNetworks,
   paginateDescribeSecondarySubnets,
   paginateDescribeSecurityGroupRules,
@@ -3533,6 +3814,14 @@ const paginators = {
   paginateDescribeVerifiedAccessInstanceLoggingConfigurations,
   paginateDescribeVerifiedAccessInstances,
   paginateDescribeVerifiedAccessTrustProviders,
+  paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTables,
+  paginateDescribeVirtualEdgeNetworkGatewayRoutes,
+  paginateDescribeVirtualEdgeNetworkGateways,
+  paginateDescribeVirtualEdgeNetworkRouteServerPeers,
   paginateDescribeVolumeStatus,
   paginateDescribeVolumes,
   paginateDescribeVolumesModifications,
@@ -3551,6 +3840,7 @@ const paginators = {
   paginateGetCapacityManagerMetricDimensions,
   paginateGetCapacityManagerMonitoredTagKeys,
   paginateGetGroupsForCapacityReservation,
+  paginateGetImageFindings,
   paginateGetInstanceTypesFromInstanceRequirements,
   paginateGetIpamAddressHistory,
   paginateGetIpamDiscoveredAccounts,
@@ -3649,6 +3939,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     AcceptTransitGatewayPeeringAttachmentCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link AcceptTransitGatewaySseConnectAttachmentCommand}
+   */
+  acceptTransitGatewaySseConnectAttachment(
+    args: AcceptTransitGatewaySseConnectAttachmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AcceptTransitGatewaySseConnectAttachmentCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -3884,6 +4185,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link AssociateKmsKeyIdCommand}
+   */
+  associateKmsKeyId(
+    args: AssociateKmsKeyIdCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AssociateKmsKeyIdCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link AssociateNatGatewayAddressCommand}
    */
   associateNatGatewayAddress(
@@ -3891,6 +4203,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     AssociateNatGatewayAddressCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link AssociateNetworkingFlexCostAllocationPolicyCommand}
+   */
+  associateNetworkingFlexCostAllocationPolicy(
+    args: AssociateNetworkingFlexCostAllocationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AssociateNetworkingFlexCostAllocationPolicyCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -4841,6 +5164,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link CreateMetricCategoryCommand}
+   */
+  createMetricCategory(
+    args: CreateMetricCategoryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateMetricCategoryCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link CreateNatGatewayCommand}
    */
   createNatGateway(
@@ -4914,6 +5248,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateNetworkInterfacePermissionCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateNetworkingFlexCostAllocationPolicyCommand}
+   */
+  createNetworkingFlexCostAllocationPolicy(
+    args: CreateNetworkingFlexCostAllocationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateNetworkingFlexCostAllocationPolicyCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -5035,6 +5380,39 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateSecondaryNetworkCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateSecondaryNetworkAclCommand}
+   */
+  createSecondaryNetworkAcl(
+    args: CreateSecondaryNetworkAclCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateSecondaryNetworkAclCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateSecondaryNetworkAclAssociationCommand}
+   */
+  createSecondaryNetworkAclAssociation(
+    args: CreateSecondaryNetworkAclAssociationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateSecondaryNetworkAclAssociationCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateSecondaryNetworkAclEntriesCommand}
+   */
+  createSecondaryNetworkAclEntries(
+    args: CreateSecondaryNetworkAclEntriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateSecondaryNetworkAclEntriesCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -5248,6 +5626,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link CreateTransitGatewayNetworkFunctionAttachmentCommand}
+   */
+  createTransitGatewayNetworkFunctionAttachment(
+    args: CreateTransitGatewayNetworkFunctionAttachmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateTransitGatewayNetworkFunctionAttachmentCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link CreateTransitGatewayPeeringAttachmentCommand}
    */
   createTransitGatewayPeeringAttachment(
@@ -5376,6 +5765,72 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateVerifiedAccessTrustProviderCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayCommand}
+   */
+  createVirtualEdgeNetworkGateway(
+    args: CreateVirtualEdgeNetworkGatewayCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateVirtualEdgeNetworkGatewayCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand}
+   */
+  createVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayRouteTableCommand}
+   */
+  createVirtualEdgeNetworkGatewayRouteTable(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand}
+   */
+  createVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayRoutesCommand}
+   */
+  createVirtualEdgeNetworkGatewayRoutes(
+    args: CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateVirtualEdgeNetworkGatewayRoutesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkRouteServerPeerCommand}
+   */
+  createVirtualEdgeNetworkRouteServerPeer(
+    args: CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateVirtualEdgeNetworkRouteServerPeerCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -5552,6 +6007,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteClientVpnEndpointCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteClientVpnEndpointAuthorizationPolicyCommand}
+   */
+  deleteClientVpnEndpointAuthorizationPolicy(
+    args: DeleteClientVpnEndpointAuthorizationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteClientVpnEndpointAuthorizationPolicyCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -5919,6 +6385,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link DeleteMetricCategoryCommand}
+   */
+  deleteMetricCategory(
+    args: DeleteMetricCategoryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteMetricCategoryCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link DeleteNatGatewayCommand}
    */
   deleteNatGateway(
@@ -6018,6 +6495,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link DeleteNetworkingFlexCostAllocationPoliciesCommand}
+   */
+  deleteNetworkingFlexCostAllocationPolicies(
+    args: DeleteNetworkingFlexCostAllocationPoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteNetworkingFlexCostAllocationPoliciesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link DeletePlacementGroupCommand}
    */
   deletePlacementGroup(
@@ -6113,6 +6601,39 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteSecondaryNetworkCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteSecondaryNetworkAclCommand}
+   */
+  deleteSecondaryNetworkAcl(
+    args: DeleteSecondaryNetworkAclCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteSecondaryNetworkAclCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteSecondaryNetworkAclAssociationCommand}
+   */
+  deleteSecondaryNetworkAclAssociation(
+    args: DeleteSecondaryNetworkAclAssociationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteSecondaryNetworkAclAssociationCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteSecondaryNetworkAclEntriesCommand}
+   */
+  deleteSecondaryNetworkAclEntries(
+    args: DeleteSecondaryNetworkAclEntriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteSecondaryNetworkAclEntriesCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -6315,6 +6836,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link DeleteTransitGatewayNetworkFunctionAttachmentCommand}
+   */
+  deleteTransitGatewayNetworkFunctionAttachment(
+    args: DeleteTransitGatewayNetworkFunctionAttachmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteTransitGatewayNetworkFunctionAttachmentCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link DeleteTransitGatewayPeeringAttachmentCommand}
    */
   deleteTransitGatewayPeeringAttachment(
@@ -6443,6 +6975,72 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteVerifiedAccessTrustProviderCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayCommand}
+   */
+  deleteVirtualEdgeNetworkGateway(
+    args: DeleteVirtualEdgeNetworkGatewayCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteVirtualEdgeNetworkGatewayCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayRouteTableCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayRouteTable(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayRoutesCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayRoutes(
+    args: DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkRouteServerPeerCommand}
+   */
+  deleteVirtualEdgeNetworkRouteServerPeer(
+    args: DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -8166,6 +8764,22 @@ export interface EC2Service$ {
   ): Stream.Stream<DescribeManagedPrefixListsCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
 
   /**
+   * @see {@link DescribeMetricCategoriesCommand}
+   */
+  describeMetricCategories(
+    args: DescribeMetricCategoriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeMetricCategoriesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeMetricCategoriesStream(
+    args: DescribeMetricCategoriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<DescribeMetricCategoriesCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
+
+  /**
    * @see {@link DescribeMovingAddressesCommand}
    */
   describeMovingAddresses(
@@ -8322,6 +8936,44 @@ export interface EC2Service$ {
     args: DescribeNetworkInterfacesCommandInput,
     options?: HttpHandlerOptions,
   ): Stream.Stream<DescribeNetworkInterfacesCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
+
+  /**
+   * @see {@link DescribeNetworkingFlexCostAllocationPoliciesCommand}
+   */
+  describeNetworkingFlexCostAllocationPolicies(
+    args: DescribeNetworkingFlexCostAllocationPoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeNetworkingFlexCostAllocationPoliciesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeNetworkingFlexCostAllocationPoliciesStream(
+    args: DescribeNetworkingFlexCostAllocationPoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeNetworkingFlexCostAllocationPoliciesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand}
+   */
+  describeNetworkingFlexCostAllocationPolicyAssociations(
+    args: DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeNetworkingFlexCostAllocationPolicyAssociationsStream(
+    args: DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
 
   /**
    * @see {@link DescribeOutpostLagsCommand}
@@ -8588,6 +9240,57 @@ export interface EC2Service$ {
     args: DescribeSecondaryInterfacesCommandInput,
     options?: HttpHandlerOptions,
   ): Stream.Stream<DescribeSecondaryInterfacesCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclAssociationsCommand}
+   */
+  describeSecondaryNetworkAclAssociations(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeSecondaryNetworkAclAssociationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeSecondaryNetworkAclAssociationsStream(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeSecondaryNetworkAclAssociationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclEntriesCommand}
+   */
+  describeSecondaryNetworkAclEntries(
+    args: DescribeSecondaryNetworkAclEntriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeSecondaryNetworkAclEntriesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeSecondaryNetworkAclEntriesStream(
+    args: DescribeSecondaryNetworkAclEntriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<DescribeSecondaryNetworkAclEntriesCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclsCommand}
+   */
+  describeSecondaryNetworkAcls(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeSecondaryNetworkAclsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeSecondaryNetworkAclsStream(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<DescribeSecondaryNetworkAclsCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
 
   /**
    * @see {@link DescribeSecondaryNetworksCommand}
@@ -9017,6 +9720,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link DescribeTransitGatewayNetworkFunctionAttachmentsCommand}
+   */
+  describeTransitGatewayNetworkFunctionAttachments(
+    args: DescribeTransitGatewayNetworkFunctionAttachmentsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeTransitGatewayNetworkFunctionAttachmentsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link DescribeTransitGatewayPeeringAttachmentsCommand}
    */
   describeTransitGatewayPeeringAttachments(
@@ -9216,6 +9930,155 @@ export interface EC2Service$ {
     args: DescribeVerifiedAccessTrustProvidersCommandInput,
     options?: HttpHandlerOptions,
   ): Stream.Stream<DescribeVerifiedAccessTrustProvidersCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand}
+   */
+  describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+    args: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewayAllowedAdvertisementsStream(
+    args: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTableAssociations(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewayRouteTableAssociationsStream(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTableFib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewayRouteTableFibStream(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTableRib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewayRouteTableRibStream(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTables(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewayRouteTablesStream(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRoutesCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRoutes(
+    args: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewayRoutesStream(
+    args: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewaysCommand}
+   */
+  describeVirtualEdgeNetworkGateways(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkGatewaysCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkGatewaysStream(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<DescribeVirtualEdgeNetworkGatewaysCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkRouteServerPeersCommand}
+   */
+  describeVirtualEdgeNetworkRouteServerPeers(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  describeVirtualEdgeNetworkRouteServerPeersStream(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
 
   /**
    * @see {@link DescribeVolumeAttributeCommand}
@@ -9647,6 +10510,28 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link DisableAwsOrganizationsFeatureCommand}
+   */
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisableAwsOrganizationsFeatureCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DisableAwsOrganizationsManagementCommand}
+   */
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisableAwsOrganizationsManagementCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link DisableCapacityManagerCommand}
    */
   disableCapacityManager(
@@ -9944,6 +10829,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link DisassociateKmsKeyIdCommand}
+   */
+  disassociateKmsKeyId(
+    args: DisassociateKmsKeyIdCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisassociateKmsKeyIdCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link DisassociateNatGatewayAddressCommand}
    */
   disassociateNatGatewayAddress(
@@ -9951,6 +10847,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DisassociateNatGatewayAddressCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link DisassociateNetworkingFlexCostAllocationPolicyCommand}
+   */
+  disassociateNetworkingFlexCostAllocationPolicy(
+    args: DisassociateNetworkingFlexCostAllocationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisassociateNetworkingFlexCostAllocationPolicyCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -10094,6 +11001,28 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     EnableAwsNetworkPerformanceMetricSubscriptionCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link EnableAwsOrganizationsFeatureCommand}
+   */
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    EnableAwsOrganizationsFeatureCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link EnableAwsOrganizationsManagementCommand}
+   */
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    EnableAwsOrganizationsManagementCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -10384,6 +11313,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link FailoverVolumesCommand}
+   */
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    FailoverVolumesCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link GetActiveVpnTunnelStatusCommand}
    */
   getActiveVpnTunnelStatus(
@@ -10449,6 +11389,17 @@ export interface EC2Service$ {
   ): Stream.Stream<GetAwsNetworkPerformanceDataCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
 
   /**
+   * @see {@link GetAwsOrganizationsFeatureStateCommand}
+   */
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetAwsOrganizationsFeatureStateCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link GetCapacityManagerAttributesCommand}
    */
   getCapacityManagerAttributes(
@@ -10508,6 +11459,17 @@ export interface EC2Service$ {
   ): Stream.Stream<GetCapacityManagerMonitoredTagKeysCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
 
   /**
+   * @see {@link GetCapacityManagerSupportabilityScoresCommand}
+   */
+  getCapacityManagerSupportabilityScores(
+    args: GetCapacityManagerSupportabilityScoresCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetCapacityManagerSupportabilityScoresCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link GetCapacityReservationUsageCommand}
    */
   getCapacityReservationUsage(
@@ -10515,6 +11477,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetCapacityReservationUsageCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link GetClientVpnEndpointAuthorizationPolicyCommand}
+   */
+  getClientVpnEndpointAuthorizationPolicy(
+    args: GetClientVpnEndpointAuthorizationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetClientVpnEndpointAuthorizationPolicyCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -10665,6 +11638,22 @@ export interface EC2Service$ {
     GetImageBlockPublicAccessStateCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
+
+  /**
+   * @see {@link GetImageFindingsCommand}
+   */
+  getImageFindings(
+    args: GetImageFindingsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetImageFindingsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  getImageFindingsStream(
+    args: GetImageFindingsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<GetImageFindingsCommandOutput, Cause.TimeoutError | SdkError | EC2ServiceError>;
 
   /**
    * @see {@link GetInstanceMetadataDefaultsCommand}
@@ -11060,6 +12049,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link GetNetworkingFlexCostAllocationPolicyVersionsCommand}
+   */
+  getNetworkingFlexCostAllocationPolicyVersions(
+    args: GetNetworkingFlexCostAllocationPolicyVersionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetNetworkingFlexCostAllocationPolicyVersionsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link GetPasswordDataCommand}
    */
   getPasswordData(
@@ -11176,6 +12176,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetSubnetCidrReservationsCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link GetTransitGatewayAttachmentNatConfigurationCommand}
+   */
+  getTransitGatewayAttachmentNatConfiguration(
+    args: GetTransitGatewayAttachmentNatConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTransitGatewayAttachmentNatConfigurationCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -11597,6 +12608,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link ModifyClientVpnEndpointAuthorizationPolicyCommand}
+   */
+  modifyClientVpnEndpointAuthorizationPolicy(
+    args: ModifyClientVpnEndpointAuthorizationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyClientVpnEndpointAuthorizationPolicyCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link ModifyDefaultCreditSpecificationCommand}
    */
   modifyDefaultCreditSpecification(
@@ -11971,6 +12993,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link ModifyMetricCategoryCommand}
+   */
+  modifyMetricCategory(
+    args: ModifyMetricCategoryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyMetricCategoryCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link ModifyNetworkInterfaceAttributeCommand}
    */
   modifyNetworkInterfaceAttribute(
@@ -11978,6 +13011,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ModifyNetworkInterfaceAttributeCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link ModifyNetworkingFlexCostAllocationPolicyCommand}
+   */
+  modifyNetworkingFlexCostAllocationPolicy(
+    args: ModifyNetworkingFlexCostAllocationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyNetworkingFlexCostAllocationPolicyCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -12022,6 +13066,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ModifyRouteServerCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link ModifySecurityGroupAttributeCommand}
+   */
+  modifySecurityGroupAttribute(
+    args: ModifySecurityGroupAttributeCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifySecurityGroupAttributeCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -12125,6 +13180,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link ModifyTransitGatewayAttachmentNatConfigurationCommand}
+   */
+  modifyTransitGatewayAttachmentNatConfiguration(
+    args: ModifyTransitGatewayAttachmentNatConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyTransitGatewayAttachmentNatConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link ModifyTransitGatewayMeteringPolicyCommand}
    */
   modifyTransitGatewayMeteringPolicy(
@@ -12132,6 +13198,28 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ModifyTransitGatewayMeteringPolicyCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link ModifyTransitGatewayNetworkFunctionAttachmentCommand}
+   */
+  modifyTransitGatewayNetworkFunctionAttachment(
+    args: ModifyTransitGatewayNetworkFunctionAttachmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyTransitGatewayNetworkFunctionAttachmentCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link ModifyTransitGatewayPeeringAttachmentCommand}
+   */
+  modifyTransitGatewayPeeringAttachment(
+    args: ModifyTransitGatewayPeeringAttachmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyTransitGatewayPeeringAttachmentCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
@@ -12686,6 +13774,17 @@ export interface EC2Service$ {
   >;
 
   /**
+   * @see {@link RejectTransitGatewaySseConnectAttachmentCommand}
+   */
+  rejectTransitGatewaySseConnectAttachment(
+    args: RejectTransitGatewaySseConnectAttachmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RejectTransitGatewaySseConnectAttachmentCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
    * @see {@link RejectTransitGatewayVpcAttachmentCommand}
    */
   rejectTransitGatewayVpcAttachment(
@@ -12946,6 +14045,17 @@ export interface EC2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ResetNetworkInterfaceAttributeCommandOutput,
+    Cause.TimeoutError | SdkError | EC2ServiceError
+  >;
+
+  /**
+   * @see {@link ResetSecurityGroupAttributeCommand}
+   */
+  resetSecurityGroupAttribute(
+    args: ResetSecurityGroupAttributeCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ResetSecurityGroupAttributeCommandOutput,
     Cause.TimeoutError | SdkError | EC2ServiceError
   >;
 
