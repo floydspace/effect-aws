@@ -37,7 +37,7 @@
   "dependencies": {
     "@smithy/protocol-http": "^5.6.2",
     "@smithy/querystring-builder": "^4.5.2",
-    "@smithy/types": "^4.17.2"
+    "@smithy/types": "^4.21.0"
   },
   "main": "build/cjs/index.js",
   "license": "MIT",

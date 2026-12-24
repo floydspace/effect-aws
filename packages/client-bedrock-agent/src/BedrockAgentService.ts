@@ -40,6 +40,12 @@ import {
   CreatePromptVersionCommand,
   type CreatePromptVersionCommandInput,
   type CreatePromptVersionCommandOutput,
+  CreateRetrievalInstructionCommand,
+  type CreateRetrievalInstructionCommandInput,
+  type CreateRetrievalInstructionCommandOutput,
+  CreateRetrievalInstructionVersionCommand,
+  type CreateRetrievalInstructionVersionCommandInput,
+  type CreateRetrievalInstructionVersionCommandOutput,
   CreateVpcConfigurationCommand,
   type CreateVpcConfigurationCommandInput,
   type CreateVpcConfigurationCommandOutput,
@@ -79,6 +85,9 @@ import {
   DeleteResourcePolicyCommand,
   type DeleteResourcePolicyCommandInput,
   type DeleteResourcePolicyCommandOutput,
+  DeleteRetrievalInstructionCommand,
+  type DeleteRetrievalInstructionCommandInput,
+  type DeleteRetrievalInstructionCommandOutput,
   DeleteVpcConfigurationCommand,
   type DeleteVpcConfigurationCommandInput,
   type DeleteVpcConfigurationCommandOutput,
@@ -133,6 +142,9 @@ import {
   GetResourcePolicyCommand,
   type GetResourcePolicyCommandInput,
   type GetResourcePolicyCommandOutput,
+  GetRetrievalInstructionCommand,
+  type GetRetrievalInstructionCommandInput,
+  type GetRetrievalInstructionCommandOutput,
   GetVpcConfigurationCommand,
   type GetVpcConfigurationCommandInput,
   type GetVpcConfigurationCommandOutput,
@@ -181,6 +193,12 @@ import {
   ListPromptsCommand,
   type ListPromptsCommandInput,
   type ListPromptsCommandOutput,
+  ListRetrievalInstructionsCommand,
+  type ListRetrievalInstructionsCommandInput,
+  type ListRetrievalInstructionsCommandOutput,
+  ListRetrievalInstructionVersionsCommand,
+  type ListRetrievalInstructionVersionsCommandInput,
+  type ListRetrievalInstructionVersionsCommandOutput,
   ListTagsForResourceCommand,
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
@@ -253,6 +271,9 @@ import {
   UpdatePromptCommand,
   type UpdatePromptCommandInput,
   type UpdatePromptCommandOutput,
+  UpdateRetrievalInstructionCommand,
+  type UpdateRetrievalInstructionCommandInput,
+  type UpdateRetrievalInstructionCommandOutput,
   ValidateFlowDefinitionCommand,
   type ValidateFlowDefinitionCommandInput,
   type ValidateFlowDefinitionCommandOutput,
@@ -292,6 +313,8 @@ const commands = {
   CreateKnowledgeBaseCommand,
   CreatePromptCommand,
   CreatePromptVersionCommand,
+  CreateRetrievalInstructionCommand,
+  CreateRetrievalInstructionVersionCommand,
   CreateVpcConfigurationCommand,
   DeleteAgentCommand,
   DeleteAgentActionGroupCommand,
@@ -305,6 +328,7 @@ const commands = {
   DeleteKnowledgeBaseDocumentsCommand,
   DeletePromptCommand,
   DeleteResourcePolicyCommand,
+  DeleteRetrievalInstructionCommand,
   DeleteVpcConfigurationCommand,
   DisassociateAgentCollaboratorCommand,
   DisassociateAgentKnowledgeBaseCommand,
@@ -323,6 +347,7 @@ const commands = {
   GetKnowledgeBaseDocumentsCommand,
   GetPromptCommand,
   GetResourcePolicyCommand,
+  GetRetrievalInstructionCommand,
   GetVpcConfigurationCommand,
   IngestKnowledgeBaseDocumentsCommand,
   ListAgentActionGroupsCommand,
@@ -339,6 +364,8 @@ const commands = {
   ListKnowledgeBaseDocumentsCommand,
   ListKnowledgeBasesCommand,
   ListPromptsCommand,
+  ListRetrievalInstructionVersionsCommand,
+  ListRetrievalInstructionsCommand,
   ListTagsForResourceCommand,
   ListVpcConfigurationsCommand,
   PrepareAgentCommand,
@@ -358,6 +385,7 @@ const commands = {
   UpdateFlowAliasCommand,
   UpdateKnowledgeBaseCommand,
   UpdatePromptCommand,
+  UpdateRetrievalInstructionCommand,
   ValidateFlowDefinitionCommand,
 };
 
@@ -609,6 +637,43 @@ export interface BedrockAgentService$ {
   >;
 
   /**
+   * @see {@link CreateRetrievalInstructionCommand}
+   */
+  createRetrievalInstruction(
+    args: CreateRetrievalInstructionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateRetrievalInstructionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ServiceQuotaExceededError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link CreateRetrievalInstructionVersionCommand}
+   */
+  createRetrievalInstructionVersion(
+    args: CreateRetrievalInstructionVersionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateRetrievalInstructionVersionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link CreateVpcConfigurationCommand}
    */
   createVpcConfiguration(
@@ -832,6 +897,24 @@ export interface BedrockAgentService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteResourcePolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteRetrievalInstructionCommand}
+   */
+  deleteRetrievalInstruction(
+    args: DeleteRetrievalInstructionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteRetrievalInstructionCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
@@ -1143,6 +1226,23 @@ export interface BedrockAgentService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetResourcePolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetRetrievalInstructionCommand}
+   */
+  getRetrievalInstruction(
+    args: GetRetrievalInstructionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetRetrievalInstructionCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
@@ -1588,6 +1688,34 @@ export interface BedrockAgentService$ {
   >;
 
   /**
+   * @see {@link ListRetrievalInstructionVersionsCommand}
+   */
+  listRetrievalInstructionVersions(
+    args: ListRetrievalInstructionVersionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListRetrievalInstructionVersionsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link ListRetrievalInstructionsCommand}
+   */
+  listRetrievalInstructions(
+    args: ListRetrievalInstructionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListRetrievalInstructionsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  /**
    * @see {@link ListTagsForResourceCommand}
    */
   listTagsForResource(
@@ -1946,6 +2074,24 @@ export interface BedrockAgentService$ {
     | InternalServerError
     | ResourceNotFoundError
     | ServiceQuotaExceededError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateRetrievalInstructionCommand}
+   */
+  updateRetrievalInstruction(
+    args: UpdateRetrievalInstructionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateRetrievalInstructionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
     | ThrottlingError
     | ValidationError
   >;

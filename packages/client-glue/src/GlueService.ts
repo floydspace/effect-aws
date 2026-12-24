@@ -32,6 +32,9 @@ import {
   BatchGetDataQualityResultCommand,
   type BatchGetDataQualityResultCommandInput,
   type BatchGetDataQualityResultCommandOutput,
+  BatchGetDataQualityResultV2Command,
+  type BatchGetDataQualityResultV2CommandInput,
+  type BatchGetDataQualityResultV2CommandOutput,
   BatchGetDataQualityRulesetEvaluationRunCommand,
   type BatchGetDataQualityRulesetEvaluationRunCommandInput,
   type BatchGetDataQualityRulesetEvaluationRunCommandOutput,
@@ -104,6 +107,9 @@ import {
   CreateDatabaseCommand,
   type CreateDatabaseCommandInput,
   type CreateDatabaseCommandOutput,
+  CreateDataQualityEvaluationConfigCommand,
+  type CreateDataQualityEvaluationConfigCommandInput,
+  type CreateDataQualityEvaluationConfigCommandOutput,
   CreateDataQualityRulesetCommand,
   type CreateDataQualityRulesetCommandInput,
   type CreateDataQualityRulesetCommandOutput,
@@ -176,9 +182,6 @@ import {
   DeleteAssetCommand,
   type DeleteAssetCommandInput,
   type DeleteAssetCommandOutput,
-  DeleteAssetTypeCommand,
-  type DeleteAssetTypeCommandInput,
-  type DeleteAssetTypeCommandOutput,
   DeleteAttachmentCommand,
   type DeleteAttachmentCommandInput,
   type DeleteAttachmentCommandOutput,
@@ -215,6 +218,9 @@ import {
   DeleteDatabaseCommand,
   type DeleteDatabaseCommandInput,
   type DeleteDatabaseCommandOutput,
+  DeleteDataQualityEvaluationConfigCommand,
+  type DeleteDataQualityEvaluationConfigCommandInput,
+  type DeleteDataQualityEvaluationConfigCommandOutput,
   DeleteDataQualityRulesetCommand,
   type DeleteDataQualityRulesetCommandInput,
   type DeleteDataQualityRulesetCommandOutput,
@@ -326,6 +332,9 @@ import {
   GetCatalogCommand,
   type GetCatalogCommandInput,
   type GetCatalogCommandOutput,
+  GetCatalogDiscoveryCommand,
+  type GetCatalogDiscoveryCommandInput,
+  type GetCatalogDiscoveryCommandOutput,
   GetCatalogImportStatusCommand,
   type GetCatalogImportStatusCommandInput,
   type GetCatalogImportStatusCommandOutput,
@@ -389,6 +398,9 @@ import {
   GetDataflowGraphCommand,
   type GetDataflowGraphCommandInput,
   type GetDataflowGraphCommandOutput,
+  GetDataQualityEvaluationConfigCommand,
+  type GetDataQualityEvaluationConfigCommandInput,
+  type GetDataQualityEvaluationConfigCommandOutput,
   GetDataQualityModelCommand,
   type GetDataQualityModelCommandInput,
   type GetDataQualityModelCommandOutput,
@@ -398,6 +410,9 @@ import {
   GetDataQualityResultCommand,
   type GetDataQualityResultCommandInput,
   type GetDataQualityResultCommandOutput,
+  GetDataQualityResultV2Command,
+  type GetDataQualityResultV2CommandInput,
+  type GetDataQualityResultV2CommandOutput,
   GetDataQualityRuleRecommendationRunCommand,
   type GetDataQualityRuleRecommendationRunCommandInput,
   type GetDataQualityRuleRecommendationRunCommandOutput,
@@ -449,6 +464,12 @@ import {
   GetJobsCommand,
   type GetJobsCommandInput,
   type GetJobsCommandOutput,
+  GetJobUpgradeAnalysisCommand,
+  type GetJobUpgradeAnalysisCommandInput,
+  type GetJobUpgradeAnalysisCommandOutput,
+  GetLineageNodeCommand,
+  type GetLineageNodeCommandInput,
+  type GetLineageNodeCommandOutput,
   GetMappingCommand,
   type GetMappingCommandInput,
   type GetMappingCommandOutput,
@@ -515,6 +536,15 @@ import {
   GetStatementCommand,
   type GetStatementCommandInput,
   type GetStatementCommandOutput,
+  GetSystemLogsForJobRunCommand,
+  type GetSystemLogsForJobRunCommandInput,
+  type GetSystemLogsForJobRunCommandOutput,
+  GetSystemLogsForSessionCommand,
+  type GetSystemLogsForSessionCommandInput,
+  type GetSystemLogsForSessionCommandOutput,
+  GetSystemTableCommand,
+  type GetSystemTableCommandInput,
+  type GetSystemTableCommandOutput,
   GetTableCommand,
   type GetTableCommandInput,
   type GetTableCommandOutput,
@@ -595,9 +625,15 @@ import {
   ListCustomEntityTypesCommand,
   type ListCustomEntityTypesCommandInput,
   type ListCustomEntityTypesCommandOutput,
+  ListDataQualityEvaluationConfigsCommand,
+  type ListDataQualityEvaluationConfigsCommandInput,
+  type ListDataQualityEvaluationConfigsCommandOutput,
   ListDataQualityResultsCommand,
   type ListDataQualityResultsCommandInput,
   type ListDataQualityResultsCommandOutput,
+  ListDataQualityResultsV2Command,
+  type ListDataQualityResultsV2CommandInput,
+  type ListDataQualityResultsV2CommandOutput,
   ListDataQualityRuleRecommendationRunsCommand,
   type ListDataQualityRuleRecommendationRunsCommandInput,
   type ListDataQualityRuleRecommendationRunsCommandOutput,
@@ -728,15 +764,21 @@ import {
   paginateListWorkflows,
   paginateSearchAssets,
   paginateSearchTables,
+  PostLineageEventCommand,
+  type PostLineageEventCommandInput,
+  type PostLineageEventCommandOutput,
+  PublishDataQualityResultV2Command,
+  type PublishDataQualityResultV2CommandInput,
+  type PublishDataQualityResultV2CommandOutput,
   PutAssetCommand,
   type PutAssetCommandInput,
   type PutAssetCommandOutput,
-  PutAssetTypeCommand,
-  type PutAssetTypeCommandInput,
-  type PutAssetTypeCommandOutput,
   PutAttachmentCommand,
   type PutAttachmentCommandInput,
   type PutAttachmentCommandOutput,
+  PutCatalogDiscoveryCommand,
+  type PutCatalogDiscoveryCommandInput,
+  type PutCatalogDiscoveryCommandOutput,
   PutDataCatalogEncryptionSettingsCommand,
   type PutDataCatalogEncryptionSettingsCommandInput,
   type PutDataCatalogEncryptionSettingsCommandOutput,
@@ -815,6 +857,9 @@ import {
   StartJobRunCommand,
   type StartJobRunCommandInput,
   type StartJobRunCommandOutput,
+  StartJobUpgradeAnalysisCommand,
+  type StartJobUpgradeAnalysisCommandInput,
+  type StartJobUpgradeAnalysisCommandOutput,
   StartMaterializedViewRefreshTaskRunCommand,
   type StartMaterializedViewRefreshTaskRunCommandInput,
   type StartMaterializedViewRefreshTaskRunCommandOutput,
@@ -842,6 +887,9 @@ import {
   StopCrawlerScheduleCommand,
   type StopCrawlerScheduleCommandInput,
   type StopCrawlerScheduleCommandOutput,
+  StopJobUpgradeAnalysisCommand,
+  type StopJobUpgradeAnalysisCommandInput,
+  type StopJobUpgradeAnalysisCommandOutput,
   StopMaterializedViewRefreshTaskRunCommand,
   type StopMaterializedViewRefreshTaskRunCommandInput,
   type StopMaterializedViewRefreshTaskRunCommandOutput,
@@ -896,6 +944,9 @@ import {
   UpdateDatabaseCommand,
   type UpdateDatabaseCommandInput,
   type UpdateDatabaseCommandOutput,
+  UpdateDataQualityEvaluationConfigCommand,
+  type UpdateDataQualityEvaluationConfigCommandInput,
+  type UpdateDataQualityEvaluationConfigCommandOutput,
   UpdateDataQualityRulesetCommand,
   type UpdateDataQualityRulesetCommandInput,
   type UpdateDataQualityRulesetCommandOutput,
@@ -938,6 +989,9 @@ import {
   UpdateSourceControlFromJobCommand,
   type UpdateSourceControlFromJobCommandInput,
   type UpdateSourceControlFromJobCommandOutput,
+  UpdateSystemTableCommand,
+  type UpdateSystemTableCommandInput,
+  type UpdateSystemTableCommandOutput,
   UpdateTableCommand,
   type UpdateTableCommandInput,
   type UpdateTableCommandOutput,
@@ -1032,6 +1086,7 @@ const commands = {
   BatchGetCrawlersCommand,
   BatchGetCustomEntityTypesCommand,
   BatchGetDataQualityResultCommand,
+  BatchGetDataQualityResultV2Command,
   BatchGetDataQualityRulesetEvaluationRunCommand,
   BatchGetDevEndpointsCommand,
   BatchGetIterableFormsCommand,
@@ -1055,6 +1110,7 @@ const commands = {
   CreateConnectionCommand,
   CreateCrawlerCommand,
   CreateCustomEntityTypeCommand,
+  CreateDataQualityEvaluationConfigCommand,
   CreateDataQualityRulesetCommand,
   CreateDatabaseCommand,
   CreateDevEndpointCommand,
@@ -1080,7 +1136,6 @@ const commands = {
   CreateUserDefinedFunctionCommand,
   CreateWorkflowCommand,
   DeleteAssetCommand,
-  DeleteAssetTypeCommand,
   DeleteAttachmentCommand,
   DeleteBlueprintCommand,
   DeleteCatalogCommand,
@@ -1092,6 +1147,7 @@ const commands = {
   DeleteConnectionTypeCommand,
   DeleteCrawlerCommand,
   DeleteCustomEntityTypeCommand,
+  DeleteDataQualityEvaluationConfigCommand,
   DeleteDataQualityRulesetCommand,
   DeleteDatabaseCommand,
   DeleteDevEndpointCommand,
@@ -1130,6 +1186,7 @@ const commands = {
   GetBlueprintRunCommand,
   GetBlueprintRunsCommand,
   GetCatalogCommand,
+  GetCatalogDiscoveryCommand,
   GetCatalogImportStatusCommand,
   GetCatalogsCommand,
   GetClassifierCommand,
@@ -1148,9 +1205,11 @@ const commands = {
   GetDashboardUrlCommand,
   GetDataCatalogEncryptionSettingsCommand,
   GetDataCatalogExportConfigurationCommand,
+  GetDataQualityEvaluationConfigCommand,
   GetDataQualityModelCommand,
   GetDataQualityModelResultCommand,
   GetDataQualityResultCommand,
+  GetDataQualityResultV2Command,
   GetDataQualityRuleRecommendationRunCommand,
   GetDataQualityRulesetCommand,
   GetDataQualityRulesetEvaluationRunCommand,
@@ -1170,7 +1229,9 @@ const commands = {
   GetJobBookmarkCommand,
   GetJobRunCommand,
   GetJobRunsCommand,
+  GetJobUpgradeAnalysisCommand,
   GetJobsCommand,
+  GetLineageNodeCommand,
   GetMLTaskRunCommand,
   GetMLTaskRunsCommand,
   GetMLTransformCommand,
@@ -1193,6 +1254,9 @@ const commands = {
   GetSessionCommand,
   GetSessionEndpointCommand,
   GetStatementCommand,
+  GetSystemLogsForJobRunCommand,
+  GetSystemLogsForSessionCommand,
+  GetSystemTableCommand,
   GetTableCommand,
   GetTableOptimizerCommand,
   GetTableVersionCommand,
@@ -1219,7 +1283,9 @@ const commands = {
   ListCrawlersCommand,
   ListCrawlsCommand,
   ListCustomEntityTypesCommand,
+  ListDataQualityEvaluationConfigsCommand,
   ListDataQualityResultsCommand,
+  ListDataQualityResultsV2Command,
   ListDataQualityRuleRecommendationRunsCommand,
   ListDataQualityRulesetEvaluationRunsCommand,
   ListDataQualityRulesetsCommand,
@@ -1246,9 +1312,11 @@ const commands = {
   ListUsageProfilesCommand,
   ListWorkflowsCommand,
   ModifyIntegrationCommand,
+  PostLineageEventCommand,
+  PublishDataQualityResultV2Command,
   PutAssetCommand,
-  PutAssetTypeCommand,
   PutAttachmentCommand,
+  PutCatalogDiscoveryCommand,
   PutDataCatalogEncryptionSettingsCommand,
   PutDataCatalogExportConfigurationCommand,
   PutDataQualityProfileAnnotationCommand,
@@ -1275,6 +1343,7 @@ const commands = {
   StartExportLabelsTaskRunCommand,
   StartImportLabelsTaskRunCommand,
   StartJobRunCommand,
+  StartJobUpgradeAnalysisCommand,
   StartMLEvaluationTaskRunCommand,
   StartMLLabelingSetGenerationTaskRunCommand,
   StartMaterializedViewRefreshTaskRunCommand,
@@ -1284,6 +1353,7 @@ const commands = {
   StopColumnStatisticsTaskRunScheduleCommand,
   StopCrawlerCommand,
   StopCrawlerScheduleCommand,
+  StopJobUpgradeAnalysisCommand,
   StopMaterializedViewRefreshTaskRunCommand,
   StopSessionCommand,
   StopTriggerCommand,
@@ -1301,6 +1371,7 @@ const commands = {
   UpdateConnectionCommand,
   UpdateCrawlerCommand,
   UpdateCrawlerScheduleCommand,
+  UpdateDataQualityEvaluationConfigCommand,
   UpdateDataQualityRulesetCommand,
   UpdateDatabaseCommand,
   UpdateDevEndpointCommand,
@@ -1316,6 +1387,7 @@ const commands = {
   UpdateRegistryCommand,
   UpdateSchemaCommand,
   UpdateSourceControlFromJobCommand,
+  UpdateSystemTableCommand,
   UpdateTableCommand,
   UpdateTableOptimizerCommand,
   UpdateTriggerCommand,
@@ -1413,6 +1485,7 @@ export interface GlueService$ {
     | Cause.TimeoutError
     | SdkError
     | AlreadyExistsError
+    | ConcurrentModificationError
     | EntityNotFoundError
     | GlueEncryptionError
     | InternalServiceError
@@ -1442,6 +1515,7 @@ export interface GlueService$ {
     BatchDeletePartitionCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | ConcurrentModificationError
     | EntityNotFoundError
     | InternalServiceError
     | InvalidInputError
@@ -1458,6 +1532,7 @@ export interface GlueService$ {
     BatchDeleteTableCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | ConcurrentModificationError
     | EntityNotFoundError
     | GlueEncryptionError
     | InternalServiceError
@@ -1523,6 +1598,17 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     BatchGetDataQualityResultCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServiceError | InvalidInputError | OperationTimeoutError
+  >;
+
+  /**
+   * @see {@link BatchGetDataQualityResultV2Command}
+   */
+  batchGetDataQualityResultV2(
+    args: BatchGetDataQualityResultV2CommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    BatchGetDataQualityResultV2CommandOutput,
     Cause.TimeoutError | SdkError | InternalServiceError | InvalidInputError | OperationTimeoutError
   >;
 
@@ -1672,6 +1758,7 @@ export interface GlueService$ {
     BatchUpdatePartitionCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | ConcurrentModificationError
     | EntityNotFoundError
     | GlueEncryptionError
     | InternalServiceError
@@ -1871,6 +1958,26 @@ export interface GlueService$ {
     | SdkError
     | AccessDeniedError
     | AlreadyExistsError
+    | IdempotentParameterMismatchError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
+    | ResourceNumberLimitExceededError
+  >;
+
+  /**
+   * @see {@link CreateDataQualityEvaluationConfigCommand}
+   */
+  createDataQualityEvaluationConfig(
+    args: CreateDataQualityEvaluationConfigCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateDataQualityEvaluationConfigCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | AlreadyExistsError
+    | EntityNotFoundError
     | IdempotentParameterMismatchError
     | InternalServiceError
     | InvalidInputError
@@ -2352,23 +2459,6 @@ export interface GlueService$ {
   >;
 
   /**
-   * @see {@link DeleteAssetTypeCommand}
-   */
-  deleteAssetType(
-    args: DeleteAssetTypeCommandInput,
-    options?: HttpHandlerOptions,
-  ): Effect.Effect<
-    DeleteAssetTypeCommandOutput,
-    | Cause.TimeoutError
-    | SdkError
-    | AccessDeniedError
-    | ConcurrentModificationError
-    | InternalServiceError
-    | InvalidInputError
-    | ThrottlingError
-  >;
-
-  /**
    * @see {@link DeleteAttachmentCommand}
    */
   deleteAttachment(
@@ -2536,6 +2626,23 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link DeleteDataQualityEvaluationConfigCommand}
+   */
+  deleteDataQualityEvaluationConfig(
+    args: DeleteDataQualityEvaluationConfigCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDataQualityEvaluationConfigCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
+  >;
+
+  /**
    * @see {@link DeleteDataQualityRulesetCommand}
    */
   deleteDataQualityRuleset(
@@ -2634,6 +2741,7 @@ export interface GlueService$ {
     | SdkError
     | AccessDeniedError
     | ConcurrentModificationError
+    | ConflictError
     | InternalServiceError
     | InvalidInputError
     | ThrottlingError
@@ -3210,6 +3318,17 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link GetCatalogDiscoveryCommand}
+   */
+  getCatalogDiscovery(
+    args: GetCatalogDiscoveryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetCatalogDiscoveryCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServiceError | ThrottlingError
+  >;
+
+  /**
    * @see {@link GetCatalogImportStatusCommand}
    */
   getCatalogImportStatus(
@@ -3480,7 +3599,30 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetDataCatalogExportConfigurationCommandOutput,
-    Cause.TimeoutError | SdkError | EntityNotFoundError | InternalServiceError | InvalidInputError | ThrottlingError
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | ThrottlingError
+  >;
+
+  /**
+   * @see {@link GetDataQualityEvaluationConfigCommand}
+   */
+  getDataQualityEvaluationConfig(
+    args: GetDataQualityEvaluationConfigCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetDataQualityEvaluationConfigCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
   >;
 
   /**
@@ -3523,6 +3665,22 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetDataQualityResultCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
+  >;
+
+  /**
+   * @see {@link GetDataQualityResultV2Command}
+   */
+  getDataQualityResultV2(
+    args: GetDataQualityResultV2CommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetDataQualityResultV2CommandOutput,
     | Cause.TimeoutError
     | SdkError
     | EntityNotFoundError
@@ -3733,7 +3891,13 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetGlossaryCommandOutput,
-    Cause.TimeoutError | SdkError | AccessDeniedError | EntityNotFoundError | InternalServiceError | ThrottlingError
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | ThrottlingError
   >;
 
   /**
@@ -3744,7 +3908,13 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetGlossaryTermCommandOutput,
-    Cause.TimeoutError | SdkError | AccessDeniedError | EntityNotFoundError | InternalServiceError | ThrottlingError
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | ThrottlingError
   >;
 
   /**
@@ -3882,6 +4052,23 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link GetJobUpgradeAnalysisCommand}
+   */
+  getJobUpgradeAnalysis(
+    args: GetJobUpgradeAnalysisCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetJobUpgradeAnalysisCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationNotSupportedError
+  >;
+
+  /**
    * @see {@link GetJobsCommand}
    */
   getJobs(
@@ -3908,6 +4095,23 @@ export interface GlueService$ {
     | InternalServiceError
     | InvalidInputError
     | OperationTimeoutError
+  >;
+
+  /**
+   * @see {@link GetLineageNodeCommand}
+   */
+  getLineageNode(
+    args: GetLineageNodeCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetLineageNodeCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | ThrottlingError
   >;
 
   /**
@@ -4323,6 +4527,51 @@ export interface GlueService$ {
     | IllegalSessionStateError
     | InternalServiceError
     | InvalidInputError
+    | OperationTimeoutError
+  >;
+
+  /**
+   * @see {@link GetSystemLogsForJobRunCommand}
+   */
+  getSystemLogsForJobRun(
+    args: GetSystemLogsForJobRunCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetSystemLogsForJobRunCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
+  >;
+
+  /**
+   * @see {@link GetSystemLogsForSessionCommand}
+   */
+  getSystemLogsForSession(
+    args: GetSystemLogsForSessionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetSystemLogsForSessionCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | EntityNotFoundError | InternalServiceError | InvalidInputError
+  >;
+
+  /**
+   * @see {@link GetSystemTableCommand}
+   */
+  getSystemTable(
+    args: GetSystemTableCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetSystemTableCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationNotSupportedError
     | OperationTimeoutError
   >;
 
@@ -4857,6 +5106,17 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link ListDataQualityEvaluationConfigsCommand}
+   */
+  listDataQualityEvaluationConfigs(
+    args: ListDataQualityEvaluationConfigsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListDataQualityEvaluationConfigsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServiceError | InvalidInputError | OperationTimeoutError
+  >;
+
+  /**
    * @see {@link ListDataQualityResultsCommand}
    */
   listDataQualityResults(
@@ -4872,6 +5132,17 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Stream.Stream<
     ListDataQualityResultsCommandOutput,
+    Cause.TimeoutError | SdkError | InternalServiceError | InvalidInputError | OperationTimeoutError
+  >;
+
+  /**
+   * @see {@link ListDataQualityResultsV2Command}
+   */
+  listDataQualityResultsV2(
+    args: ListDataQualityResultsV2CommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListDataQualityResultsV2CommandOutput,
     Cause.TimeoutError | SdkError | InternalServiceError | InvalidInputError | OperationTimeoutError
   >;
 
@@ -5459,6 +5730,41 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link PostLineageEventCommand}
+   */
+  postLineageEvent(
+    args: PostLineageEventCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PostLineageEventCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServiceError
+    | InvalidInputError
+    | ResourceNumberLimitExceededError
+    | ThrottlingError
+  >;
+
+  /**
+   * @see {@link PublishDataQualityResultV2Command}
+   */
+  publishDataQualityResultV2(
+    args: PublishDataQualityResultV2CommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PublishDataQualityResultV2CommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | IdempotentParameterMismatchError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
+    | ResourceNumberLimitExceededError
+  >;
+
+  /**
    * @see {@link PutAssetCommand}
    */
   putAsset(
@@ -5466,24 +5772,6 @@ export interface GlueService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     PutAssetCommandOutput,
-    | Cause.TimeoutError
-    | SdkError
-    | AccessDeniedError
-    | ConcurrentModificationError
-    | EntityNotFoundError
-    | InternalServiceError
-    | InvalidInputError
-    | ThrottlingError
-  >;
-
-  /**
-   * @see {@link PutAssetTypeCommand}
-   */
-  putAssetType(
-    args: PutAssetTypeCommandInput,
-    options?: HttpHandlerOptions,
-  ): Effect.Effect<
-    PutAssetTypeCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
@@ -5507,6 +5795,23 @@ export interface GlueService$ {
     | AccessDeniedError
     | ConcurrentModificationError
     | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | ThrottlingError
+  >;
+
+  /**
+   * @see {@link PutCatalogDiscoveryCommand}
+   */
+  putCatalogDiscovery(
+    args: PutCatalogDiscoveryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutCatalogDiscoveryCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
     | InternalServiceError
     | InvalidInputError
     | ThrottlingError
@@ -5928,6 +6233,25 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link StartJobUpgradeAnalysisCommand}
+   */
+  startJobUpgradeAnalysis(
+    args: StartJobUpgradeAnalysisCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartJobUpgradeAnalysisCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationNotSupportedError
+    | ResourceNumberLimitExceededError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link StartMLEvaluationTaskRunCommand}
    */
   startMLEvaluationTaskRun(
@@ -6073,6 +6397,24 @@ export interface GlueService$ {
     | OperationTimeoutError
     | SchedulerNotRunningError
     | SchedulerTransitioningError
+  >;
+
+  /**
+   * @see {@link StopJobUpgradeAnalysisCommand}
+   */
+  stopJobUpgradeAnalysis(
+    args: StopJobUpgradeAnalysisCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StopJobUpgradeAnalysisCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationNotSupportedError
+    | ThrottlingError
   >;
 
   /**
@@ -6371,6 +6713,24 @@ export interface GlueService$ {
   >;
 
   /**
+   * @see {@link UpdateDataQualityEvaluationConfigCommand}
+   */
+  updateDataQualityEvaluationConfig(
+    args: UpdateDataQualityEvaluationConfigCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateDataQualityEvaluationConfigCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConcurrentModificationError
+    | EntityNotFoundError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationTimeoutError
+  >;
+
+  /**
    * @see {@link UpdateDataQualityRulesetCommand}
    */
   updateDataQualityRuleset(
@@ -6642,6 +7002,26 @@ export interface GlueService$ {
     | InvalidInputError
     | OperationTimeoutError
     | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateSystemTableCommand}
+   */
+  updateSystemTable(
+    args: UpdateSystemTableCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateSystemTableCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConcurrentModificationError
+    | InternalServiceError
+    | InvalidInputError
+    | OperationNotSupportedError
+    | OperationTimeoutError
+    | ResourceNumberLimitExceededError
+    | ThrottlingError
   >;
 
   /**

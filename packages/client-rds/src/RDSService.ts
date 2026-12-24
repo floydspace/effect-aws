@@ -2,6 +2,9 @@
  * @since 1.0.0
  */
 import {
+  AddDBClusterToDBClusterGroupCommand,
+  type AddDBClusterToDBClusterGroupCommandInput,
+  type AddDBClusterToDBClusterGroupCommandOutput,
   AddRoleToDBClusterCommand,
   type AddRoleToDBClusterCommandInput,
   type AddRoleToDBClusterCommandOutput,
@@ -23,6 +26,9 @@ import {
   BacktrackDBClusterCommand,
   type BacktrackDBClusterCommandInput,
   type BacktrackDBClusterCommandOutput,
+  CancelDBCapacityReservationCommand,
+  type CancelDBCapacityReservationCommandInput,
+  type CancelDBCapacityReservationCommandOutput,
   CancelExportTaskCommand,
   type CancelExportTaskCommandInput,
   type CancelExportTaskCommandOutput,
@@ -44,15 +50,30 @@ import {
   CreateBlueGreenDeploymentCommand,
   type CreateBlueGreenDeploymentCommandInput,
   type CreateBlueGreenDeploymentCommandOutput,
+  CreateBranchCommand,
+  type CreateBranchCommandInput,
+  type CreateBranchCommandOutput,
   CreateCustomDBEngineVersionCommand,
   type CreateCustomDBEngineVersionCommandInput,
   type CreateCustomDBEngineVersionCommandOutput,
+  CreateDataGroupCommand,
+  type CreateDataGroupCommandInput,
+  type CreateDataGroupCommandOutput,
+  CreateDBCapacityReservationCommand,
+  type CreateDBCapacityReservationCommandInput,
+  type CreateDBCapacityReservationCommandOutput,
   CreateDBClusterCommand,
   type CreateDBClusterCommandInput,
   type CreateDBClusterCommandOutput,
   CreateDBClusterEndpointCommand,
   type CreateDBClusterEndpointCommandInput,
   type CreateDBClusterEndpointCommandOutput,
+  CreateDBClusterGroupCommand,
+  type CreateDBClusterGroupCommandInput,
+  type CreateDBClusterGroupCommandOutput,
+  CreateDBClusterGroupSnapshotCommand,
+  type CreateDBClusterGroupSnapshotCommandInput,
+  type CreateDBClusterGroupSnapshotCommandOutput,
   CreateDBClusterParameterGroupCommand,
   type CreateDBClusterParameterGroupCommandInput,
   type CreateDBClusterParameterGroupCommandOutput,
@@ -104,9 +125,15 @@ import {
   DeleteBlueGreenDeploymentCommand,
   type DeleteBlueGreenDeploymentCommandInput,
   type DeleteBlueGreenDeploymentCommandOutput,
+  DeleteBranchCommand,
+  type DeleteBranchCommandInput,
+  type DeleteBranchCommandOutput,
   DeleteCustomDBEngineVersionCommand,
   type DeleteCustomDBEngineVersionCommandInput,
   type DeleteCustomDBEngineVersionCommandOutput,
+  DeleteDataGroupCommand,
+  type DeleteDataGroupCommandInput,
+  type DeleteDataGroupCommandOutput,
   DeleteDBClusterAutomatedBackupCommand,
   type DeleteDBClusterAutomatedBackupCommandInput,
   type DeleteDBClusterAutomatedBackupCommandOutput,
@@ -116,6 +143,15 @@ import {
   DeleteDBClusterEndpointCommand,
   type DeleteDBClusterEndpointCommandInput,
   type DeleteDBClusterEndpointCommandOutput,
+  DeleteDBClusterGroupAutomatedBackupCommand,
+  type DeleteDBClusterGroupAutomatedBackupCommandInput,
+  type DeleteDBClusterGroupAutomatedBackupCommandOutput,
+  DeleteDBClusterGroupCommand,
+  type DeleteDBClusterGroupCommandInput,
+  type DeleteDBClusterGroupCommandOutput,
+  DeleteDBClusterGroupSnapshotCommand,
+  type DeleteDBClusterGroupSnapshotCommandInput,
+  type DeleteDBClusterGroupSnapshotCommandOutput,
   DeleteDBClusterParameterGroupCommand,
   type DeleteDBClusterParameterGroupCommandInput,
   type DeleteDBClusterParameterGroupCommandOutput,
@@ -173,9 +209,21 @@ import {
   DescribeBlueGreenDeploymentsCommand,
   type DescribeBlueGreenDeploymentsCommandInput,
   type DescribeBlueGreenDeploymentsCommandOutput,
+  DescribeBranchesCommand,
+  type DescribeBranchesCommandInput,
+  type DescribeBranchesCommandOutput,
   DescribeCertificatesCommand,
   type DescribeCertificatesCommandInput,
   type DescribeCertificatesCommandOutput,
+  DescribeDataGroupRestoreWindowsCommand,
+  type DescribeDataGroupRestoreWindowsCommandInput,
+  type DescribeDataGroupRestoreWindowsCommandOutput,
+  DescribeDataGroupsCommand,
+  type DescribeDataGroupsCommandInput,
+  type DescribeDataGroupsCommandOutput,
+  DescribeDBCapacityReservationsCommand,
+  type DescribeDBCapacityReservationsCommandInput,
+  type DescribeDBCapacityReservationsCommandOutput,
   DescribeDBClusterAutomatedBackupsCommand,
   type DescribeDBClusterAutomatedBackupsCommandInput,
   type DescribeDBClusterAutomatedBackupsCommandOutput,
@@ -185,6 +233,18 @@ import {
   DescribeDBClusterEndpointsCommand,
   type DescribeDBClusterEndpointsCommandInput,
   type DescribeDBClusterEndpointsCommandOutput,
+  DescribeDBClusterGroupAutomatedBackupMembersCommand,
+  type DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+  type DescribeDBClusterGroupAutomatedBackupMembersCommandOutput,
+  DescribeDBClusterGroupAutomatedBackupsCommand,
+  type DescribeDBClusterGroupAutomatedBackupsCommandInput,
+  type DescribeDBClusterGroupAutomatedBackupsCommandOutput,
+  DescribeDBClusterGroupsCommand,
+  type DescribeDBClusterGroupsCommandInput,
+  type DescribeDBClusterGroupsCommandOutput,
+  DescribeDBClusterGroupSnapshotsCommand,
+  type DescribeDBClusterGroupSnapshotsCommandInput,
+  type DescribeDBClusterGroupSnapshotsCommandOutput,
   DescribeDBClusterParameterGroupsCommand,
   type DescribeDBClusterParameterGroupsCommandInput,
   type DescribeDBClusterParameterGroupsCommandOutput,
@@ -197,6 +257,9 @@ import {
   DescribeDBClusterSnapshotAttributesCommand,
   type DescribeDBClusterSnapshotAttributesCommandInput,
   type DescribeDBClusterSnapshotAttributesCommandOutput,
+  DescribeDBClusterSnapshotDataGroupsCommand,
+  type DescribeDBClusterSnapshotDataGroupsCommandInput,
+  type DescribeDBClusterSnapshotDataGroupsCommandOutput,
   DescribeDBClusterSnapshotsCommand,
   type DescribeDBClusterSnapshotsCommandInput,
   type DescribeDBClusterSnapshotsCommandOutput,
@@ -338,12 +401,21 @@ import {
   ModifyCustomDBEngineVersionCommand,
   type ModifyCustomDBEngineVersionCommandInput,
   type ModifyCustomDBEngineVersionCommandOutput,
+  ModifyDataGroupCommand,
+  type ModifyDataGroupCommandInput,
+  type ModifyDataGroupCommandOutput,
+  ModifyDBCapacityReservationCommand,
+  type ModifyDBCapacityReservationCommandInput,
+  type ModifyDBCapacityReservationCommandOutput,
   ModifyDBClusterCommand,
   type ModifyDBClusterCommandInput,
   type ModifyDBClusterCommandOutput,
   ModifyDBClusterEndpointCommand,
   type ModifyDBClusterEndpointCommandInput,
   type ModifyDBClusterEndpointCommandOutput,
+  ModifyDBClusterGroupCommand,
+  type ModifyDBClusterGroupCommandInput,
+  type ModifyDBClusterGroupCommandOutput,
   ModifyDBClusterParameterGroupCommand,
   type ModifyDBClusterParameterGroupCommandInput,
   type ModifyDBClusterParameterGroupCommandOutput,
@@ -395,6 +467,9 @@ import {
   ModifyTenantDatabaseCommand,
   type ModifyTenantDatabaseCommandInput,
   type ModifyTenantDatabaseCommandOutput,
+  MoveDataGroupCommand,
+  type MoveDataGroupCommandInput,
+  type MoveDataGroupCommandOutput,
   paginateDescribeBlueGreenDeployments,
   paginateDescribeCertificates,
   paginateDescribeDBClusterAutomatedBackups,
@@ -460,6 +535,9 @@ import {
   RegisterDBProxyTargetsCommand,
   type RegisterDBProxyTargetsCommandInput,
   type RegisterDBProxyTargetsCommandOutput,
+  RemoveDBClusterFromDBClusterGroupCommand,
+  type RemoveDBClusterFromDBClusterGroupCommandInput,
+  type RemoveDBClusterFromDBClusterGroupCommandOutput,
   RemoveFromGlobalClusterCommand,
   type RemoveFromGlobalClusterCommandInput,
   type RemoveFromGlobalClusterCommandOutput,
@@ -487,6 +565,12 @@ import {
   RestoreDBClusterFromSnapshotCommand,
   type RestoreDBClusterFromSnapshotCommandInput,
   type RestoreDBClusterFromSnapshotCommandOutput,
+  RestoreDBClusterGroupFromSnapshotCommand,
+  type RestoreDBClusterGroupFromSnapshotCommandInput,
+  type RestoreDBClusterGroupFromSnapshotCommandOutput,
+  RestoreDBClusterGroupToPointInTimeCommand,
+  type RestoreDBClusterGroupToPointInTimeCommandInput,
+  type RestoreDBClusterGroupToPointInTimeCommandOutput,
   RestoreDBClusterToPointInTimeCommand,
   type RestoreDBClusterToPointInTimeCommandInput,
   type RestoreDBClusterToPointInTimeCommandOutput,
@@ -499,6 +583,9 @@ import {
   RestoreDBInstanceToPointInTimeCommand,
   type RestoreDBInstanceToPointInTimeCommandInput,
   type RestoreDBInstanceToPointInTimeCommandOutput,
+  ResyncIntegrationCommand,
+  type ResyncIntegrationCommandInput,
+  type ResyncIntegrationCommandOutput,
   RevokeDBSecurityGroupIngressCommand,
   type RevokeDBSecurityGroupIngressCommandInput,
   type RevokeDBSecurityGroupIngressCommandOutput,
@@ -701,6 +788,7 @@ import * as Instance from "./RDSClientInstance.js";
 import * as RDSServiceConfig from "./RDSServiceConfig.js";
 
 const commands = {
+  AddDBClusterToDBClusterGroupCommand,
   AddRoleToDBClusterCommand,
   AddRoleToDBInstanceCommand,
   AddSourceIdentifierToSubscriptionCommand,
@@ -708,6 +796,7 @@ const commands = {
   ApplyPendingMaintenanceActionCommand,
   AuthorizeDBSecurityGroupIngressCommand,
   BacktrackDBClusterCommand,
+  CancelDBCapacityReservationCommand,
   CancelExportTaskCommand,
   CopyDBClusterParameterGroupCommand,
   CopyDBClusterSnapshotCommand,
@@ -715,9 +804,13 @@ const commands = {
   CopyDBSnapshotCommand,
   CopyOptionGroupCommand,
   CreateBlueGreenDeploymentCommand,
+  CreateBranchCommand,
   CreateCustomDBEngineVersionCommand,
+  CreateDBCapacityReservationCommand,
   CreateDBClusterCommand,
   CreateDBClusterEndpointCommand,
+  CreateDBClusterGroupCommand,
+  CreateDBClusterGroupSnapshotCommand,
   CreateDBClusterParameterGroupCommand,
   CreateDBClusterSnapshotCommand,
   CreateDBInstanceCommand,
@@ -729,16 +822,21 @@ const commands = {
   CreateDBShardGroupCommand,
   CreateDBSnapshotCommand,
   CreateDBSubnetGroupCommand,
+  CreateDataGroupCommand,
   CreateEventSubscriptionCommand,
   CreateGlobalClusterCommand,
   CreateIntegrationCommand,
   CreateOptionGroupCommand,
   CreateTenantDatabaseCommand,
   DeleteBlueGreenDeploymentCommand,
+  DeleteBranchCommand,
   DeleteCustomDBEngineVersionCommand,
   DeleteDBClusterCommand,
   DeleteDBClusterAutomatedBackupCommand,
   DeleteDBClusterEndpointCommand,
+  DeleteDBClusterGroupCommand,
+  DeleteDBClusterGroupAutomatedBackupCommand,
+  DeleteDBClusterGroupSnapshotCommand,
   DeleteDBClusterParameterGroupCommand,
   DeleteDBClusterSnapshotCommand,
   DeleteDBInstanceCommand,
@@ -750,6 +848,7 @@ const commands = {
   DeleteDBShardGroupCommand,
   DeleteDBSnapshotCommand,
   DeleteDBSubnetGroupCommand,
+  DeleteDataGroupCommand,
   DeleteEventSubscriptionCommand,
   DeleteGlobalClusterCommand,
   DeleteIntegrationCommand,
@@ -758,13 +857,20 @@ const commands = {
   DeregisterDBProxyTargetsCommand,
   DescribeAccountAttributesCommand,
   DescribeBlueGreenDeploymentsCommand,
+  DescribeBranchesCommand,
   DescribeCertificatesCommand,
+  DescribeDBCapacityReservationsCommand,
   DescribeDBClusterAutomatedBackupsCommand,
   DescribeDBClusterBacktracksCommand,
   DescribeDBClusterEndpointsCommand,
+  DescribeDBClusterGroupAutomatedBackupMembersCommand,
+  DescribeDBClusterGroupAutomatedBackupsCommand,
+  DescribeDBClusterGroupSnapshotsCommand,
+  DescribeDBClusterGroupsCommand,
   DescribeDBClusterParameterGroupsCommand,
   DescribeDBClusterParametersCommand,
   DescribeDBClusterSnapshotAttributesCommand,
+  DescribeDBClusterSnapshotDataGroupsCommand,
   DescribeDBClusterSnapshotsCommand,
   DescribeDBClustersCommand,
   DescribeDBEngineVersionsCommand,
@@ -785,6 +891,8 @@ const commands = {
   DescribeDBSnapshotTenantDatabasesCommand,
   DescribeDBSnapshotsCommand,
   DescribeDBSubnetGroupsCommand,
+  DescribeDataGroupRestoreWindowsCommand,
+  DescribeDataGroupsCommand,
   DescribeEngineDefaultClusterParametersCommand,
   DescribeEngineDefaultParametersCommand,
   DescribeEventCategoriesCommand,
@@ -813,8 +921,10 @@ const commands = {
   ModifyCertificatesCommand,
   ModifyCurrentDBClusterCapacityCommand,
   ModifyCustomDBEngineVersionCommand,
+  ModifyDBCapacityReservationCommand,
   ModifyDBClusterCommand,
   ModifyDBClusterEndpointCommand,
+  ModifyDBClusterGroupCommand,
   ModifyDBClusterParameterGroupCommand,
   ModifyDBClusterSnapshotAttributeCommand,
   ModifyDBInstanceCommand,
@@ -827,11 +937,13 @@ const commands = {
   ModifyDBSnapshotCommand,
   ModifyDBSnapshotAttributeCommand,
   ModifyDBSubnetGroupCommand,
+  ModifyDataGroupCommand,
   ModifyEventSubscriptionCommand,
   ModifyGlobalClusterCommand,
   ModifyIntegrationCommand,
   ModifyOptionGroupCommand,
   ModifyTenantDatabaseCommand,
+  MoveDataGroupCommand,
   PromoteReadReplicaCommand,
   PromoteReadReplicaDBClusterCommand,
   PurchaseReservedDBInstancesOfferingCommand,
@@ -839,6 +951,7 @@ const commands = {
   RebootDBInstanceCommand,
   RebootDBShardGroupCommand,
   RegisterDBProxyTargetsCommand,
+  RemoveDBClusterFromDBClusterGroupCommand,
   RemoveFromGlobalClusterCommand,
   RemoveRoleFromDBClusterCommand,
   RemoveRoleFromDBInstanceCommand,
@@ -848,10 +961,13 @@ const commands = {
   ResetDBParameterGroupCommand,
   RestoreDBClusterFromS3Command,
   RestoreDBClusterFromSnapshotCommand,
+  RestoreDBClusterGroupFromSnapshotCommand,
+  RestoreDBClusterGroupToPointInTimeCommand,
   RestoreDBClusterToPointInTimeCommand,
   RestoreDBInstanceFromDBSnapshotCommand,
   RestoreDBInstanceFromS3Command,
   RestoreDBInstanceToPointInTimeCommand,
+  ResyncIntegrationCommand,
   RevokeDBSecurityGroupIngressCommand,
   StartActivityStreamCommand,
   StartDBClusterCommand,
@@ -917,6 +1033,17 @@ const paginators = {
  * @category models
  */
 export interface RDSService$ {
+  /**
+   * @see {@link AddDBClusterToDBClusterGroupCommand}
+   */
+  addDBClusterToDBClusterGroup(
+    args: AddDBClusterToDBClusterGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AddDBClusterToDBClusterGroupCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
+  >;
+
   /**
    * @see {@link AddRoleToDBClusterCommand}
    */
@@ -1026,6 +1153,17 @@ export interface RDSService$ {
   ): Effect.Effect<
     BacktrackDBClusterCommandOutput,
     Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
+  >;
+
+  /**
+   * @see {@link CancelDBCapacityReservationCommand}
+   */
+  cancelDBCapacityReservation(
+    args: CancelDBCapacityReservationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelDBCapacityReservationCommandOutput,
+    Cause.TimeoutError | SdkError
   >;
 
   /**
@@ -1145,6 +1283,21 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link CreateBranchCommand}
+   */
+  createBranch(
+    args: CreateBranchCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateBranchCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterNotFoundFaultError
+    | InvalidDBClusterStateFaultError
+    | InvalidVPCNetworkStateFaultError
+  >;
+
+  /**
    * @see {@link CreateCustomDBEngineVersionCommand}
    */
   createCustomDBEngineVersion(
@@ -1161,6 +1314,17 @@ export interface RDSService$ {
     | Ec2ImagePropertiesNotSupportedFaultError
     | InvalidCustomDBEngineVersionStateFaultError
     | KMSKeyNotAccessibleFaultError
+  >;
+
+  /**
+   * @see {@link CreateDBCapacityReservationCommand}
+   */
+  createDBCapacityReservation(
+    args: CreateDBCapacityReservationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateDBCapacityReservationCommandOutput,
+    Cause.TimeoutError | SdkError | InstanceQuotaExceededFaultError | InsufficientDBInstanceCapacityFaultError
   >;
 
   /**
@@ -1216,6 +1380,28 @@ export interface RDSService$ {
     | DBInstanceNotFoundFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
+  >;
+
+  /**
+   * @see {@link CreateDBClusterGroupCommand}
+   */
+  createDBClusterGroup(
+    args: CreateDBClusterGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateDBClusterGroupCommandOutput,
+    Cause.TimeoutError | SdkError | InsufficientAvailableIPsInSubnetFaultError | InvalidSubnetError
+  >;
+
+  /**
+   * @see {@link CreateDBClusterGroupSnapshotCommand}
+   */
+  createDBClusterGroupSnapshot(
+    args: CreateDBClusterGroupSnapshotCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateDBClusterGroupSnapshotCommandOutput,
+    Cause.TimeoutError | SdkError
   >;
 
   /**
@@ -1425,6 +1611,21 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link CreateDataGroupCommand}
+   */
+  createDataGroup(
+    args: CreateDataGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateDataGroupCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterNotFoundFaultError
+    | InvalidDBClusterStateFaultError
+    | KMSKeyNotAccessibleFaultError
+  >;
+
+  /**
    * @see {@link CreateEventSubscriptionCommand}
    */
   createEventSubscription(
@@ -1519,6 +1720,17 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link DeleteBranchCommand}
+   */
+  deleteBranch(
+    args: DeleteBranchCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteBranchCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError
+  >;
+
+  /**
    * @see {@link DeleteCustomDBEngineVersionCommand}
    */
   deleteCustomDBEngineVersion(
@@ -1579,6 +1791,39 @@ export interface RDSService$ {
     | DBClusterEndpointNotFoundFaultError
     | InvalidDBClusterEndpointStateFaultError
     | InvalidDBClusterStateFaultError
+  >;
+
+  /**
+   * @see {@link DeleteDBClusterGroupCommand}
+   */
+  deleteDBClusterGroup(
+    args: DeleteDBClusterGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDBClusterGroupCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
+   * @see {@link DeleteDBClusterGroupAutomatedBackupCommand}
+   */
+  deleteDBClusterGroupAutomatedBackup(
+    args: DeleteDBClusterGroupAutomatedBackupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDBClusterGroupAutomatedBackupCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
+   * @see {@link DeleteDBClusterGroupSnapshotCommand}
+   */
+  deleteDBClusterGroupSnapshot(
+    args: DeleteDBClusterGroupSnapshotCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDBClusterGroupSnapshotCommandOutput,
+    Cause.TimeoutError | SdkError
   >;
 
   /**
@@ -1722,6 +1967,17 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link DeleteDataGroupCommand}
+   */
+  deleteDataGroup(
+    args: DeleteDataGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDataGroupCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidDBClusterStateFaultError
+  >;
+
+  /**
    * @see {@link DeleteEventSubscriptionCommand}
    */
   deleteEventSubscription(
@@ -1832,6 +2088,17 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link DescribeBranchesCommand}
+   */
+  describeBranches(
+    args: DescribeBranchesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeBranchesCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError
+  >;
+
+  /**
    * @see {@link DescribeCertificatesCommand}
    */
   describeCertificates(
@@ -1846,6 +2113,17 @@ export interface RDSService$ {
     args: DescribeCertificatesCommandInput,
     options?: HttpHandlerOptions,
   ): Stream.Stream<DescribeCertificatesCommandOutput, Cause.TimeoutError | SdkError | CertificateNotFoundFaultError>;
+
+  /**
+   * @see {@link DescribeDBCapacityReservationsCommand}
+   */
+  describeDBCapacityReservations(
+    args: DescribeDBCapacityReservationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDBCapacityReservationsCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
 
   /**
    * @see {@link DescribeDBClusterAutomatedBackupsCommand}
@@ -1905,6 +2183,50 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link DescribeDBClusterGroupAutomatedBackupMembersCommand}
+   */
+  describeDBClusterGroupAutomatedBackupMembers(
+    args: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDBClusterGroupAutomatedBackupMembersCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
+   * @see {@link DescribeDBClusterGroupAutomatedBackupsCommand}
+   */
+  describeDBClusterGroupAutomatedBackups(
+    args: DescribeDBClusterGroupAutomatedBackupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDBClusterGroupAutomatedBackupsCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
+   * @see {@link DescribeDBClusterGroupSnapshotsCommand}
+   */
+  describeDBClusterGroupSnapshots(
+    args: DescribeDBClusterGroupSnapshotsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDBClusterGroupSnapshotsCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
+   * @see {@link DescribeDBClusterGroupsCommand}
+   */
+  describeDBClusterGroups(
+    args: DescribeDBClusterGroupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDBClusterGroupsCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  /**
    * @see {@link DescribeDBClusterParameterGroupsCommand}
    */
   describeDBClusterParameterGroups(
@@ -1950,6 +2272,17 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBClusterSnapshotAttributesCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterSnapshotNotFoundFaultError
+  >;
+
+  /**
+   * @see {@link DescribeDBClusterSnapshotDataGroupsCommand}
+   */
+  describeDBClusterSnapshotDataGroups(
+    args: DescribeDBClusterSnapshotDataGroupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDBClusterSnapshotDataGroupsCommandOutput,
     Cause.TimeoutError | SdkError | DBClusterSnapshotNotFoundFaultError
   >;
 
@@ -2312,6 +2645,28 @@ export interface RDSService$ {
   ): Stream.Stream<
     DescribeDBSubnetGroupsCommandOutput,
     Cause.TimeoutError | SdkError | DBSubnetGroupNotFoundFaultError
+  >;
+
+  /**
+   * @see {@link DescribeDataGroupRestoreWindowsCommand}
+   */
+  describeDataGroupRestoreWindows(
+    args: DescribeDataGroupRestoreWindowsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDataGroupRestoreWindowsCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterAutomatedBackupNotFoundFaultError
+  >;
+
+  /**
+   * @see {@link DescribeDataGroupsCommand}
+   */
+  describeDataGroups(
+    args: DescribeDataGroupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeDataGroupsCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError
   >;
 
   /**
@@ -2766,6 +3121,17 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link ModifyDBCapacityReservationCommand}
+   */
+  modifyDBCapacityReservation(
+    args: ModifyDBCapacityReservationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyDBCapacityReservationCommandOutput,
+    Cause.TimeoutError | SdkError | InstanceQuotaExceededFaultError | InsufficientDBInstanceCapacityFaultError
+  >;
+
+  /**
    * @see {@link ModifyDBClusterCommand}
    */
   modifyDBCluster(
@@ -2813,6 +3179,17 @@ export interface RDSService$ {
     | InvalidDBClusterEndpointStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
+  >;
+
+  /**
+   * @see {@link ModifyDBClusterGroupCommand}
+   */
+  modifyDBClusterGroup(
+    args: ModifyDBClusterGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyDBClusterGroupCommandOutput,
+    Cause.TimeoutError | SdkError | InsufficientAvailableIPsInSubnetFaultError | InvalidSubnetError
   >;
 
   /**
@@ -3007,6 +3384,17 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link ModifyDataGroupCommand}
+   */
+  modifyDataGroup(
+    args: ModifyDataGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ModifyDataGroupCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
+  >;
+
+  /**
    * @see {@link ModifyEventSubscriptionCommand}
    */
   modifyEventSubscription(
@@ -3082,6 +3470,21 @@ export interface RDSService$ {
     | KMSKeyNotAccessibleFaultError
     | TenantDatabaseAlreadyExistsFaultError
     | TenantDatabaseNotFoundFaultError
+  >;
+
+  /**
+   * @see {@link MoveDataGroupCommand}
+   */
+  moveDataGroup(
+    args: MoveDataGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    MoveDataGroupCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterNotFoundFaultError
+    | InvalidDBClusterStateFaultError
+    | KMSKeyNotAccessibleFaultError
   >;
 
   /**
@@ -3181,6 +3584,17 @@ export interface RDSService$ {
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
     | InvalidDBProxyStateFaultError
+  >;
+
+  /**
+   * @see {@link RemoveDBClusterFromDBClusterGroupCommand}
+   */
+  removeDBClusterFromDBClusterGroup(
+    args: RemoveDBClusterFromDBClusterGroupCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RemoveDBClusterFromDBClusterGroupCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
   >;
 
   /**
@@ -3354,6 +3768,44 @@ export interface RDSService$ {
   >;
 
   /**
+   * @see {@link RestoreDBClusterGroupFromSnapshotCommand}
+   */
+  restoreDBClusterGroupFromSnapshot(
+    args: RestoreDBClusterGroupFromSnapshotCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RestoreDBClusterGroupFromSnapshotCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterAlreadyExistsFaultError
+    | DBClusterQuotaExceededFaultError
+    | DBSubnetGroupNotFoundFaultError
+    | InsufficientAvailableIPsInSubnetFaultError
+    | InvalidSubnetError
+    | InvalidVPCNetworkStateFaultError
+    | KMSKeyNotAccessibleFaultError
+  >;
+
+  /**
+   * @see {@link RestoreDBClusterGroupToPointInTimeCommand}
+   */
+  restoreDBClusterGroupToPointInTime(
+    args: RestoreDBClusterGroupToPointInTimeCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RestoreDBClusterGroupToPointInTimeCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterAlreadyExistsFaultError
+    | DBClusterQuotaExceededFaultError
+    | DBSubnetGroupNotFoundFaultError
+    | InsufficientAvailableIPsInSubnetFaultError
+    | InvalidSubnetError
+    | InvalidVPCNetworkStateFaultError
+    | KMSKeyNotAccessibleFaultError
+  >;
+
+  /**
    * @see {@link RestoreDBClusterToPointInTimeCommand}
    */
   restoreDBClusterToPointInTime(
@@ -3494,6 +3946,21 @@ export interface RDSService$ {
     | StorageTypeNotSupportedFaultError
     | TenantDatabaseQuotaExceededFaultError
     | VpcEncryptionControlViolationError
+  >;
+
+  /**
+   * @see {@link ResyncIntegrationCommand}
+   */
+  resyncIntegration(
+    args: ResyncIntegrationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ResyncIntegrationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | IntegrationConflictOperationFaultError
+    | IntegrationNotFoundFaultError
+    | InvalidIntegrationStateFaultError
   >;
 
   /**

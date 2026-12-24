@@ -53,9 +53,15 @@ import {
   paginateListConnectors,
   paginateListCustomPlugins,
   paginateListWorkerConfigurations,
+  PauseConnectorCommand,
+  type PauseConnectorCommandInput,
+  type PauseConnectorCommandOutput,
   RestartConnectorCommand,
   type RestartConnectorCommandInput,
   type RestartConnectorCommandOutput,
+  ResumeConnectorCommand,
+  type ResumeConnectorCommandInput,
+  type ResumeConnectorCommandOutput,
   TagResourceCommand,
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -105,7 +111,9 @@ const commands = {
   ListCustomPluginsCommand,
   ListTagsForResourceCommand,
   ListWorkerConfigurationsCommand,
+  PauseConnectorCommand,
   RestartConnectorCommand,
+  ResumeConnectorCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateConnectorCommand,
@@ -476,6 +484,26 @@ export interface KafkaConnectService$ {
   >;
 
   /**
+   * @see {@link PauseConnectorCommand}
+   */
+  pauseConnector(
+    args: PauseConnectorCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PauseConnectorCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
    * @see {@link RestartConnectorCommand}
    */
   restartConnector(
@@ -486,6 +514,26 @@ export interface KafkaConnectService$ {
     | Cause.TimeoutError
     | SdkError
     | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  /**
+   * @see {@link ResumeConnectorCommand}
+   */
+  resumeConnector(
+    args: ResumeConnectorCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ResumeConnectorCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
     | ForbiddenError
     | InternalServerError
     | NotFoundError

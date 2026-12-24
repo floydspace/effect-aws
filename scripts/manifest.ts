@@ -30,6 +30,7 @@ const BlobShape = Schema.Struct({ type: Schema.Literal("blob") });
 const MapShape = Schema.Struct({ type: Schema.Literal("map") });
 const DocumentShape = Schema.Struct({ type: Schema.Literal("document") });
 const UnionShape = Schema.Struct({ type: Schema.Literal("union") });
+const IntEnumShape = Schema.Struct({ type: Schema.Literal("intEnum") });
 
 const Shape = Schema.Union([
   OperationShape,
@@ -49,6 +50,7 @@ const Shape = Schema.Union([
   MapShape,
   DocumentShape,
   UnionShape,
+  IntEnumShape,
 ]);
 export type Shape = Schema.Schema.Type<typeof Shape>;
 

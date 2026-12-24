@@ -23,18 +23,30 @@ import {
   GetCallerIdentityCommand,
   type GetCallerIdentityCommandInput,
   type GetCallerIdentityCommandOutput,
+  GetCertificateCommand,
+  type GetCertificateCommandInput,
+  type GetCertificateCommandOutput,
   GetDelegatedAccessTokenCommand,
   type GetDelegatedAccessTokenCommandInput,
   type GetDelegatedAccessTokenCommandOutput,
   GetFederationTokenCommand,
   type GetFederationTokenCommandInput,
   type GetFederationTokenCommandOutput,
+  GetScopedCredentialsCommand,
+  type GetScopedCredentialsCommandInput,
+  type GetScopedCredentialsCommandOutput,
   GetSessionTokenCommand,
   type GetSessionTokenCommandInput,
   type GetSessionTokenCommandOutput,
+  GetTrustBundlesCommand,
+  type GetTrustBundlesCommandInput,
+  type GetTrustBundlesCommandOutput,
   GetWebIdentityTokenCommand,
   type GetWebIdentityTokenCommandInput,
   type GetWebIdentityTokenCommandOutput,
+  IssueWorkloadIdentityContextCommand,
+  type IssueWorkloadIdentityContextCommandInput,
+  type IssueWorkloadIdentityContextCommandOutput,
   type STSClient,
   type STSClientConfig,
 } from "@aws-sdk/client-sts";
@@ -50,15 +62,24 @@ import type {
   ExpiredTradeInTokenError,
   IDPCommunicationError,
   IDPRejectedClaimError,
+  InsufficientSessionLifetimeError,
+  InvalidAttestationDocumentError,
   InvalidAuthorizationMessageError,
+  InvalidContextAssertionError,
   InvalidIdentityTokenError,
+  InvalidSubjectCredentialsError,
+  InvalidWorkloadIdentityConfigurationError,
   JWTPayloadSizeExceededError,
+  MalformedCertificateSigningRequestError,
   MalformedPolicyDocumentError,
   OutboundWebIdentityFederationDisabledError,
   PackedPolicyTooLargeError,
+  RegionalSignerUnavailableError,
   RegionDisabledError,
+  ResourceNotFoundError,
   SdkError,
   SessionDurationEscalationError,
+  SignerNotConfiguredError,
 } from "./Errors.js";
 import { AllServiceErrors } from "./Errors.js";
 import * as Instance from "./STSClientInstance.js";
@@ -72,10 +93,14 @@ const commands = {
   DecodeAuthorizationMessageCommand,
   GetAccessKeyInfoCommand,
   GetCallerIdentityCommand,
+  GetCertificateCommand,
   GetDelegatedAccessTokenCommand,
   GetFederationTokenCommand,
+  GetScopedCredentialsCommand,
   GetSessionTokenCommand,
+  GetTrustBundlesCommand,
   GetWebIdentityTokenCommand,
+  IssueWorkloadIdentityContextCommand,
 };
 
 /**
@@ -94,6 +119,7 @@ export interface STSService$ {
     | Cause.TimeoutError
     | SdkError
     | ExpiredTokenError
+    | InvalidContextAssertionError
     | MalformedPolicyDocumentError
     | PackedPolicyTooLargeError
     | RegionDisabledError
@@ -181,6 +207,21 @@ export interface STSService$ {
   >;
 
   /**
+   * @see {@link GetCertificateCommand}
+   */
+  getCertificate(
+    args: GetCertificateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetCertificateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | MalformedCertificateSigningRequestError
+    | RegionalSignerUnavailableError
+    | SignerNotConfiguredError
+  >;
+
+  /**
    * @see {@link GetDelegatedAccessTokenCommand}
    */
   getDelegatedAccessToken(
@@ -203,6 +244,22 @@ export interface STSService$ {
   >;
 
   /**
+   * @see {@link GetScopedCredentialsCommand}
+   */
+  getScopedCredentials(
+    args: GetScopedCredentialsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetScopedCredentialsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InsufficientSessionLifetimeError
+    | InvalidSubjectCredentialsError
+    | MalformedPolicyDocumentError
+    | PackedPolicyTooLargeError
+  >;
+
+  /**
    * @see {@link GetSessionTokenCommand}
    */
   getSessionToken(
@@ -211,6 +268,17 @@ export interface STSService$ {
   ): Effect.Effect<
     GetSessionTokenCommandOutput,
     Cause.TimeoutError | SdkError | RegionDisabledError
+  >;
+
+  /**
+   * @see {@link GetTrustBundlesCommand}
+   */
+  getTrustBundles(
+    args: GetTrustBundlesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTrustBundlesCommandOutput,
+    Cause.TimeoutError | SdkError | ResourceNotFoundError
   >;
 
   /**
@@ -225,7 +293,20 @@ export interface STSService$ {
     | SdkError
     | JWTPayloadSizeExceededError
     | OutboundWebIdentityFederationDisabledError
+    | RegionalSignerUnavailableError
     | SessionDurationEscalationError
+    | SignerNotConfiguredError
+  >;
+
+  /**
+   * @see {@link IssueWorkloadIdentityContextCommand}
+   */
+  issueWorkloadIdentityContext(
+    args: IssueWorkloadIdentityContextCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    IssueWorkloadIdentityContextCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidAttestationDocumentError | InvalidWorkloadIdentityConfigurationError
   >;
 }
 

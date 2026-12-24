@@ -62,6 +62,9 @@ import {
   AdminListUserAuthEventsCommand,
   type AdminListUserAuthEventsCommandInput,
   type AdminListUserAuthEventsCommandOutput,
+  AdminListUserSessionsCommand,
+  type AdminListUserSessionsCommandInput,
+  type AdminListUserSessionsCommandOutput,
   AdminRemoveUserFromGroupCommand,
   type AdminRemoveUserFromGroupCommandInput,
   type AdminRemoveUserFromGroupCommandOutput,
@@ -71,6 +74,9 @@ import {
   AdminRespondToAuthChallengeCommand,
   type AdminRespondToAuthChallengeCommandInput,
   type AdminRespondToAuthChallengeCommandOutput,
+  AdminRevokeUserSessionCommand,
+  type AdminRevokeUserSessionCommandInput,
+  type AdminRevokeUserSessionCommandOutput,
   AdminSetUserMFAPreferenceCommand,
   type AdminSetUserMFAPreferenceCommandInput,
   type AdminSetUserMFAPreferenceCommandOutput,
@@ -92,9 +98,18 @@ import {
   AdminUserGlobalSignOutCommand,
   type AdminUserGlobalSignOutCommandInput,
   type AdminUserGlobalSignOutCommandOutput,
+  AssociateManagedLoginBrandingCommand,
+  type AssociateManagedLoginBrandingCommandInput,
+  type AssociateManagedLoginBrandingCommandOutput,
   AssociateSoftwareTokenCommand,
   type AssociateSoftwareTokenCommandInput,
   type AssociateSoftwareTokenCommandOutput,
+  AssociateTermsCommand,
+  type AssociateTermsCommandInput,
+  type AssociateTermsCommandOutput,
+  CancelPointInTimeRecoveryCommand,
+  type CancelPointInTimeRecoveryCommandInput,
+  type CancelPointInTimeRecoveryCommandOutput,
   ChangePasswordCommand,
   type ChangePasswordCommandInput,
   type ChangePasswordCommandOutput,
@@ -112,6 +127,9 @@ import {
   ConfirmSignUpCommand,
   type ConfirmSignUpCommandInput,
   type ConfirmSignUpCommandOutput,
+  CreateCIMDPolicyCommand,
+  type CreateCIMDPolicyCommandInput,
+  type CreateCIMDPolicyCommandOutput,
   CreateGroupCommand,
   type CreateGroupCommandInput,
   type CreateGroupCommandOutput,
@@ -142,6 +160,9 @@ import {
   CreateUserPoolReplicaCommand,
   type CreateUserPoolReplicaCommandInput,
   type CreateUserPoolReplicaCommandOutput,
+  DeleteCIMDPolicyCommand,
+  type DeleteCIMDPolicyCommandInput,
+  type DeleteCIMDPolicyCommandOutput,
   DeleteGroupCommand,
   type DeleteGroupCommandInput,
   type DeleteGroupCommandOutput,
@@ -181,6 +202,9 @@ import {
   DeleteWebAuthnCredentialCommand,
   type DeleteWebAuthnCredentialCommandInput,
   type DeleteWebAuthnCredentialCommandOutput,
+  DescribeCIMDPolicyCommand,
+  type DescribeCIMDPolicyCommandInput,
+  type DescribeCIMDPolicyCommandOutput,
   DescribeIdentityProviderCommand,
   type DescribeIdentityProviderCommandInput,
   type DescribeIdentityProviderCommandOutput,
@@ -190,6 +214,9 @@ import {
   DescribeManagedLoginBrandingCommand,
   type DescribeManagedLoginBrandingCommandInput,
   type DescribeManagedLoginBrandingCommandOutput,
+  DescribePointInTimeRecoveryCommand,
+  type DescribePointInTimeRecoveryCommandInput,
+  type DescribePointInTimeRecoveryCommandOutput,
   DescribeResourceServerCommand,
   type DescribeResourceServerCommandInput,
   type DescribeResourceServerCommandOutput,
@@ -214,6 +241,12 @@ import {
   DescribeUserPoolDomainCommand,
   type DescribeUserPoolDomainCommandInput,
   type DescribeUserPoolDomainCommandOutput,
+  DisassociateManagedLoginBrandingCommand,
+  type DisassociateManagedLoginBrandingCommandInput,
+  type DisassociateManagedLoginBrandingCommandOutput,
+  DisassociateTermsCommand,
+  type DisassociateTermsCommandInput,
+  type DisassociateTermsCommandOutput,
   ForgetDeviceCommand,
   type ForgetDeviceCommandInput,
   type ForgetDeviceCommandOutput,
@@ -226,6 +259,9 @@ import {
   GetCSVHeaderCommand,
   type GetCSVHeaderCommandInput,
   type GetCSVHeaderCommandOutput,
+  GetDerivedTokenCommand,
+  type GetDerivedTokenCommandInput,
+  type GetDerivedTokenCommandOutput,
   GetDeviceCommand,
   type GetDeviceCommandInput,
   type GetDeviceCommandOutput,
@@ -259,15 +295,30 @@ import {
   GetUserCommand,
   type GetUserCommandInput,
   type GetUserCommandOutput,
+  GetUserPoolClientSessionConfigurationCommand,
+  type GetUserPoolClientSessionConfigurationCommandInput,
+  type GetUserPoolClientSessionConfigurationCommandOutput,
   GetUserPoolMfaConfigCommand,
   type GetUserPoolMfaConfigCommandInput,
   type GetUserPoolMfaConfigCommandOutput,
+  GetUserPoolSessionConfigurationCommand,
+  type GetUserPoolSessionConfigurationCommandInput,
+  type GetUserPoolSessionConfigurationCommandOutput,
   GlobalSignOutCommand,
   type GlobalSignOutCommandInput,
   type GlobalSignOutCommandOutput,
   InitiateAuthCommand,
   type InitiateAuthCommandInput,
   type InitiateAuthCommandOutput,
+  InitiatePointInTimeRecoveryCommand,
+  type InitiatePointInTimeRecoveryCommandInput,
+  type InitiatePointInTimeRecoveryCommandOutput,
+  ListCIMDPoliciesCommand,
+  type ListCIMDPoliciesCommandInput,
+  type ListCIMDPoliciesCommandOutput,
+  ListClientMetadataURLsCommand,
+  type ListClientMetadataURLsCommandInput,
+  type ListClientMetadataURLsCommandOutput,
   ListDevicesCommand,
   type ListDevicesCommandInput,
   type ListDevicesCommandOutput,
@@ -277,12 +328,24 @@ import {
   ListIdentityProvidersCommand,
   type ListIdentityProvidersCommandInput,
   type ListIdentityProvidersCommandOutput,
+  ListManagedLoginBrandingAssociationsCommand,
+  type ListManagedLoginBrandingAssociationsCommandInput,
+  type ListManagedLoginBrandingAssociationsCommandOutput,
+  ListManagedLoginBrandingsCommand,
+  type ListManagedLoginBrandingsCommandInput,
+  type ListManagedLoginBrandingsCommandOutput,
+  ListPointInTimeRecoveriesCommand,
+  type ListPointInTimeRecoveriesCommandInput,
+  type ListPointInTimeRecoveriesCommandOutput,
   ListResourceServersCommand,
   type ListResourceServersCommandInput,
   type ListResourceServersCommandOutput,
   ListTagsForResourceCommand,
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
+  ListTermsAssociationsCommand,
+  type ListTermsAssociationsCommandInput,
+  type ListTermsAssociationsCommandOutput,
   ListTermsCommand,
   type ListTermsCommandInput,
   type ListTermsCommandOutput,
@@ -304,6 +367,9 @@ import {
   ListUsersCommand,
   type ListUsersCommandInput,
   type ListUsersCommandOutput,
+  ListUserSessionsCommand,
+  type ListUserSessionsCommandInput,
+  type ListUserSessionsCommandOutput,
   ListUsersInGroupCommand,
   type ListUsersInGroupCommandInput,
   type ListUsersInGroupCommandOutput,
@@ -312,6 +378,8 @@ import {
   type ListWebAuthnCredentialsCommandOutput,
   paginateAdminListGroupsForUser,
   paginateAdminListUserAuthEvents,
+  paginateListCIMDPolicies,
+  paginateListClientMetadataURLs,
   paginateListGroups,
   paginateListIdentityProviders,
   paginateListResourceServers,
@@ -328,6 +396,9 @@ import {
   RevokeTokenCommand,
   type RevokeTokenCommandInput,
   type RevokeTokenCommandOutput,
+  RevokeUserSessionCommand,
+  type RevokeUserSessionCommandInput,
+  type RevokeUserSessionCommandOutput,
   SetLogDeliveryConfigurationCommand,
   type SetLogDeliveryConfigurationCommandInput,
   type SetLogDeliveryConfigurationCommandOutput,
@@ -340,15 +411,24 @@ import {
   SetUserMFAPreferenceCommand,
   type SetUserMFAPreferenceCommandInput,
   type SetUserMFAPreferenceCommandOutput,
+  SetUserPoolClientSessionConfigurationCommand,
+  type SetUserPoolClientSessionConfigurationCommandInput,
+  type SetUserPoolClientSessionConfigurationCommandOutput,
   SetUserPoolMfaConfigCommand,
   type SetUserPoolMfaConfigCommandInput,
   type SetUserPoolMfaConfigCommandOutput,
+  SetUserPoolSessionConfigurationCommand,
+  type SetUserPoolSessionConfigurationCommandInput,
+  type SetUserPoolSessionConfigurationCommandOutput,
   SetUserSettingsCommand,
   type SetUserSettingsCommandInput,
   type SetUserSettingsCommandOutput,
   SignUpCommand,
   type SignUpCommandInput,
   type SignUpCommandOutput,
+  StartPointInTimeRecoveryCommand,
+  type StartPointInTimeRecoveryCommandInput,
+  type StartPointInTimeRecoveryCommandOutput,
   StartUserImportJobCommand,
   type StartUserImportJobCommandInput,
   type StartUserImportJobCommandOutput,
@@ -367,6 +447,12 @@ import {
   UpdateAuthEventFeedbackCommand,
   type UpdateAuthEventFeedbackCommandInput,
   type UpdateAuthEventFeedbackCommandOutput,
+  UpdateCIMDPolicyCommand,
+  type UpdateCIMDPolicyCommandInput,
+  type UpdateCIMDPolicyCommandOutput,
+  UpdateClientMetadataURLStateCommand,
+  type UpdateClientMetadataURLStateCommandInput,
+  type UpdateClientMetadataURLStateCommandOutput,
   UpdateDeviceStatusCommand,
   type UpdateDeviceStatusCommandInput,
   type UpdateDeviceStatusCommandOutput,
@@ -423,6 +509,7 @@ import * as CognitoIdentityProviderServiceConfig from "./CognitoIdentityProvider
 import type {
   AccessDeniedError,
   AliasExistsError,
+  CachedCIMDURLDoesNotExistError,
   CodeDeliveryFailureError,
   CodeMismatchError,
   ConcurrentModificationError,
@@ -505,9 +592,11 @@ const commands = {
   AdminListDevicesCommand,
   AdminListGroupsForUserCommand,
   AdminListUserAuthEventsCommand,
+  AdminListUserSessionsCommand,
   AdminRemoveUserFromGroupCommand,
   AdminResetUserPasswordCommand,
   AdminRespondToAuthChallengeCommand,
+  AdminRevokeUserSessionCommand,
   AdminSetUserMFAPreferenceCommand,
   AdminSetUserPasswordCommand,
   AdminSetUserSettingsCommand,
@@ -515,12 +604,16 @@ const commands = {
   AdminUpdateDeviceStatusCommand,
   AdminUpdateUserAttributesCommand,
   AdminUserGlobalSignOutCommand,
+  AssociateManagedLoginBrandingCommand,
   AssociateSoftwareTokenCommand,
+  AssociateTermsCommand,
+  CancelPointInTimeRecoveryCommand,
   ChangePasswordCommand,
   CompleteWebAuthnRegistrationCommand,
   ConfirmDeviceCommand,
   ConfirmForgotPasswordCommand,
   ConfirmSignUpCommand,
+  CreateCIMDPolicyCommand,
   CreateGroupCommand,
   CreateIdentityProviderCommand,
   CreateManagedLoginBrandingCommand,
@@ -531,6 +624,7 @@ const commands = {
   CreateUserPoolClientCommand,
   CreateUserPoolDomainCommand,
   CreateUserPoolReplicaCommand,
+  DeleteCIMDPolicyCommand,
   DeleteGroupCommand,
   DeleteIdentityProviderCommand,
   DeleteManagedLoginBrandingCommand,
@@ -544,9 +638,11 @@ const commands = {
   DeleteUserPoolDomainCommand,
   DeleteUserPoolReplicaCommand,
   DeleteWebAuthnCredentialCommand,
+  DescribeCIMDPolicyCommand,
   DescribeIdentityProviderCommand,
   DescribeManagedLoginBrandingCommand,
   DescribeManagedLoginBrandingByClientCommand,
+  DescribePointInTimeRecoveryCommand,
   DescribeResourceServerCommand,
   DescribeRiskConfigurationCommand,
   DescribeTermsCommand,
@@ -555,10 +651,13 @@ const commands = {
   DescribeUserPoolCommand,
   DescribeUserPoolClientCommand,
   DescribeUserPoolDomainCommand,
+  DisassociateManagedLoginBrandingCommand,
+  DisassociateTermsCommand,
   ForgetDeviceCommand,
   ForgotPasswordCommand,
   GetCSVHeaderCommand,
   GetClientTokenCommand,
+  GetDerivedTokenCommand,
   GetDeviceCommand,
   GetGroupCommand,
   GetIdentityProviderByIdentifierCommand,
@@ -570,39 +669,55 @@ const commands = {
   GetUserCommand,
   GetUserAttributeVerificationCodeCommand,
   GetUserAuthFactorsCommand,
+  GetUserPoolClientSessionConfigurationCommand,
   GetUserPoolMfaConfigCommand,
+  GetUserPoolSessionConfigurationCommand,
   GlobalSignOutCommand,
   InitiateAuthCommand,
+  InitiatePointInTimeRecoveryCommand,
+  ListCIMDPoliciesCommand,
+  ListClientMetadataURLsCommand,
   ListDevicesCommand,
   ListGroupsCommand,
   ListIdentityProvidersCommand,
+  ListManagedLoginBrandingAssociationsCommand,
+  ListManagedLoginBrandingsCommand,
+  ListPointInTimeRecoveriesCommand,
   ListResourceServersCommand,
   ListTagsForResourceCommand,
   ListTermsCommand,
+  ListTermsAssociationsCommand,
   ListUserImportJobsCommand,
   ListUserPoolClientSecretsCommand,
   ListUserPoolClientsCommand,
   ListUserPoolReplicasCommand,
   ListUserPoolsCommand,
+  ListUserSessionsCommand,
   ListUsersCommand,
   ListUsersInGroupCommand,
   ListWebAuthnCredentialsCommand,
   ResendConfirmationCodeCommand,
   RespondToAuthChallengeCommand,
   RevokeTokenCommand,
+  RevokeUserSessionCommand,
   SetLogDeliveryConfigurationCommand,
   SetRiskConfigurationCommand,
   SetUICustomizationCommand,
   SetUserMFAPreferenceCommand,
+  SetUserPoolClientSessionConfigurationCommand,
   SetUserPoolMfaConfigCommand,
+  SetUserPoolSessionConfigurationCommand,
   SetUserSettingsCommand,
   SignUpCommand,
+  StartPointInTimeRecoveryCommand,
   StartUserImportJobCommand,
   StartWebAuthnRegistrationCommand,
   StopUserImportJobCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateAuthEventFeedbackCommand,
+  UpdateCIMDPolicyCommand,
+  UpdateClientMetadataURLStateCommand,
   UpdateDeviceStatusCommand,
   UpdateGroupCommand,
   UpdateIdentityProviderCommand,
@@ -622,6 +737,8 @@ const commands = {
 const paginators = {
   paginateAdminListGroupsForUser,
   paginateAdminListUserAuthEvents,
+  paginateListCIMDPolicies,
+  paginateListClientMetadataURLs,
   paginateListGroups,
   paginateListIdentityProviders,
   paginateListResourceServers,
@@ -948,6 +1065,7 @@ export interface CognitoIdentityProviderService$ {
     AdminInitiateAuthCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | FeatureUnavailableInTierError
     | InternalError
     | InvalidEmailRoleAccessPolicyError
     | InvalidLambdaResponseError
@@ -1081,6 +1199,25 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link AdminListUserSessionsCommand}
+   */
+  adminListUserSessions(
+    args: AdminListUserSessionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AdminListUserSessionsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+    | UserNotFoundError
+  >;
+
+  /**
    * @see {@link AdminRemoveUserFromGroupCommand}
    */
   adminRemoveUserFromGroup(
@@ -1157,6 +1294,25 @@ export interface CognitoIdentityProviderService$ {
     | UnexpectedLambdaError
     | UserLambdaValidationError
     | UserNotConfirmedError
+    | UserNotFoundError
+  >;
+
+  /**
+   * @see {@link AdminRevokeUserSessionCommand}
+   */
+  adminRevokeUserSession(
+    args: AdminRevokeUserSessionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AdminRevokeUserSessionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
     | UserNotFoundError
   >;
 
@@ -1305,6 +1461,25 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link AssociateManagedLoginBrandingCommand}
+   */
+  associateManagedLoginBranding(
+    args: AssociateManagedLoginBrandingCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AssociateManagedLoginBrandingCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link AssociateSoftwareTokenCommand}
    */
   associateSoftwareToken(
@@ -1322,6 +1497,45 @@ export interface CognitoIdentityProviderService$ {
     | OperationNotEnabledError
     | ResourceNotFoundError
     | SoftwareTokenMFANotFoundError
+  >;
+
+  /**
+   * @see {@link AssociateTermsCommand}
+   */
+  associateTerms(
+    args: AssociateTermsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    AssociateTermsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link CancelPointInTimeRecoveryCommand}
+   */
+  cancelPointInTimeRecovery(
+    args: CancelPointInTimeRecoveryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelPointInTimeRecoveryCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1458,6 +1672,27 @@ export interface CognitoIdentityProviderService$ {
     | UnexpectedLambdaError
     | UserLambdaValidationError
     | UserNotFoundError
+  >;
+
+  /**
+   * @see {@link CreateCIMDPolicyCommand}
+   */
+  createCIMDPolicy(
+    args: CreateCIMDPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateCIMDPolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | LimitExceededError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1664,6 +1899,25 @@ export interface CognitoIdentityProviderService$ {
     | ResourceNotFoundError
     | TooManyRequestsError
     | UserPoolTaggingError
+  >;
+
+  /**
+   * @see {@link DeleteCIMDPolicyCommand}
+   */
+  deleteCIMDPolicy(
+    args: DeleteCIMDPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteCIMDPolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1916,6 +2170,23 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link DescribeCIMDPolicyCommand}
+   */
+  describeCIMDPolicy(
+    args: DescribeCIMDPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeCIMDPolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link DescribeIdentityProviderCommand}
    */
   describeIdentityProvider(
@@ -1960,6 +2231,25 @@ export interface CognitoIdentityProviderService$ {
     DescribeManagedLoginBrandingByClientCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link DescribePointInTimeRecoveryCommand}
+   */
+  describePointInTimeRecovery(
+    args: DescribePointInTimeRecoveryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribePointInTimeRecoveryCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | FeatureUnavailableInTierError
     | InternalError
     | InvalidParameterError
     | NotAuthorizedError
@@ -2114,6 +2404,44 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link DisassociateManagedLoginBrandingCommand}
+   */
+  disassociateManagedLoginBranding(
+    args: DisassociateManagedLoginBrandingCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisassociateManagedLoginBrandingCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link DisassociateTermsCommand}
+   */
+  disassociateTerms(
+    args: DisassociateTermsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisassociateTermsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link ForgetDeviceCommand}
    */
   forgetDevice(
@@ -2199,6 +2527,29 @@ export interface CognitoIdentityProviderService$ {
     | OperationNotEnabledError
     | ResourceNotFoundError
     | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link GetDerivedTokenCommand}
+   */
+  getDerivedToken(
+    args: GetDerivedTokenCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetDerivedTokenCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ForbiddenError
+    | InternalError
+    | InvalidLambdaResponseError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+    | UnexpectedLambdaError
+    | UserLambdaValidationError
+    | UserNotFoundError
   >;
 
   /**
@@ -2426,6 +2777,24 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link GetUserPoolClientSessionConfigurationCommand}
+   */
+  getUserPoolClientSessionConfiguration(
+    args: GetUserPoolClientSessionConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetUserPoolClientSessionConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link GetUserPoolMfaConfigCommand}
    */
   getUserPoolMfaConfig(
@@ -2438,6 +2807,24 @@ export interface CognitoIdentityProviderService$ {
     | InternalError
     | InvalidParameterError
     | NotAuthorizedError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link GetUserPoolSessionConfigurationCommand}
+   */
+  getUserPoolSessionConfiguration(
+    args: GetUserPoolSessionConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetUserPoolSessionConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
     | ResourceNotFoundError
     | TooManyRequestsError
   >;
@@ -2473,6 +2860,7 @@ export interface CognitoIdentityProviderService$ {
     InitiateAuthCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | FeatureUnavailableInTierError
     | ForbiddenError
     | InternalError
     | InvalidEmailRoleAccessPolicyError
@@ -2491,6 +2879,89 @@ export interface CognitoIdentityProviderService$ {
     | UserLambdaValidationError
     | UserNotConfirmedError
     | UserNotFoundError
+  >;
+
+  /**
+   * @see {@link InitiatePointInTimeRecoveryCommand}
+   */
+  initiatePointInTimeRecovery(
+    args: InitiatePointInTimeRecoveryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    InitiatePointInTimeRecoveryCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | LimitExceededError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ListCIMDPoliciesCommand}
+   */
+  listCIMDPolicies(
+    args: ListCIMDPoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListCIMDPoliciesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  listCIMDPoliciesStream(
+    args: ListCIMDPoliciesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListCIMDPoliciesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ListClientMetadataURLsCommand}
+   */
+  listClientMetadataURLs(
+    args: ListClientMetadataURLsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListClientMetadataURLsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  listClientMetadataURLsStream(
+    args: ListClientMetadataURLsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListClientMetadataURLsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -2581,6 +3052,61 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link ListManagedLoginBrandingAssociationsCommand}
+   */
+  listManagedLoginBrandingAssociations(
+    args: ListManagedLoginBrandingAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListManagedLoginBrandingAssociationsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ListManagedLoginBrandingsCommand}
+   */
+  listManagedLoginBrandings(
+    args: ListManagedLoginBrandingsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListManagedLoginBrandingsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ListPointInTimeRecoveriesCommand}
+   */
+  listPointInTimeRecoveries(
+    args: ListPointInTimeRecoveriesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListPointInTimeRecoveriesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link ListResourceServersCommand}
    */
   listResourceServers(
@@ -2639,6 +3165,24 @@ export interface CognitoIdentityProviderService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ListTermsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ListTermsAssociationsCommand}
+   */
+  listTermsAssociations(
+    args: ListTermsAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListTermsAssociationsCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | InternalError
@@ -2752,6 +3296,28 @@ export interface CognitoIdentityProviderService$ {
   ): Stream.Stream<
     ListUserPoolsCommandOutput,
     Cause.TimeoutError | SdkError | InternalError | InvalidParameterError | NotAuthorizedError | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ListUserSessionsCommand}
+   */
+  listUserSessions(
+    args: ListUserSessionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListUserSessionsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ForbiddenError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | PasswordResetRequiredError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+    | UserNotConfirmedError
+    | UserNotFoundError
   >;
 
   /**
@@ -2925,6 +3491,28 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link RevokeUserSessionCommand}
+   */
+  revokeUserSession(
+    args: RevokeUserSessionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    RevokeUserSessionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ForbiddenError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | PasswordResetRequiredError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+    | UserNotConfirmedError
+    | UserNotFoundError
+  >;
+
+  /**
    * @see {@link SetLogDeliveryConfigurationCommand}
    */
   setLogDeliveryConfiguration(
@@ -3003,6 +3591,26 @@ export interface CognitoIdentityProviderService$ {
   >;
 
   /**
+   * @see {@link SetUserPoolClientSessionConfigurationCommand}
+   */
+  setUserPoolClientSessionConfiguration(
+    args: SetUserPoolClientSessionConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    SetUserPoolClientSessionConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link SetUserPoolMfaConfigCommand}
    */
   setUserPoolMfaConfig(
@@ -3018,6 +3626,26 @@ export interface CognitoIdentityProviderService$ {
     | InvalidParameterError
     | InvalidSmsRoleAccessPolicyError
     | InvalidSmsRoleTrustRelationshipError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link SetUserPoolSessionConfigurationCommand}
+   */
+  setUserPoolSessionConfiguration(
+    args: SetUserPoolSessionConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    SetUserPoolSessionConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
     | NotAuthorizedError
     | OperationNotEnabledError
     | ResourceNotFoundError
@@ -3072,6 +3700,26 @@ export interface CognitoIdentityProviderService$ {
     | UnexpectedLambdaError
     | UserLambdaValidationError
     | UsernameExistsError
+  >;
+
+  /**
+   * @see {@link StartPointInTimeRecoveryCommand}
+   */
+  startPointInTimeRecovery(
+    args: StartPointInTimeRecoveryCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartPointInTimeRecoveryCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**
@@ -3188,6 +3836,47 @@ export interface CognitoIdentityProviderService$ {
     | TooManyRequestsError
     | UserNotFoundError
     | UserPoolAddOnNotEnabledError
+  >;
+
+  /**
+   * @see {@link UpdateCIMDPolicyCommand}
+   */
+  updateCIMDPolicy(
+    args: UpdateCIMDPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateCIMDPolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | LimitExceededError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link UpdateClientMetadataURLStateCommand}
+   */
+  updateClientMetadataURLState(
+    args: UpdateClientMetadataURLStateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateClientMetadataURLStateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | CachedCIMDURLDoesNotExistError
+    | FeatureUnavailableInTierError
+    | InternalError
+    | InvalidParameterError
+    | NotAuthorizedError
+    | OperationNotEnabledError
+    | ResourceNotFoundError
+    | TooManyRequestsError
   >;
 
   /**

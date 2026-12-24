@@ -17,6 +17,9 @@ import {
   CreateChannelCommand,
   type CreateChannelCommandInput,
   type CreateChannelCommandOutput,
+  CreateFailoverSlateConfigurationCommand,
+  type CreateFailoverSlateConfigurationCommandInput,
+  type CreateFailoverSlateConfigurationCommandOutput,
   CreatePlaybackRestrictionPolicyCommand,
   type CreatePlaybackRestrictionPolicyCommandInput,
   type CreatePlaybackRestrictionPolicyCommandOutput,
@@ -32,6 +35,9 @@ import {
   DeleteChannelCommand,
   type DeleteChannelCommandInput,
   type DeleteChannelCommandOutput,
+  DeleteFailoverSlateConfigurationCommand,
+  type DeleteFailoverSlateConfigurationCommandInput,
+  type DeleteFailoverSlateConfigurationCommandOutput,
   DeletePlaybackKeyPairCommand,
   type DeletePlaybackKeyPairCommandInput,
   type DeletePlaybackKeyPairCommandOutput,
@@ -50,6 +56,9 @@ import {
   GetChannelCommand,
   type GetChannelCommandInput,
   type GetChannelCommandOutput,
+  GetFailoverSlateConfigurationCommand,
+  type GetFailoverSlateConfigurationCommandInput,
+  type GetFailoverSlateConfigurationCommandOutput,
   GetPlaybackKeyPairCommand,
   type GetPlaybackKeyPairCommandInput,
   type GetPlaybackKeyPairCommandOutput,
@@ -82,6 +91,9 @@ import {
   ListChannelsCommand,
   type ListChannelsCommandInput,
   type ListChannelsCommandOutput,
+  ListFailoverSlateConfigurationsCommand,
+  type ListFailoverSlateConfigurationsCommandInput,
+  type ListFailoverSlateConfigurationsCommandOutput,
   ListPlaybackKeyPairsCommand,
   type ListPlaybackKeyPairsCommandInput,
   type ListPlaybackKeyPairsCommandOutput,
@@ -132,6 +144,9 @@ import {
   UpdateChannelCommand,
   type UpdateChannelCommandInput,
   type UpdateChannelCommandOutput,
+  UpdateFailoverSlateConfigurationCommand,
+  type UpdateFailoverSlateConfigurationCommandInput,
+  type UpdateFailoverSlateConfigurationCommandOutput,
   UpdatePlaybackRestrictionPolicyCommand,
   type UpdatePlaybackRestrictionPolicyCommandInput,
   type UpdatePlaybackRestrictionPolicyCommandOutput,
@@ -168,17 +183,20 @@ const commands = {
   BatchStartViewerSessionRevocationCommand,
   CreateAdConfigurationCommand,
   CreateChannelCommand,
+  CreateFailoverSlateConfigurationCommand,
   CreatePlaybackRestrictionPolicyCommand,
   CreateRecordingConfigurationCommand,
   CreateStreamKeyCommand,
   DeleteAdConfigurationCommand,
   DeleteChannelCommand,
+  DeleteFailoverSlateConfigurationCommand,
   DeletePlaybackKeyPairCommand,
   DeletePlaybackRestrictionPolicyCommand,
   DeleteRecordingConfigurationCommand,
   DeleteStreamKeyCommand,
   GetAdConfigurationCommand,
   GetChannelCommand,
+  GetFailoverSlateConfigurationCommand,
   GetPlaybackKeyPairCommand,
   GetPlaybackRestrictionPolicyCommand,
   GetRecordingConfigurationCommand,
@@ -189,6 +207,7 @@ const commands = {
   InsertAdBreakCommand,
   ListAdConfigurationsCommand,
   ListChannelsCommand,
+  ListFailoverSlateConfigurationsCommand,
   ListPlaybackKeyPairsCommand,
   ListPlaybackRestrictionPoliciesCommand,
   ListRecordingConfigurationsCommand,
@@ -203,6 +222,7 @@ const commands = {
   UntagResourceCommand,
   UpdateAdConfigurationCommand,
   UpdateChannelCommand,
+  UpdateFailoverSlateConfigurationCommand,
   UpdatePlaybackRestrictionPolicyCommand,
 };
 
@@ -293,6 +313,24 @@ export interface IvsService$ {
   >;
 
   /**
+   * @see {@link CreateFailoverSlateConfigurationCommand}
+   */
+  createFailoverSlateConfiguration(
+    args: CreateFailoverSlateConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateFailoverSlateConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ServiceQuotaExceededError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link CreatePlaybackRestrictionPolicyCommand}
    */
   createPlaybackRestrictionPolicy(
@@ -374,6 +412,23 @@ export interface IvsService$ {
     | AccessDeniedError
     | ConflictError
     | PendingVerificationError
+    | ResourceNotFoundError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteFailoverSlateConfigurationCommand}
+   */
+  deleteFailoverSlateConfiguration(
+    args: DeleteFailoverSlateConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteFailoverSlateConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
     | ResourceNotFoundError
     | ValidationError
   >;
@@ -464,6 +519,17 @@ export interface IvsService$ {
   ): Effect.Effect<
     GetChannelCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | ResourceNotFoundError | ValidationError
+  >;
+
+  /**
+   * @see {@link GetFailoverSlateConfigurationCommand}
+   */
+  getFailoverSlateConfiguration(
+    args: GetFailoverSlateConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetFailoverSlateConfigurationCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ResourceNotFoundError | ValidationError
   >;
 
   /**
@@ -614,6 +680,17 @@ export interface IvsService$ {
   ): Stream.Stream<
     ListChannelsCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | ConflictError | ValidationError
+  >;
+
+  /**
+   * @see {@link ListFailoverSlateConfigurationsCommand}
+   */
+  listFailoverSlateConfigurations(
+    args: ListFailoverSlateConfigurationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListFailoverSlateConfigurationsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ValidationError
   >;
 
   /**
@@ -846,6 +923,26 @@ export interface IvsService$ {
     | ConflictError
     | PendingVerificationError
     | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateFailoverSlateConfigurationCommand}
+   */
+  updateFailoverSlateConfiguration(
+    args: UpdateFailoverSlateConfigurationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateFailoverSlateConfigurationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
+    | ThrottlingError
     | ValidationError
   >;
 

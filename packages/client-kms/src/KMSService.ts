@@ -20,6 +20,9 @@ import {
   CreateKeyCommand,
   type CreateKeyCommandInput,
   type CreateKeyCommandOutput,
+  DecapsulateCommand,
+  type DecapsulateCommandInput,
+  type DecapsulateCommandOutput,
   DecryptCommand,
   type DecryptCommandInput,
   type DecryptCommandOutput,
@@ -56,6 +59,9 @@ import {
   EnableKeyRotationCommand,
   type EnableKeyRotationCommandInput,
   type EnableKeyRotationCommandOutput,
+  EncapsulateCommand,
+  type EncapsulateCommandInput,
+  type EncapsulateCommandOutput,
   EncryptCommand,
   type EncryptCommandInput,
   type EncryptCommandOutput,
@@ -245,6 +251,7 @@ const commands = {
   CreateCustomKeyStoreCommand,
   CreateGrantCommand,
   CreateKeyCommand,
+  DecapsulateCommand,
   DecryptCommand,
   DeleteAliasCommand,
   DeleteCustomKeyStoreCommand,
@@ -257,6 +264,7 @@ const commands = {
   DisconnectCustomKeyStoreCommand,
   EnableKeyCommand,
   EnableKeyRotationCommand,
+  EncapsulateCommand,
   EncryptCommand,
   GenerateDataKeyCommand,
   GenerateDataKeyPairCommand,
@@ -437,6 +445,28 @@ export interface KMSService$ {
     | XksKeyAlreadyInUseError
     | XksKeyInvalidConfigurationError
     | XksKeyNotFoundError
+  >;
+
+  /**
+   * @see {@link DecapsulateCommand}
+   */
+  decapsulate(
+    args: DecapsulateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DecapsulateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DependencyTimeoutError
+    | DisabledError
+    | DryRunOperationError
+    | InvalidCiphertextError
+    | InvalidGrantTokenError
+    | InvalidKeyUsageError
+    | KeyUnavailableError
+    | KMSInternalError
+    | KMSInvalidStateError
+    | NotFoundError
   >;
 
   /**
@@ -640,6 +670,27 @@ export interface KMSService$ {
     | KMSInvalidStateError
     | NotFoundError
     | UnsupportedOperationError
+  >;
+
+  /**
+   * @see {@link EncapsulateCommand}
+   */
+  encapsulate(
+    args: EncapsulateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    EncapsulateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DependencyTimeoutError
+    | DisabledError
+    | DryRunOperationError
+    | InvalidGrantTokenError
+    | InvalidKeyUsageError
+    | KeyUnavailableError
+    | KMSInternalError
+    | KMSInvalidStateError
+    | NotFoundError
   >;
 
   /**

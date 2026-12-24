@@ -31,7 +31,7 @@
     },
     {
       "name": "@aws-sdk/client-bedrock-runtime",
-      "version": "^3.983.0",
+      "version": "^3",
       "type": "runtime"
     }
   ],

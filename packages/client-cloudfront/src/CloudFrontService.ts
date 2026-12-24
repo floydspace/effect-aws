@@ -3368,6 +3368,7 @@ export interface CloudFrontService$ {
     | AccessDeniedError
     | CNAMEAlreadyExistsError
     | ContinuousDeploymentPolicyInUseError
+    | EntityLimitExceededError
     | EntityNotFoundError
     | IllegalFieldLevelEncryptionConfigAssociationWithCacheBehaviorError
     | IllegalOriginAccessConfigurationError
@@ -3541,9 +3542,11 @@ export interface CloudFrontService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | EntityLimitExceededError
     | EntityNotFoundError
     | IllegalUpdateError
     | InvalidArgumentError
+    | InvalidAssociationError
     | InvalidIfMatchVersionError
     | PreconditionFailedError
   >;

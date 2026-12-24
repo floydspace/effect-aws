@@ -32,6 +32,9 @@ import {
   CreateDeliverabilityTestReportCommand,
   type CreateDeliverabilityTestReportCommandInput,
   type CreateDeliverabilityTestReportCommandOutput,
+  CreateDnsSetupUrlCommand,
+  type CreateDnsSetupUrlCommandInput,
+  type CreateDnsSetupUrlCommandOutput,
   CreateEmailIdentityCommand,
   type CreateEmailIdentityCommandInput,
   type CreateEmailIdentityCommandOutput,
@@ -155,6 +158,9 @@ import {
   GetExportJobCommand,
   type GetExportJobCommandInput,
   type GetExportJobCommandOutput,
+  GetHealthCommand,
+  type GetHealthCommandInput,
+  type GetHealthCommandOutput,
   GetImportJobCommand,
   type GetImportJobCommandInput,
   type GetImportJobCommandOutput,
@@ -164,6 +170,9 @@ import {
   GetMultiRegionEndpointCommand,
   type GetMultiRegionEndpointCommandInput,
   type GetMultiRegionEndpointCommandOutput,
+  GetRecommendationCommand,
+  type GetRecommendationCommandInput,
+  type GetRecommendationCommandOutput,
   GetReputationEntityCommand,
   type GetReputationEntityCommandInput,
   type GetReputationEntityCommandOutput,
@@ -212,6 +221,9 @@ import {
   ListMultiRegionEndpointsCommand,
   type ListMultiRegionEndpointsCommandInput,
   type ListMultiRegionEndpointsCommandOutput,
+  ListRecommendationEventsCommand,
+  type ListRecommendationEventsCommandInput,
+  type ListRecommendationEventsCommandOutput,
   ListRecommendationsCommand,
   type ListRecommendationsCommandInput,
   type ListRecommendationsCommandOutput,
@@ -256,6 +268,9 @@ import {
   PutAccountDedicatedIpWarmupAttributesCommand,
   type PutAccountDedicatedIpWarmupAttributesCommandInput,
   type PutAccountDedicatedIpWarmupAttributesCommandOutput,
+  PutAccountDeliveryAttributesCommand,
+  type PutAccountDeliveryAttributesCommandInput,
+  type PutAccountDeliveryAttributesCommandOutput,
   PutAccountDetailsCommand,
   type PutAccountDetailsCommandInput,
   type PutAccountDetailsCommandOutput,
@@ -366,6 +381,9 @@ import {
   UpdateEmailTemplateCommand,
   type UpdateEmailTemplateCommandInput,
   type UpdateEmailTemplateCommandOutput,
+  UpdateRecommendationCommand,
+  type UpdateRecommendationCommandInput,
+  type UpdateRecommendationCommandOutput,
   UpdateReputationEntityCustomerManagedStatusCommand,
   type UpdateReputationEntityCustomerManagedStatusCommandInput,
   type UpdateReputationEntityCustomerManagedStatusCommandOutput,
@@ -412,6 +430,7 @@ const commands = {
   CreateCustomVerificationEmailTemplateCommand,
   CreateDedicatedIpPoolCommand,
   CreateDeliverabilityTestReportCommand,
+  CreateDnsSetupUrlCommand,
   CreateEmailIdentityCommand,
   CreateEmailIdentityPolicyCommand,
   CreateEmailTemplateCommand,
@@ -453,9 +472,11 @@ const commands = {
   GetEmailIdentityPoliciesCommand,
   GetEmailTemplateCommand,
   GetExportJobCommand,
+  GetHealthCommand,
   GetImportJobCommand,
   GetMessageInsightsCommand,
   GetMultiRegionEndpointCommand,
+  GetRecommendationCommand,
   GetReputationEntityCommand,
   GetSuppressedDestinationCommand,
   GetTenantCommand,
@@ -472,6 +493,7 @@ const commands = {
   ListExportJobsCommand,
   ListImportJobsCommand,
   ListMultiRegionEndpointsCommand,
+  ListRecommendationEventsCommand,
   ListRecommendationsCommand,
   ListReputationEntitiesCommand,
   ListResourceTenantsCommand,
@@ -480,6 +502,7 @@ const commands = {
   ListTenantResourcesCommand,
   ListTenantsCommand,
   PutAccountDedicatedIpWarmupAttributesCommand,
+  PutAccountDeliveryAttributesCommand,
   PutAccountDetailsCommand,
   PutAccountPricingAttributesCommand,
   PutAccountSendingAttributesCommand,
@@ -516,6 +539,7 @@ const commands = {
   UpdateCustomVerificationEmailTemplateCommand,
   UpdateEmailIdentityPolicyCommand,
   UpdateEmailTemplateCommand,
+  UpdateRecommendationCommand,
   UpdateReputationEntityCustomerManagedStatusCommand,
   UpdateReputationEntityPolicyCommand,
 };
@@ -691,6 +715,17 @@ export interface SESv2Service$ {
     | NotFoundError
     | SendingPausedError
     | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link CreateDnsSetupUrlCommand}
+   */
+  createDnsSetupUrl(
+    args: CreateDnsSetupUrlCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateDnsSetupUrlCommandOutput,
+    Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
   >;
 
   /**
@@ -1166,6 +1201,17 @@ export interface SESv2Service$ {
   >;
 
   /**
+   * @see {@link GetHealthCommand}
+   */
+  getHealth(
+    args: GetHealthCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetHealthCommandOutput,
+    Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link GetImportJobCommand}
    */
   getImportJob(
@@ -1196,6 +1242,17 @@ export interface SESv2Service$ {
   ): Effect.Effect<
     GetMultiRegionEndpointCommandOutput,
     Cause.TimeoutError | SdkError | BadRequestError | NotFoundError | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link GetRecommendationCommand}
+   */
+  getRecommendation(
+    args: GetRecommendationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetRecommendationCommandOutput,
+    Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
   >;
 
   /**
@@ -1473,6 +1530,17 @@ export interface SESv2Service$ {
   >;
 
   /**
+   * @see {@link ListRecommendationEventsCommand}
+   */
+  listRecommendationEvents(
+    args: ListRecommendationEventsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListRecommendationEventsCommandOutput,
+    Cause.TimeoutError | SdkError | BadRequestError | InternalServiceError | NotFoundError | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link ListRecommendationsCommand}
    */
   listRecommendations(
@@ -1602,6 +1670,17 @@ export interface SESv2Service$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     PutAccountDedicatedIpWarmupAttributesCommandOutput,
+    Cause.TimeoutError | SdkError | BadRequestError | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link PutAccountDeliveryAttributesCommand}
+   */
+  putAccountDeliveryAttributes(
+    args: PutAccountDeliveryAttributesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutAccountDeliveryAttributesCommandOutput,
     Cause.TimeoutError | SdkError | BadRequestError | TooManyRequestsError
   >;
 
@@ -2031,6 +2110,23 @@ export interface SESv2Service$ {
   ): Effect.Effect<
     UpdateEmailTemplateCommandOutput,
     Cause.TimeoutError | SdkError | BadRequestError | NotFoundError | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link UpdateRecommendationCommand}
+   */
+  updateRecommendation(
+    args: UpdateRecommendationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateRecommendationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
+    | InternalServiceError
+    | NotFoundError
+    | TooManyRequestsError
   >;
 
   /**

@@ -187,6 +187,9 @@ import {
   DeleteWorkloadIdentityCommand,
   type DeleteWorkloadIdentityCommandInput,
   type DeleteWorkloadIdentityCommandOutput,
+  GetAgentInsightStoreCommand,
+  type GetAgentInsightStoreCommandInput,
+  type GetAgentInsightStoreCommandOutput,
   GetAgentRuntimeCommand,
   type GetAgentRuntimeCommandInput,
   type GetAgentRuntimeCommandOutput,
@@ -292,6 +295,9 @@ import {
   GetWorkloadIdentityCommand,
   type GetWorkloadIdentityCommandInput,
   type GetWorkloadIdentityCommandOutput,
+  ListAgentInsightStoresCommand,
+  type ListAgentInsightStoresCommandInput,
+  type ListAgentInsightStoresCommandOutput,
   ListAgentRuntimeEndpointsCommand,
   type ListAgentRuntimeEndpointsCommandInput,
   type ListAgentRuntimeEndpointsCommandOutput,
@@ -454,6 +460,9 @@ import {
   PutResourcePolicyCommand,
   type PutResourcePolicyCommandInput,
   type PutResourcePolicyCommandOutput,
+  ResetTokenVaultKeyMaterialCommand,
+  type ResetTokenVaultKeyMaterialCommandInput,
+  type ResetTokenVaultKeyMaterialCommandOutput,
   RotatePaymentConnectorCredentialsCommand,
   type RotatePaymentConnectorCredentialsCommandInput,
   type RotatePaymentConnectorCredentialsCommandOutput,
@@ -475,6 +484,9 @@ import {
   UntagResourceCommand,
   type UntagResourceCommandInput,
   type UntagResourceCommandOutput,
+  UpdateAgentInsightStoreCommand,
+  type UpdateAgentInsightStoreCommandInput,
+  type UpdateAgentInsightStoreCommandOutput,
   UpdateAgentRuntimeCommand,
   type UpdateAgentRuntimeCommandInput,
   type UpdateAgentRuntimeCommandOutput,
@@ -650,6 +662,7 @@ const commands = {
   DeleteRegistryRecordCommand,
   DeleteResourcePolicyCommand,
   DeleteWorkloadIdentityCommand,
+  GetAgentInsightStoreCommand,
   GetAgentRuntimeCommand,
   GetAgentRuntimeEndpointCommand,
   GetApiKeyCredentialProviderCommand,
@@ -685,6 +698,7 @@ const commands = {
   GetResourcePolicyCommand,
   GetTokenVaultCommand,
   GetWorkloadIdentityCommand,
+  ListAgentInsightStoresCommand,
   ListAgentRuntimeEndpointsCommand,
   ListAgentRuntimeVersionsCommand,
   ListAgentRuntimeVersionsByCapacityProviderCommand,
@@ -726,6 +740,7 @@ const commands = {
   ListTagsForResourceCommand,
   ListWorkloadIdentitiesCommand,
   PutResourcePolicyCommand,
+  ResetTokenVaultKeyMaterialCommand,
   RotatePaymentConnectorCredentialsCommand,
   SetTokenVaultCMKCommand,
   StartPolicyGenerationCommand,
@@ -733,6 +748,7 @@ const commands = {
   SynchronizeGatewayTargetsCommand,
   TagResourceCommand,
   UntagResourceCommand,
+  UpdateAgentInsightStoreCommand,
   UpdateAgentRuntimeCommand,
   UpdateAgentRuntimeEndpointCommand,
   UpdateApiKeyCredentialProviderCommand,
@@ -1339,6 +1355,7 @@ export interface BedrockAgentCoreControlService$ {
     | AccessDeniedError
     | ConflictError
     | InternalServerError
+    | ResourceNotFoundError
     | ServiceQuotaExceededError
     | ThrottlingError
     | ValidationError
@@ -1392,6 +1409,7 @@ export interface BedrockAgentCoreControlService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | ConflictError
     | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError
@@ -1936,6 +1954,23 @@ export interface BedrockAgentCoreControlService$ {
     | ResourceNotFoundError
     | ThrottlingError
     | UnauthorizedError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetAgentInsightStoreCommand}
+   */
+  getAgentInsightStore(
+    args: GetAgentInsightStoreCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetAgentInsightStoreCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
     | ValidationError
   >;
 
@@ -2543,6 +2578,17 @@ export interface BedrockAgentCoreControlService$ {
     | ThrottlingError
     | UnauthorizedError
     | ValidationError
+  >;
+
+  /**
+   * @see {@link ListAgentInsightStoresCommand}
+   */
+  listAgentInsightStores(
+    args: ListAgentInsightStoresCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListAgentInsightStoresCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
   >;
 
   /**
@@ -3585,6 +3631,25 @@ export interface BedrockAgentCoreControlService$ {
   >;
 
   /**
+   * @see {@link ResetTokenVaultKeyMaterialCommand}
+   */
+  resetTokenVaultKeyMaterial(
+    args: ResetTokenVaultKeyMaterialCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ResetTokenVaultKeyMaterialCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | UnauthorizedError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link RotatePaymentConnectorCredentialsCommand}
    */
   rotatePaymentConnectorCredentials(
@@ -3614,6 +3679,7 @@ export interface BedrockAgentCoreControlService$ {
     | SdkError
     | AccessDeniedError
     | ConcurrentModificationError
+    | ConflictError
     | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError
@@ -3708,6 +3774,25 @@ export interface BedrockAgentCoreControlService$ {
     | AccessDeniedError
     | InternalServerError
     | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateAgentInsightStoreCommand}
+   */
+  updateAgentInsightStore(
+    args: UpdateAgentInsightStoreCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateAgentInsightStoreCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ServiceQuotaExceededError
     | ThrottlingError
     | ValidationError
   >;
@@ -4150,6 +4235,7 @@ export interface BedrockAgentCoreControlService$ {
     | ConflictError
     | InternalServerError
     | ResourceNotFoundError
+    | ServiceQuotaExceededError
     | ThrottlingError
     | ValidationError
   >;
@@ -4220,6 +4306,7 @@ export interface BedrockAgentCoreControlService$ {
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
+    | ConflictError
     | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError

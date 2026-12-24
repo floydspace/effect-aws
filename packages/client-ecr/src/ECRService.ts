@@ -68,6 +68,9 @@ import {
   DescribeRegistryCommand,
   type DescribeRegistryCommandInput,
   type DescribeRegistryCommandOutput,
+  DescribeReplicationBackfillResultsCommand,
+  type DescribeReplicationBackfillResultsCommandInput,
+  type DescribeReplicationBackfillResultsCommandOutput,
   DescribeRepositoriesCommand,
   type DescribeRepositoriesCommandInput,
   type DescribeRepositoriesCommandOutput,
@@ -115,6 +118,9 @@ import {
   ListPullTimeUpdateExclusionsCommand,
   type ListPullTimeUpdateExclusionsCommandInput,
   type ListPullTimeUpdateExclusionsCommandOutput,
+  ListReplicationBackfillsCommand,
+  type ListReplicationBackfillsCommandInput,
+  type ListReplicationBackfillsCommandOutput,
   ListTagsForResourceCommand,
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
@@ -164,6 +170,12 @@ import {
   StartLifecyclePolicyPreviewCommand,
   type StartLifecyclePolicyPreviewCommandInput,
   type StartLifecyclePolicyPreviewCommandOutput,
+  StartReplicationBackfillCommand,
+  type StartReplicationBackfillCommandInput,
+  type StartReplicationBackfillCommandOutput,
+  StopReplicationBackfillCommand,
+  type StopReplicationBackfillCommandInput,
+  type StopReplicationBackfillCommandOutput,
   TagResourceCommand,
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -271,6 +283,7 @@ const commands = {
   DescribeImagesCommand,
   DescribePullThroughCacheRulesCommand,
   DescribeRegistryCommand,
+  DescribeReplicationBackfillResultsCommand,
   DescribeRepositoriesCommand,
   DescribeRepositoryCreationTemplatesCommand,
   GetAccountSettingCommand,
@@ -286,6 +299,7 @@ const commands = {
   ListImageReferrersCommand,
   ListImagesCommand,
   ListPullTimeUpdateExclusionsCommand,
+  ListReplicationBackfillsCommand,
   ListTagsForResourceCommand,
   PutAccountSettingCommand,
   PutImageCommand,
@@ -300,6 +314,8 @@ const commands = {
   SetRepositoryPolicyCommand,
   StartImageScanCommand,
   StartLifecyclePolicyPreviewCommand,
+  StartReplicationBackfillCommand,
+  StopReplicationBackfillCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateImageStorageClassCommand,
@@ -695,6 +711,17 @@ export interface ECRService$ {
   >;
 
   /**
+   * @see {@link DescribeReplicationBackfillResultsCommand}
+   */
+  describeReplicationBackfillResults(
+    args: DescribeReplicationBackfillResultsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DescribeReplicationBackfillResultsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
+  >;
+
+  /**
    * @see {@link DescribeRepositoriesCommand}
    */
   describeRepositories(
@@ -933,6 +960,17 @@ export interface ECRService$ {
   >;
 
   /**
+   * @see {@link ListReplicationBackfillsCommand}
+   */
+  listReplicationBackfills(
+    args: ListReplicationBackfillsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListReplicationBackfillsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
+  >;
+
+  /**
    * @see {@link ListTagsForResourceCommand}
    */
   listTagsForResource(
@@ -1122,6 +1160,28 @@ export interface ECRService$ {
     | RepositoryNotFoundError
     | ServerError
     | ValidationError
+  >;
+
+  /**
+   * @see {@link StartReplicationBackfillCommand}
+   */
+  startReplicationBackfill(
+    args: StartReplicationBackfillCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartReplicationBackfillCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidParameterError | LimitExceededError | ServerError | ValidationError
+  >;
+
+  /**
+   * @see {@link StopReplicationBackfillCommand}
+   */
+  stopReplicationBackfill(
+    args: StopReplicationBackfillCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StopReplicationBackfillCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidParameterError | ServerError | ValidationError
   >;
 
   /**

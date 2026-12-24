@@ -24,6 +24,7 @@ import type {
   NameConflictException,
   NoSuchEntityException,
   OpenIdIdpCommunicationErrorException,
+  OrganizationLevelResourcesExistException,
   OrganizationNotFoundException,
   OrganizationNotInAllFeaturesModeException,
   PasswordPolicyViolationException,
@@ -66,6 +67,7 @@ export const AllServiceErrors = [
   "NameConflictException",
   "NoSuchEntityException",
   "OpenIdIdpCommunicationErrorException",
+  "OrganizationLevelResourcesExistException",
   "OrganizationNotFoundException",
   "OrganizationNotInAllFeaturesModeException",
   "PasswordPolicyViolationException",
@@ -108,6 +110,7 @@ export type MalformedPolicyDocumentError = TaggedException<MalformedPolicyDocume
 export type NameConflictError = TaggedException<NameConflictException>;
 export type NoSuchEntityError = TaggedException<NoSuchEntityException>;
 export type OpenIdIdpCommunicationError = TaggedException<OpenIdIdpCommunicationErrorException>;
+export type OrganizationLevelResourcesExistError = TaggedException<OrganizationLevelResourcesExistException>;
 export type OrganizationNotFoundError = TaggedException<OrganizationNotFoundException>;
 export type OrganizationNotInAllFeaturesModeError = TaggedException<OrganizationNotInAllFeaturesModeException>;
 export type PasswordPolicyViolationError = TaggedException<PasswordPolicyViolationException>;

@@ -193,6 +193,9 @@ import {
   RemoveAccountFromOrganizationCommand,
   type RemoveAccountFromOrganizationCommandInput,
   type RemoveAccountFromOrganizationCommandOutput,
+  ResendOneTimePasscodeCommand,
+  type ResendOneTimePasscodeCommandInput,
+  type ResendOneTimePasscodeCommandOutput,
   TagResourceCommand,
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -335,6 +338,7 @@ const commands = {
   PutResourcePolicyCommand,
   RegisterDelegatedAdministratorCommand,
   RemoveAccountFromOrganizationCommand,
+  ResendOneTimePasscodeCommand,
   TagResourceCommand,
   TerminateResponsibilityTransferCommand,
   UntagResourceCommand,
@@ -1790,6 +1794,26 @@ export interface OrganizationsService$ {
     | MasterCannotLeaveOrganizationError
     | ServiceError
     | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ResendOneTimePasscodeCommand}
+   */
+  resendOneTimePasscode(
+    args: ResendOneTimePasscodeCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ResendOneTimePasscodeCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConcurrentModificationError
+    | ConstraintViolationError
+    | HandshakeNotFoundError
+    | InvalidInputError
+    | ServiceError
+    | TooManyRequestsError
+    | UnsupportedAPIEndpointError
   >;
 
   /**

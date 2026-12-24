@@ -77,6 +77,15 @@ import {
   CreateVirtualMFADeviceCommand,
   type CreateVirtualMFADeviceCommandInput,
   type CreateVirtualMFADeviceCommandOutput,
+  CreateWorkloadIdentityProviderCommand,
+  type CreateWorkloadIdentityProviderCommandInput,
+  type CreateWorkloadIdentityProviderCommandOutput,
+  CreateWorkloadIdentityProviderOutboundSignerCommand,
+  type CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+  type CreateWorkloadIdentityProviderOutboundSignerCommandOutput,
+  CreateWorkloadIdentityTemplateCommand,
+  type CreateWorkloadIdentityTemplateCommandInput,
+  type CreateWorkloadIdentityTemplateCommandOutput,
   DeactivateMFADeviceCommand,
   type DeactivateMFADeviceCommandInput,
   type DeactivateMFADeviceCommandOutput,
@@ -149,6 +158,21 @@ import {
   DeleteVirtualMFADeviceCommand,
   type DeleteVirtualMFADeviceCommandInput,
   type DeleteVirtualMFADeviceCommandOutput,
+  DeleteWorkloadIdentityProviderCommand,
+  type DeleteWorkloadIdentityProviderCommandInput,
+  type DeleteWorkloadIdentityProviderCommandOutput,
+  DeleteWorkloadIdentityProviderOutboundSignerCommand,
+  type DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+  type DeleteWorkloadIdentityProviderOutboundSignerCommandOutput,
+  DeleteWorkloadIdentityProviderResourcePolicyCommand,
+  type DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+  type DeleteWorkloadIdentityProviderResourcePolicyCommandOutput,
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommand,
+  type DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  type DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+  DeleteWorkloadIdentityTemplateCommand,
+  type DeleteWorkloadIdentityTemplateCommandInput,
+  type DeleteWorkloadIdentityTemplateCommandOutput,
   DetachGroupPolicyCommand,
   type DetachGroupPolicyCommandInput,
   type DetachGroupPolicyCommandOutput,
@@ -158,6 +182,9 @@ import {
   DetachUserPolicyCommand,
   type DetachUserPolicyCommandInput,
   type DetachUserPolicyCommandOutput,
+  DisableOrganizationLevelResourcesCommand,
+  type DisableOrganizationLevelResourcesCommandInput,
+  type DisableOrganizationLevelResourcesCommandOutput,
   DisableOrganizationsRootCredentialsManagementCommand,
   type DisableOrganizationsRootCredentialsManagementCommandInput,
   type DisableOrganizationsRootCredentialsManagementCommandOutput,
@@ -167,9 +194,15 @@ import {
   DisableOutboundWebIdentityFederationCommand,
   type DisableOutboundWebIdentityFederationCommandInput,
   type DisableOutboundWebIdentityFederationCommandOutput,
+  DisableWorkloadIdentityProviderOutboundSignerCommand,
+  type DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+  type DisableWorkloadIdentityProviderOutboundSignerCommandOutput,
   EnableMFADeviceCommand,
   type EnableMFADeviceCommandInput,
   type EnableMFADeviceCommandOutput,
+  EnableOrganizationLevelResourcesCommand,
+  type EnableOrganizationLevelResourcesCommandInput,
+  type EnableOrganizationLevelResourcesCommandOutput,
   EnableOrganizationsRootCredentialsManagementCommand,
   type EnableOrganizationsRootCredentialsManagementCommandInput,
   type EnableOrganizationsRootCredentialsManagementCommandOutput,
@@ -179,6 +212,9 @@ import {
   EnableOutboundWebIdentityFederationCommand,
   type EnableOutboundWebIdentityFederationCommandInput,
   type EnableOutboundWebIdentityFederationCommandOutput,
+  EnableWorkloadIdentityProviderOutboundSignerCommand,
+  type EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+  type EnableWorkloadIdentityProviderOutboundSignerCommandOutput,
   GenerateCredentialReportCommand,
   type GenerateCredentialReportCommandInput,
   type GenerateCredentialReportCommandOutput,
@@ -281,6 +317,21 @@ import {
   GetUserPolicyCommand,
   type GetUserPolicyCommandInput,
   type GetUserPolicyCommandOutput,
+  GetWorkloadIdentityProviderCommand,
+  type GetWorkloadIdentityProviderCommandInput,
+  type GetWorkloadIdentityProviderCommandOutput,
+  GetWorkloadIdentityProviderDeletionStatusCommand,
+  type GetWorkloadIdentityProviderDeletionStatusCommandInput,
+  type GetWorkloadIdentityProviderDeletionStatusCommandOutput,
+  GetWorkloadIdentityProviderResourcePolicyCommand,
+  type GetWorkloadIdentityProviderResourcePolicyCommandInput,
+  type GetWorkloadIdentityProviderResourcePolicyCommandOutput,
+  GetWorkloadIdentityTemplateAttestationPolicyCommand,
+  type GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  type GetWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+  GetWorkloadIdentityTemplateCommand,
+  type GetWorkloadIdentityTemplateCommandInput,
+  type GetWorkloadIdentityTemplateCommandOutput,
   type IAMClient,
   type IAMClientConfig,
   ListAccessKeysCommand,
@@ -391,6 +442,21 @@ import {
   ListVirtualMFADevicesCommand,
   type ListVirtualMFADevicesCommandInput,
   type ListVirtualMFADevicesCommandOutput,
+  ListWorkloadIdentityProviderOutboundSignersCommand,
+  type ListWorkloadIdentityProviderOutboundSignersCommandInput,
+  type ListWorkloadIdentityProviderOutboundSignersCommandOutput,
+  ListWorkloadIdentityProvidersCommand,
+  type ListWorkloadIdentityProvidersCommandInput,
+  type ListWorkloadIdentityProvidersCommandOutput,
+  ListWorkloadIdentityProviderTagsCommand,
+  type ListWorkloadIdentityProviderTagsCommandInput,
+  type ListWorkloadIdentityProviderTagsCommandOutput,
+  ListWorkloadIdentityTemplatesCommand,
+  type ListWorkloadIdentityTemplatesCommandInput,
+  type ListWorkloadIdentityTemplatesCommandOutput,
+  ListWorkloadIdentityTemplateTagsCommand,
+  type ListWorkloadIdentityTemplateTagsCommandInput,
+  type ListWorkloadIdentityTemplateTagsCommandOutput,
   paginateGetAccountAuthorizationDetails,
   paginateGetGroup,
   paginateListAccessKeys,
@@ -423,6 +489,11 @@ import {
   paginateListUsers,
   paginateListUserTags,
   paginateListVirtualMFADevices,
+  paginateListWorkloadIdentityProviderOutboundSigners,
+  paginateListWorkloadIdentityProviders,
+  paginateListWorkloadIdentityProviderTags,
+  paginateListWorkloadIdentityTemplates,
+  paginateListWorkloadIdentityTemplateTags,
   paginateSimulateCustomPolicy,
   paginateSimulatePrincipalPolicy,
   PutAccountPropertiesCommand,
@@ -443,6 +514,12 @@ import {
   PutUserPolicyCommand,
   type PutUserPolicyCommandInput,
   type PutUserPolicyCommandOutput,
+  PutWorkloadIdentityProviderResourcePolicyCommand,
+  type PutWorkloadIdentityProviderResourcePolicyCommandInput,
+  type PutWorkloadIdentityProviderResourcePolicyCommandOutput,
+  PutWorkloadIdentityTemplateAttestationPolicyCommand,
+  type PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  type PutWorkloadIdentityTemplateAttestationPolicyCommandOutput,
   RejectDelegationRequestCommand,
   type RejectDelegationRequestCommandInput,
   type RejectDelegationRequestCommandOutput,
@@ -500,6 +577,12 @@ import {
   TagUserCommand,
   type TagUserCommandInput,
   type TagUserCommandOutput,
+  TagWorkloadIdentityProviderCommand,
+  type TagWorkloadIdentityProviderCommandInput,
+  type TagWorkloadIdentityProviderCommandOutput,
+  TagWorkloadIdentityTemplateCommand,
+  type TagWorkloadIdentityTemplateCommandInput,
+  type TagWorkloadIdentityTemplateCommandOutput,
   UntagInstanceProfileCommand,
   type UntagInstanceProfileCommandInput,
   type UntagInstanceProfileCommandOutput,
@@ -524,6 +607,12 @@ import {
   UntagUserCommand,
   type UntagUserCommandInput,
   type UntagUserCommandOutput,
+  UntagWorkloadIdentityProviderCommand,
+  type UntagWorkloadIdentityProviderCommandInput,
+  type UntagWorkloadIdentityProviderCommandOutput,
+  UntagWorkloadIdentityTemplateCommand,
+  type UntagWorkloadIdentityTemplateCommandInput,
+  type UntagWorkloadIdentityTemplateCommandOutput,
   UpdateAccessKeyCommand,
   type UpdateAccessKeyCommandInput,
   type UpdateAccessKeyCommandOutput,
@@ -542,6 +631,9 @@ import {
   UpdateLoginProfileCommand,
   type UpdateLoginProfileCommandInput,
   type UpdateLoginProfileCommandOutput,
+  UpdateOpenIDConnectProviderCommand,
+  type UpdateOpenIDConnectProviderCommandInput,
+  type UpdateOpenIDConnectProviderCommandOutput,
   UpdateOpenIDConnectProviderThumbprintCommand,
   type UpdateOpenIDConnectProviderThumbprintCommandInput,
   type UpdateOpenIDConnectProviderThumbprintCommandOutput,
@@ -569,6 +661,9 @@ import {
   UpdateUserCommand,
   type UpdateUserCommandInput,
   type UpdateUserCommandOutput,
+  UpdateWorkloadIdentityProviderOutboundSignerCommand,
+  type UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+  type UpdateWorkloadIdentityProviderOutboundSignerCommandOutput,
   UploadServerCertificateCommand,
   type UploadServerCertificateCommandInput,
   type UploadServerCertificateCommandOutput,
@@ -613,6 +708,7 @@ import type {
   NameConflictError,
   NoSuchEntityError,
   OpenIdIdpCommunicationError,
+  OrganizationLevelResourcesExistError,
   OrganizationNotFoundError,
   OrganizationNotInAllFeaturesModeError,
   PasswordPolicyViolationError,
@@ -658,6 +754,9 @@ const commands = {
   CreateServiceSpecificCredentialCommand,
   CreateUserCommand,
   CreateVirtualMFADeviceCommand,
+  CreateWorkloadIdentityProviderCommand,
+  CreateWorkloadIdentityProviderOutboundSignerCommand,
+  CreateWorkloadIdentityTemplateCommand,
   DeactivateMFADeviceCommand,
   DeleteAccessKeyCommand,
   DeleteAccountAliasCommand,
@@ -682,16 +781,25 @@ const commands = {
   DeleteUserPermissionsBoundaryCommand,
   DeleteUserPolicyCommand,
   DeleteVirtualMFADeviceCommand,
+  DeleteWorkloadIdentityProviderCommand,
+  DeleteWorkloadIdentityProviderOutboundSignerCommand,
+  DeleteWorkloadIdentityProviderResourcePolicyCommand,
+  DeleteWorkloadIdentityTemplateCommand,
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommand,
   DetachGroupPolicyCommand,
   DetachRolePolicyCommand,
   DetachUserPolicyCommand,
+  DisableOrganizationLevelResourcesCommand,
   DisableOrganizationsRootCredentialsManagementCommand,
   DisableOrganizationsRootSessionsCommand,
   DisableOutboundWebIdentityFederationCommand,
+  DisableWorkloadIdentityProviderOutboundSignerCommand,
   EnableMFADeviceCommand,
+  EnableOrganizationLevelResourcesCommand,
   EnableOrganizationsRootCredentialsManagementCommand,
   EnableOrganizationsRootSessionsCommand,
   EnableOutboundWebIdentityFederationCommand,
+  EnableWorkloadIdentityProviderOutboundSignerCommand,
   GenerateCredentialReportCommand,
   GenerateOrganizationsAccessReportCommand,
   GenerateServiceLastAccessedDetailsCommand,
@@ -726,6 +834,11 @@ const commands = {
   GetServiceLinkedRoleDeletionStatusCommand,
   GetUserCommand,
   GetUserPolicyCommand,
+  GetWorkloadIdentityProviderCommand,
+  GetWorkloadIdentityProviderDeletionStatusCommand,
+  GetWorkloadIdentityProviderResourcePolicyCommand,
+  GetWorkloadIdentityTemplateCommand,
+  GetWorkloadIdentityTemplateAttestationPolicyCommand,
   ListAccessKeysCommand,
   ListAccountAliasesCommand,
   ListAttachedGroupPoliciesCommand,
@@ -762,12 +875,19 @@ const commands = {
   ListUserTagsCommand,
   ListUsersCommand,
   ListVirtualMFADevicesCommand,
+  ListWorkloadIdentityProviderOutboundSignersCommand,
+  ListWorkloadIdentityProviderTagsCommand,
+  ListWorkloadIdentityProvidersCommand,
+  ListWorkloadIdentityTemplateTagsCommand,
+  ListWorkloadIdentityTemplatesCommand,
   PutAccountPropertiesCommand,
   PutGroupPolicyCommand,
   PutRolePermissionsBoundaryCommand,
   PutRolePolicyCommand,
   PutUserPermissionsBoundaryCommand,
   PutUserPolicyCommand,
+  PutWorkloadIdentityProviderResourcePolicyCommand,
+  PutWorkloadIdentityTemplateAttestationPolicyCommand,
   RejectDelegationRequestCommand,
   RemoveClientIDFromOpenIDConnectProviderCommand,
   RemoveRoleFromInstanceProfileCommand,
@@ -787,6 +907,8 @@ const commands = {
   TagSAMLProviderCommand,
   TagServerCertificateCommand,
   TagUserCommand,
+  TagWorkloadIdentityProviderCommand,
+  TagWorkloadIdentityTemplateCommand,
   UntagInstanceProfileCommand,
   UntagMFADeviceCommand,
   UntagOpenIDConnectProviderCommand,
@@ -795,12 +917,15 @@ const commands = {
   UntagSAMLProviderCommand,
   UntagServerCertificateCommand,
   UntagUserCommand,
+  UntagWorkloadIdentityProviderCommand,
+  UntagWorkloadIdentityTemplateCommand,
   UpdateAccessKeyCommand,
   UpdateAccountPasswordPolicyCommand,
   UpdateAssumeRolePolicyCommand,
   UpdateDelegationRequestCommand,
   UpdateGroupCommand,
   UpdateLoginProfileCommand,
+  UpdateOpenIDConnectProviderCommand,
   UpdateOpenIDConnectProviderThumbprintCommand,
   UpdateRoleCommand,
   UpdateRoleDescriptionCommand,
@@ -810,6 +935,7 @@ const commands = {
   UpdateServiceSpecificCredentialCommand,
   UpdateSigningCertificateCommand,
   UpdateUserCommand,
+  UpdateWorkloadIdentityProviderOutboundSignerCommand,
   UploadSSHPublicKeyCommand,
   UploadServerCertificateCommand,
   UploadSigningCertificateCommand,
@@ -848,6 +974,11 @@ const paginators = {
   paginateListUserTags,
   paginateListUsers,
   paginateListVirtualMFADevices,
+  paginateListWorkloadIdentityProviderOutboundSigners,
+  paginateListWorkloadIdentityProviderTags,
+  paginateListWorkloadIdentityProviders,
+  paginateListWorkloadIdentityTemplateTags,
+  paginateListWorkloadIdentityTemplates,
   paginateSimulateCustomPolicy,
   paginateSimulatePrincipalPolicy,
 };
@@ -1261,6 +1392,59 @@ export interface IAMService$ {
   >;
 
   /**
+   * @see {@link CreateWorkloadIdentityProviderCommand}
+   */
+  createWorkloadIdentityProvider(
+    args: CreateWorkloadIdentityProviderCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateWorkloadIdentityProviderCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | EntityAlreadyExistsError
+    | InvalidInputError
+    | LimitExceededError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link CreateWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  createWorkloadIdentityProviderOutboundSigner(
+    args: CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateWorkloadIdentityProviderOutboundSignerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | EntityAlreadyExistsError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link CreateWorkloadIdentityTemplateCommand}
+   */
+  createWorkloadIdentityTemplate(
+    args: CreateWorkloadIdentityTemplateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateWorkloadIdentityTemplateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | EntityAlreadyExistsError
+    | InvalidInputError
+    | LimitExceededError
+    | MalformedPolicyDocumentError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
    * @see {@link DeactivateMFADeviceCommand}
    */
   deactivateMFADevice(
@@ -1372,7 +1556,12 @@ export interface IAMService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteOpenIDConnectProviderCommandOutput,
-    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
   >;
 
   /**
@@ -1462,7 +1651,13 @@ export interface IAMService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteSAMLProviderCommandOutput,
-    Cause.TimeoutError | SdkError | InvalidInputError | LimitExceededError | NoSuchEntityError | ServiceFailureError
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | LimitExceededError
+    | NoSuchEntityError
+    | ServiceFailureError
   >;
 
   /**
@@ -1582,6 +1777,87 @@ export interface IAMService$ {
   >;
 
   /**
+   * @see {@link DeleteWorkloadIdentityProviderCommand}
+   */
+  deleteWorkloadIdentityProvider(
+    args: DeleteWorkloadIdentityProviderCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteWorkloadIdentityProviderCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | DeleteConflictError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  deleteWorkloadIdentityProviderOutboundSigner(
+    args: DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteWorkloadIdentityProviderOutboundSignerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityProviderResourcePolicyCommand}
+   */
+  deleteWorkloadIdentityProviderResourcePolicy(
+    args: DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteWorkloadIdentityProviderResourcePolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityTemplateCommand}
+   */
+  deleteWorkloadIdentityTemplate(
+    args: DeleteWorkloadIdentityTemplateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteWorkloadIdentityTemplateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityTemplateAttestationPolicyCommand}
+   */
+  deleteWorkloadIdentityTemplateAttestationPolicy(
+    args: DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
    * @see {@link DetachGroupPolicyCommand}
    */
   detachGroupPolicy(
@@ -1618,6 +1894,24 @@ export interface IAMService$ {
   ): Effect.Effect<
     DetachUserPolicyCommandOutput,
     Cause.TimeoutError | SdkError | InvalidInputError | LimitExceededError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link DisableOrganizationLevelResourcesCommand}
+   */
+  disableOrganizationLevelResources(
+    args: DisableOrganizationLevelResourcesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisableOrganizationLevelResourcesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | CallerIsNotManagementAccountError
+    | OrganizationLevelResourcesExistError
+    | OrganizationNotFoundError
+    | OrganizationNotInAllFeaturesModeError
+    | ServiceAccessNotEnabledError
+    | ServiceFailureError
   >;
 
   /**
@@ -1664,6 +1958,22 @@ export interface IAMService$ {
   >;
 
   /**
+   * @see {@link DisableWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  disableWorkloadIdentityProviderOutboundSigner(
+    args: DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DisableWorkloadIdentityProviderOutboundSignerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
    * @see {@link EnableMFADeviceCommand}
    */
   enableMFADevice(
@@ -1679,6 +1989,23 @@ export interface IAMService$ {
     | InvalidAuthenticationCodeError
     | LimitExceededError
     | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link EnableOrganizationLevelResourcesCommand}
+   */
+  enableOrganizationLevelResources(
+    args: EnableOrganizationLevelResourcesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    EnableOrganizationLevelResourcesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | CallerIsNotManagementAccountError
+    | OrganizationNotFoundError
+    | OrganizationNotInAllFeaturesModeError
+    | ServiceAccessNotEnabledError
     | ServiceFailureError
   >;
 
@@ -1725,6 +2052,22 @@ export interface IAMService$ {
   ): Effect.Effect<
     EnableOutboundWebIdentityFederationCommandOutput,
     Cause.TimeoutError | SdkError | FeatureEnabledError
+  >;
+
+  /**
+   * @see {@link EnableWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  enableWorkloadIdentityProviderOutboundSigner(
+    args: EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    EnableWorkloadIdentityProviderOutboundSignerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
   >;
 
   /**
@@ -2114,6 +2457,61 @@ export interface IAMService$ {
   ): Effect.Effect<
     GetUserPolicyCommandOutput,
     Cause.TimeoutError | SdkError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link GetWorkloadIdentityProviderCommand}
+   */
+  getWorkloadIdentityProvider(
+    args: GetWorkloadIdentityProviderCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetWorkloadIdentityProviderCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link GetWorkloadIdentityProviderDeletionStatusCommand}
+   */
+  getWorkloadIdentityProviderDeletionStatus(
+    args: GetWorkloadIdentityProviderDeletionStatusCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetWorkloadIdentityProviderDeletionStatusCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link GetWorkloadIdentityProviderResourcePolicyCommand}
+   */
+  getWorkloadIdentityProviderResourcePolicy(
+    args: GetWorkloadIdentityProviderResourcePolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetWorkloadIdentityProviderResourcePolicyCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link GetWorkloadIdentityTemplateCommand}
+   */
+  getWorkloadIdentityTemplate(
+    args: GetWorkloadIdentityTemplateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetWorkloadIdentityTemplateCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link GetWorkloadIdentityTemplateAttestationPolicyCommand}
+   */
+  getWorkloadIdentityTemplateAttestationPolicy(
+    args: GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
   >;
 
   /**
@@ -2725,6 +3123,101 @@ export interface IAMService$ {
   ): Stream.Stream<ListVirtualMFADevicesCommandOutput, Cause.TimeoutError | SdkError>;
 
   /**
+   * @see {@link ListWorkloadIdentityProviderOutboundSignersCommand}
+   */
+  listWorkloadIdentityProviderOutboundSigners(
+    args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListWorkloadIdentityProviderOutboundSignersCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  listWorkloadIdentityProviderOutboundSignersStream(
+    args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListWorkloadIdentityProviderOutboundSignersCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link ListWorkloadIdentityProviderTagsCommand}
+   */
+  listWorkloadIdentityProviderTags(
+    args: ListWorkloadIdentityProviderTagsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListWorkloadIdentityProviderTagsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  listWorkloadIdentityProviderTagsStream(
+    args: ListWorkloadIdentityProviderTagsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListWorkloadIdentityProviderTagsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link ListWorkloadIdentityProvidersCommand}
+   */
+  listWorkloadIdentityProviders(
+    args: ListWorkloadIdentityProvidersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListWorkloadIdentityProvidersCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | ServiceFailureError
+  >;
+
+  listWorkloadIdentityProvidersStream(
+    args: ListWorkloadIdentityProvidersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListWorkloadIdentityProvidersCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link ListWorkloadIdentityTemplateTagsCommand}
+   */
+  listWorkloadIdentityTemplateTags(
+    args: ListWorkloadIdentityTemplateTagsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListWorkloadIdentityTemplateTagsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  listWorkloadIdentityTemplateTagsStream(
+    args: ListWorkloadIdentityTemplateTagsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListWorkloadIdentityTemplateTagsCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link ListWorkloadIdentityTemplatesCommand}
+   */
+  listWorkloadIdentityTemplates(
+    args: ListWorkloadIdentityTemplatesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListWorkloadIdentityTemplatesCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  listWorkloadIdentityTemplatesStream(
+    args: ListWorkloadIdentityTemplatesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListWorkloadIdentityTemplatesCommandOutput,
+    Cause.TimeoutError | SdkError | InvalidInputError | NoSuchEntityError | ServiceFailureError
+  >;
+
+  /**
    * @see {@link PutAccountPropertiesCommand}
    */
   putAccountProperties(
@@ -2811,6 +3304,42 @@ export interface IAMService$ {
     PutUserPolicyCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | LimitExceededError
+    | MalformedPolicyDocumentError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link PutWorkloadIdentityProviderResourcePolicyCommand}
+   */
+  putWorkloadIdentityProviderResourcePolicy(
+    args: PutWorkloadIdentityProviderResourcePolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutWorkloadIdentityProviderResourcePolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | LimitExceededError
+    | MalformedPolicyDocumentError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link PutWorkloadIdentityTemplateAttestationPolicyCommand}
+   */
+  putWorkloadIdentityTemplateAttestationPolicy(
+    args: PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
     | LimitExceededError
     | MalformedPolicyDocumentError
     | NoSuchEntityError
@@ -3117,6 +3646,40 @@ export interface IAMService$ {
   >;
 
   /**
+   * @see {@link TagWorkloadIdentityProviderCommand}
+   */
+  tagWorkloadIdentityProvider(
+    args: TagWorkloadIdentityProviderCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    TagWorkloadIdentityProviderCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | LimitExceededError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link TagWorkloadIdentityTemplateCommand}
+   */
+  tagWorkloadIdentityTemplate(
+    args: TagWorkloadIdentityTemplateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    TagWorkloadIdentityTemplateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | LimitExceededError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
    * @see {@link UntagInstanceProfileCommand}
    */
   untagInstanceProfile(
@@ -3235,6 +3798,38 @@ export interface IAMService$ {
   >;
 
   /**
+   * @see {@link UntagWorkloadIdentityProviderCommand}
+   */
+  untagWorkloadIdentityProvider(
+    args: UntagWorkloadIdentityProviderCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UntagWorkloadIdentityProviderCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link UntagWorkloadIdentityTemplateCommand}
+   */
+  untagWorkloadIdentityTemplate(
+    args: UntagWorkloadIdentityTemplateCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UntagWorkloadIdentityTemplateCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
    * @see {@link UpdateAccessKeyCommand}
    */
   updateAccessKey(
@@ -3321,9 +3916,26 @@ export interface IAMService$ {
     | Cause.TimeoutError
     | SdkError
     | EntityTemporarilyUnmodifiableError
+    | InvalidInputError
     | LimitExceededError
     | NoSuchEntityError
     | PasswordPolicyViolationError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link UpdateOpenIDConnectProviderCommand}
+   */
+  updateOpenIDConnectProvider(
+    args: UpdateOpenIDConnectProviderCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateOpenIDConnectProviderCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
+    | NoSuchEntityError
     | ServiceFailureError
   >;
 
@@ -3351,7 +3963,12 @@ export interface IAMService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     UpdateRoleCommandOutput,
-    Cause.TimeoutError | SdkError | NoSuchEntityError | ServiceFailureError | UnmodifiableEntityError
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidInputError
+    | NoSuchEntityError
+    | ServiceFailureError
+    | UnmodifiableEntityError
   >;
 
   /**
@@ -3444,6 +4061,23 @@ export interface IAMService$ {
     | ConcurrentModificationError
     | EntityAlreadyExistsError
     | EntityTemporarilyUnmodifiableError
+    | LimitExceededError
+    | NoSuchEntityError
+    | ServiceFailureError
+  >;
+
+  /**
+   * @see {@link UpdateWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  updateWorkloadIdentityProviderOutboundSigner(
+    args: UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateWorkloadIdentityProviderOutboundSignerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | ConcurrentModificationError
+    | InvalidInputError
     | LimitExceededError
     | NoSuchEntityError
     | ServiceFailureError

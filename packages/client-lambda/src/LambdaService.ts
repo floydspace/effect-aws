@@ -8,6 +8,9 @@ import {
   AddPermissionCommand,
   type AddPermissionCommandInput,
   type AddPermissionCommandOutput,
+  CancelDurableExecutionJobCommand,
+  type CancelDurableExecutionJobCommandInput,
+  type CancelDurableExecutionJobCommandOutput,
   CheckpointDurableExecutionCommand,
   type CheckpointDurableExecutionCommandInput,
   type CheckpointDurableExecutionCommandOutput,
@@ -29,6 +32,9 @@ import {
   CreateFunctionUrlConfigCommand,
   type CreateFunctionUrlConfigCommandInput,
   type CreateFunctionUrlConfigCommandOutput,
+  CreateLayerCommand,
+  type CreateLayerCommandInput,
+  type CreateLayerCommandOutput,
   DeleteAliasCommand,
   type DeleteAliasCommandInput,
   type DeleteAliasCommandOutput,
@@ -38,6 +44,9 @@ import {
   DeleteCodeSigningConfigCommand,
   type DeleteCodeSigningConfigCommandInput,
   type DeleteCodeSigningConfigCommandOutput,
+  DeleteDurableExecutionCommand,
+  type DeleteDurableExecutionCommandInput,
+  type DeleteDurableExecutionCommandOutput,
   DeleteEventSourceMappingCommand,
   type DeleteEventSourceMappingCommandInput,
   type DeleteEventSourceMappingCommandOutput,
@@ -56,6 +65,9 @@ import {
   DeleteFunctionUrlConfigCommand,
   type DeleteFunctionUrlConfigCommandInput,
   type DeleteFunctionUrlConfigCommandOutput,
+  DeleteLayerCommand,
+  type DeleteLayerCommandInput,
+  type DeleteLayerCommandOutput,
   DeleteLayerVersionCommand,
   type DeleteLayerVersionCommandInput,
   type DeleteLayerVersionCommandOutput,
@@ -83,6 +95,9 @@ import {
   GetDurableExecutionHistoryCommand,
   type GetDurableExecutionHistoryCommandInput,
   type GetDurableExecutionHistoryCommandOutput,
+  GetDurableExecutionJobCommand,
+  type GetDurableExecutionJobCommandInput,
+  type GetDurableExecutionJobCommandOutput,
   GetDurableExecutionStateCommand,
   type GetDurableExecutionStateCommandInput,
   type GetDurableExecutionStateCommandOutput,
@@ -113,6 +128,9 @@ import {
   GetFunctionUrlConfigCommand,
   type GetFunctionUrlConfigCommandInput,
   type GetFunctionUrlConfigCommandOutput,
+  GetLayerCommand,
+  type GetLayerCommandInput,
+  type GetLayerCommandOutput,
   GetLayerVersionByArnCommand,
   type GetLayerVersionByArnCommandInput,
   type GetLayerVersionByArnCommandOutput,
@@ -154,6 +172,9 @@ import {
   ListCodeSigningConfigsCommand,
   type ListCodeSigningConfigsCommandInput,
   type ListCodeSigningConfigsCommandOutput,
+  ListDurableExecutionJobsCommand,
+  type ListDurableExecutionJobsCommandInput,
+  type ListDurableExecutionJobsCommandOutput,
   ListDurableExecutionsByFunctionCommand,
   type ListDurableExecutionsByFunctionCommandInput,
   type ListDurableExecutionsByFunctionCommandOutput,
@@ -206,6 +227,9 @@ import {
   paginateListLayerVersions,
   paginateListProvisionedConcurrencyConfigs,
   paginateListVersionsByFunction,
+  PauseDurableExecutionCommand,
+  type PauseDurableExecutionCommandInput,
+  type PauseDurableExecutionCommandOutput,
   PublishLayerVersionCommand,
   type PublishLayerVersionCommandInput,
   type PublishLayerVersionCommandOutput,
@@ -242,6 +266,9 @@ import {
   RemovePermissionCommand,
   type RemovePermissionCommandInput,
   type RemovePermissionCommandOutput,
+  ResumeDurableExecutionCommand,
+  type ResumeDurableExecutionCommandInput,
+  type ResumeDurableExecutionCommandOutput,
   SendDurableExecutionCallbackFailureCommand,
   type SendDurableExecutionCallbackFailureCommandInput,
   type SendDurableExecutionCallbackFailureCommandOutput,
@@ -254,6 +281,9 @@ import {
   StopDurableExecutionCommand,
   type StopDurableExecutionCommandInput,
   type StopDurableExecutionCommandOutput,
+  StopDurableExecutionsByFunctionCommand,
+  type StopDurableExecutionsByFunctionCommandInput,
+  type StopDurableExecutionsByFunctionCommandOutput,
   TagResourceCommand,
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -284,6 +314,9 @@ import {
   UpdateFunctionUrlConfigCommand,
   type UpdateFunctionUrlConfigCommandInput,
   type UpdateFunctionUrlConfigCommandOutput,
+  UpdateLayerCommand,
+  type UpdateLayerCommandInput,
+  type UpdateLayerCommandOutput,
 } from "@aws-sdk/client-lambda";
 import * as Service from "@effect-aws/commons/Service";
 import type * as ServiceLogger from "@effect-aws/commons/ServiceLogger";
@@ -337,6 +370,8 @@ import type {
   ResourceInUseError,
   ResourceNotFoundError,
   ResourceNotReadyError,
+  RuntimeAliasDeletedError,
+  RuntimeVersionDeletedError,
   S3FilesMountConnectivityError,
   S3FilesMountFailureError,
   S3FilesMountTimeoutError,
@@ -359,6 +394,7 @@ import * as LambdaServiceConfig from "./LambdaServiceConfig.js";
 const commands = {
   AddLayerVersionPermissionCommand,
   AddPermissionCommand,
+  CancelDurableExecutionJobCommand,
   CheckpointDurableExecutionCommand,
   CreateAliasCommand,
   CreateCapacityProviderCommand,
@@ -366,15 +402,18 @@ const commands = {
   CreateEventSourceMappingCommand,
   CreateFunctionCommand,
   CreateFunctionUrlConfigCommand,
+  CreateLayerCommand,
   DeleteAliasCommand,
   DeleteCapacityProviderCommand,
   DeleteCodeSigningConfigCommand,
+  DeleteDurableExecutionCommand,
   DeleteEventSourceMappingCommand,
   DeleteFunctionCommand,
   DeleteFunctionCodeSigningConfigCommand,
   DeleteFunctionConcurrencyCommand,
   DeleteFunctionEventInvokeConfigCommand,
   DeleteFunctionUrlConfigCommand,
+  DeleteLayerCommand,
   DeleteLayerVersionCommand,
   DeleteProvisionedConcurrencyConfigCommand,
   DeleteResourcePolicyCommand,
@@ -384,6 +423,7 @@ const commands = {
   GetCodeSigningConfigCommand,
   GetDurableExecutionCommand,
   GetDurableExecutionHistoryCommand,
+  GetDurableExecutionJobCommand,
   GetDurableExecutionStateCommand,
   GetEventSourceMappingCommand,
   GetFunctionCommand,
@@ -394,6 +434,7 @@ const commands = {
   GetFunctionRecursionConfigCommand,
   GetFunctionScalingConfigCommand,
   GetFunctionUrlConfigCommand,
+  GetLayerCommand,
   GetLayerVersionCommand,
   GetLayerVersionByArnCommand,
   GetLayerVersionPolicyCommand,
@@ -407,6 +448,7 @@ const commands = {
   ListAliasesCommand,
   ListCapacityProvidersCommand,
   ListCodeSigningConfigsCommand,
+  ListDurableExecutionJobsCommand,
   ListDurableExecutionsByFunctionCommand,
   ListEventSourceMappingsCommand,
   ListFunctionEventInvokeConfigsCommand,
@@ -419,6 +461,7 @@ const commands = {
   ListProvisionedConcurrencyConfigsCommand,
   ListTagsCommand,
   ListVersionsByFunctionCommand,
+  PauseDurableExecutionCommand,
   PublishLayerVersionCommand,
   PublishVersionCommand,
   PutFunctionCodeSigningConfigCommand,
@@ -431,10 +474,12 @@ const commands = {
   PutRuntimeManagementConfigCommand,
   RemoveLayerVersionPermissionCommand,
   RemovePermissionCommand,
+  ResumeDurableExecutionCommand,
   SendDurableExecutionCallbackFailureCommand,
   SendDurableExecutionCallbackHeartbeatCommand,
   SendDurableExecutionCallbackSuccessCommand,
   StopDurableExecutionCommand,
+  StopDurableExecutionsByFunctionCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateAliasCommand,
@@ -445,6 +490,7 @@ const commands = {
   UpdateFunctionConfigurationCommand,
   UpdateFunctionEventInvokeConfigCommand,
   UpdateFunctionUrlConfigCommand,
+  UpdateLayerCommand,
 };
 
 const paginators = {
@@ -504,6 +550,23 @@ export interface LambdaService$ {
     | PolicyLengthExceededError
     | PreconditionFailedError
     | PublicPolicyError
+    | ResourceConflictError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link CancelDurableExecutionJobCommand}
+   */
+  cancelDurableExecutionJob(
+    args: CancelDurableExecutionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CancelDurableExecutionJobCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
     | ResourceConflictError
     | ResourceNotFoundError
     | ServiceError
@@ -632,6 +695,22 @@ export interface LambdaService$ {
   >;
 
   /**
+   * @see {@link CreateLayerCommand}
+   */
+  createLayer(
+    args: CreateLayerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateLayerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceConflictError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link DeleteAliasCommand}
    */
   deleteAlias(
@@ -679,6 +758,23 @@ export interface LambdaService$ {
     | ResourceConflictError
     | ResourceNotFoundError
     | ServiceError
+  >;
+
+  /**
+   * @see {@link DeleteDurableExecutionCommand}
+   */
+  deleteDurableExecution(
+    args: DeleteDurableExecutionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteDurableExecutionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceConflictError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
   >;
 
   /**
@@ -786,6 +882,23 @@ export interface LambdaService$ {
   >;
 
   /**
+   * @see {@link DeleteLayerCommand}
+   */
+  deleteLayer(
+    args: DeleteLayerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteLayerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceConflictError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link DeleteLayerVersionCommand}
    */
   deleteLayerVersion(
@@ -844,7 +957,7 @@ export interface LambdaService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetAccountSettingsCommandOutput,
-    Cause.TimeoutError | SdkError | ServiceError | TooManyRequestsError
+    Cause.TimeoutError | SdkError | InvalidParameterValueError | ServiceError | TooManyRequestsError
   >;
 
   /**
@@ -942,6 +1055,22 @@ export interface LambdaService$ {
     | KMSDisabledError
     | KMSInvalidStateError
     | KMSNotFoundError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link GetDurableExecutionJobCommand}
+   */
+  getDurableExecutionJob(
+    args: GetDurableExecutionJobCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetDurableExecutionJobCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
     | ResourceNotFoundError
     | ServiceError
     | TooManyRequestsError
@@ -1128,6 +1257,22 @@ export interface LambdaService$ {
   >;
 
   /**
+   * @see {@link GetLayerCommand}
+   */
+  getLayer(
+    args: GetLayerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetLayerCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link GetLayerVersionCommand}
    */
   getLayerVersion(
@@ -1280,6 +1425,8 @@ export interface LambdaService$ {
     | ResourceConflictError
     | ResourceNotFoundError
     | ResourceNotReadyError
+    | RuntimeAliasDeletedError
+    | RuntimeVersionDeletedError
     | S3FilesMountConnectivityError
     | S3FilesMountFailureError
     | S3FilesMountTimeoutError
@@ -1346,6 +1493,9 @@ export interface LambdaService$ {
     InvokeWithResponseStreamCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | CodeArtifactUserDeletedError
+    | CodeArtifactUserFailedError
+    | CodeArtifactUserPendingError
     | EC2AccessDeniedError
     | EC2ThrottledError
     | EC2UnexpectedError
@@ -1370,6 +1520,8 @@ export interface LambdaService$ {
     | ResourceConflictError
     | ResourceNotFoundError
     | ResourceNotReadyError
+    | RuntimeAliasDeletedError
+    | RuntimeVersionDeletedError
     | S3FilesMountConnectivityError
     | S3FilesMountFailureError
     | S3FilesMountTimeoutError
@@ -1450,6 +1602,22 @@ export interface LambdaService$ {
   ): Stream.Stream<
     ListCodeSigningConfigsCommandOutput,
     Cause.TimeoutError | SdkError | InvalidParameterValueError | ServiceError
+  >;
+
+  /**
+   * @see {@link ListDurableExecutionJobsCommand}
+   */
+  listDurableExecutionJobs(
+    args: ListDurableExecutionJobsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListDurableExecutionJobsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
   >;
 
   /**
@@ -1758,6 +1926,28 @@ export interface LambdaService$ {
   >;
 
   /**
+   * @see {@link PauseDurableExecutionCommand}
+   */
+  pauseDurableExecution(
+    args: PauseDurableExecutionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PauseDurableExecutionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | KMSAccessDeniedError
+    | KMSDisabledError
+    | KMSInvalidStateError
+    | KMSNotFoundError
+    | ResourceConflictError
+    | ResourceNotFoundError
+    | ServiceError
+    | ServiceQuotaExceededError
+    | TooManyRequestsError
+  >;
+
+  /**
    * @see {@link PublishLayerVersionCommand}
    */
   publishLayerVersion(
@@ -1946,6 +2136,7 @@ export interface LambdaService$ {
     | SdkError
     | InvalidParameterValueError
     | PreconditionFailedError
+    | ResourceConflictError
     | ResourceNotFoundError
     | ServiceError
     | TooManyRequestsError
@@ -1964,6 +2155,28 @@ export interface LambdaService$ {
     | InvalidParameterValueError
     | PreconditionFailedError
     | PublicPolicyError
+    | ResourceConflictError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link ResumeDurableExecutionCommand}
+   */
+  resumeDurableExecution(
+    args: ResumeDurableExecutionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ResumeDurableExecutionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | KMSAccessDeniedError
+    | KMSDisabledError
+    | KMSInvalidStateError
+    | KMSNotFoundError
+    | ResourceConflictError
     | ResourceNotFoundError
     | ServiceError
     | TooManyRequestsError
@@ -2043,6 +2256,23 @@ export interface LambdaService$ {
     | KMSDisabledError
     | KMSInvalidStateError
     | KMSNotFoundError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link StopDurableExecutionsByFunctionCommand}
+   */
+  stopDurableExecutionsByFunction(
+    args: StopDurableExecutionsByFunctionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StopDurableExecutionsByFunctionCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceConflictError
     | ResourceNotFoundError
     | ServiceError
     | TooManyRequestsError
@@ -2214,6 +2444,23 @@ export interface LambdaService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     UpdateFunctionUrlConfigCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceConflictError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  /**
+   * @see {@link UpdateLayerCommand}
+   */
+  updateLayer(
+    args: UpdateLayerCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateLayerCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | InvalidParameterValueError

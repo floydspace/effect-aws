@@ -28,6 +28,8 @@ import type {
   TokenAlreadyExistsException,
   TypeConfigurationNotFoundException,
   TypeNotFoundException,
+  TypePolicyNotFoundException,
+  ValidationException,
 } from "@aws-sdk/client-cloudformation";
 import type { TaggedException } from "@effect-aws/commons/Errors";
 
@@ -61,6 +63,8 @@ export const AllServiceErrors = [
   "TokenAlreadyExistsException",
   "TypeConfigurationNotFoundException",
   "TypeNotFoundException",
+  "TypePolicyNotFoundException",
+  "ValidationException",
 ] as const;
 
 export type AlreadyExistsError = TaggedException<AlreadyExistsException>;
@@ -92,4 +96,6 @@ export type StaleRequestError = TaggedException<StaleRequestException>;
 export type TokenAlreadyExistsError = TaggedException<TokenAlreadyExistsException>;
 export type TypeConfigurationNotFoundError = TaggedException<TypeConfigurationNotFoundException>;
 export type TypeNotFoundError = TaggedException<TypeNotFoundException>;
+export type TypePolicyNotFoundError = TaggedException<TypePolicyNotFoundException>;
+export type ValidationError = TaggedException<ValidationException>;
 export type SdkError = TaggedException<Error & { name: "SdkError" }>;

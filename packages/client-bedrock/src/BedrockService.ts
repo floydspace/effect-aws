@@ -2,6 +2,9 @@
  * @since 1.0.0
  */
 import {
+  ArchiveProjectCommand,
+  type ArchiveProjectCommandInput,
+  type ArchiveProjectCommandOutput,
   BatchDeleteAdvancedPromptOptimizationJobCommand,
   type BatchDeleteAdvancedPromptOptimizationJobCommandInput,
   type BatchDeleteAdvancedPromptOptimizationJobCommandOutput,
@@ -61,12 +64,18 @@ import {
   CreateModelInvocationJobCommand,
   type CreateModelInvocationJobCommandInput,
   type CreateModelInvocationJobCommandOutput,
+  CreateProjectCommand,
+  type CreateProjectCommandInput,
+  type CreateProjectCommandOutput,
   CreatePromptRouterCommand,
   type CreatePromptRouterCommandInput,
   type CreatePromptRouterCommandOutput,
   CreateProvisionedModelThroughputCommand,
   type CreateProvisionedModelThroughputCommandInput,
   type CreateProvisionedModelThroughputCommandOutput,
+  DeleteAccountDataRetentionStorageCommand,
+  type DeleteAccountDataRetentionStorageCommandInput,
+  type DeleteAccountDataRetentionStorageCommandOutput,
   DeleteAutomatedReasoningPolicyBuildWorkflowCommand,
   type DeleteAutomatedReasoningPolicyBuildWorkflowCommandInput,
   type DeleteAutomatedReasoningPolicyBuildWorkflowCommandOutput,
@@ -103,6 +112,12 @@ import {
   DeleteModelInvocationLoggingConfigurationCommand,
   type DeleteModelInvocationLoggingConfigurationCommandInput,
   type DeleteModelInvocationLoggingConfigurationCommandOutput,
+  DeleteOrganizationDataRetentionStorageCommand,
+  type DeleteOrganizationDataRetentionStorageCommandInput,
+  type DeleteOrganizationDataRetentionStorageCommandOutput,
+  DeleteProjectDataRetentionStorageCommand,
+  type DeleteProjectDataRetentionStorageCommandInput,
+  type DeleteProjectDataRetentionStorageCommandOutput,
   DeletePromptRouterCommand,
   type DeletePromptRouterCommandInput,
   type DeletePromptRouterCommandOutput,
@@ -121,6 +136,9 @@ import {
   GetAccountDataRetentionCommand,
   type GetAccountDataRetentionCommandInput,
   type GetAccountDataRetentionCommandOutput,
+  GetAccountDataRetentionStorageCommand,
+  type GetAccountDataRetentionStorageCommandInput,
+  type GetAccountDataRetentionStorageCommandOutput,
   GetAdvancedPromptOptimizationJobCommand,
   type GetAdvancedPromptOptimizationJobCommandInput,
   type GetAdvancedPromptOptimizationJobCommandOutput,
@@ -187,6 +205,15 @@ import {
   GetModelInvocationLoggingConfigurationCommand,
   type GetModelInvocationLoggingConfigurationCommandInput,
   type GetModelInvocationLoggingConfigurationCommandOutput,
+  GetOrganizationDataRetentionStorageCommand,
+  type GetOrganizationDataRetentionStorageCommandInput,
+  type GetOrganizationDataRetentionStorageCommandOutput,
+  GetProjectCommand,
+  type GetProjectCommandInput,
+  type GetProjectCommandOutput,
+  GetProjectDataRetentionStorageCommand,
+  type GetProjectDataRetentionStorageCommandInput,
+  type GetProjectDataRetentionStorageCommandOutput,
   GetPromptRouterCommand,
   type GetPromptRouterCommandInput,
   type GetPromptRouterCommandOutput,
@@ -196,6 +223,18 @@ import {
   GetResourcePolicyCommand,
   type GetResourcePolicyCommandInput,
   type GetResourcePolicyCommandOutput,
+  GetTrustedAccessProgramAccountEnrollmentCommand,
+  type GetTrustedAccessProgramAccountEnrollmentCommandInput,
+  type GetTrustedAccessProgramAccountEnrollmentCommandOutput,
+  GetTrustedAccessProgramCommand,
+  type GetTrustedAccessProgramCommandInput,
+  type GetTrustedAccessProgramCommandOutput,
+  GetTrustedAccessProgramOrganizationEnrollmentCommand,
+  type GetTrustedAccessProgramOrganizationEnrollmentCommandInput,
+  type GetTrustedAccessProgramOrganizationEnrollmentCommandOutput,
+  GetTrustedAccessProgramProjectEnrollmentCommand,
+  type GetTrustedAccessProgramProjectEnrollmentCommandInput,
+  type GetTrustedAccessProgramProjectEnrollmentCommandOutput,
   GetUseCaseForModelAccessCommand,
   type GetUseCaseForModelAccessCommandInput,
   type GetUseCaseForModelAccessCommandOutput,
@@ -256,6 +295,9 @@ import {
   ListModelInvocationJobsCommand,
   type ListModelInvocationJobsCommandInput,
   type ListModelInvocationJobsCommandOutput,
+  ListProjectsCommand,
+  type ListProjectsCommandInput,
+  type ListProjectsCommandOutput,
   ListPromptRoutersCommand,
   type ListPromptRoutersCommandInput,
   type ListPromptRoutersCommandOutput,
@@ -265,6 +307,9 @@ import {
   ListTagsForResourceCommand,
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
+  ListTrustedAccessProgramsCommand,
+  type ListTrustedAccessProgramsCommandInput,
+  type ListTrustedAccessProgramsCommandOutput,
   paginateListAdvancedPromptOptimizationJobs,
   paginateListAutomatedReasoningPolicies,
   paginateListAutomatedReasoningPolicyBuildWorkflows,
@@ -287,15 +332,33 @@ import {
   PutAccountDataRetentionCommand,
   type PutAccountDataRetentionCommandInput,
   type PutAccountDataRetentionCommandOutput,
+  PutAccountDataRetentionStorageCommand,
+  type PutAccountDataRetentionStorageCommandInput,
+  type PutAccountDataRetentionStorageCommandOutput,
   PutEnforcedGuardrailConfigurationCommand,
   type PutEnforcedGuardrailConfigurationCommandInput,
   type PutEnforcedGuardrailConfigurationCommandOutput,
   PutModelInvocationLoggingConfigurationCommand,
   type PutModelInvocationLoggingConfigurationCommandInput,
   type PutModelInvocationLoggingConfigurationCommandOutput,
+  PutOrganizationDataRetentionStorageCommand,
+  type PutOrganizationDataRetentionStorageCommandInput,
+  type PutOrganizationDataRetentionStorageCommandOutput,
+  PutProjectDataRetentionStorageCommand,
+  type PutProjectDataRetentionStorageCommandInput,
+  type PutProjectDataRetentionStorageCommandOutput,
   PutResourcePolicyCommand,
   type PutResourcePolicyCommandInput,
   type PutResourcePolicyCommandOutput,
+  PutTrustedAccessProgramAccountEnrollmentCommand,
+  type PutTrustedAccessProgramAccountEnrollmentCommandInput,
+  type PutTrustedAccessProgramAccountEnrollmentCommandOutput,
+  PutTrustedAccessProgramOrganizationEnrollmentCommand,
+  type PutTrustedAccessProgramOrganizationEnrollmentCommandInput,
+  type PutTrustedAccessProgramOrganizationEnrollmentCommandOutput,
+  PutTrustedAccessProgramProjectEnrollmentCommand,
+  type PutTrustedAccessProgramProjectEnrollmentCommandInput,
+  type PutTrustedAccessProgramProjectEnrollmentCommandOutput,
   PutUseCaseForModelAccessCommand,
   type PutUseCaseForModelAccessCommandInput,
   type PutUseCaseForModelAccessCommandOutput,
@@ -308,6 +371,15 @@ import {
   StartAutomatedReasoningPolicyTestWorkflowCommand,
   type StartAutomatedReasoningPolicyTestWorkflowCommandInput,
   type StartAutomatedReasoningPolicyTestWorkflowCommandOutput,
+  StartTrustedAccessProgramAccountApplicationCommand,
+  type StartTrustedAccessProgramAccountApplicationCommandInput,
+  type StartTrustedAccessProgramAccountApplicationCommandOutput,
+  StartTrustedAccessProgramOrganizationApplicationCommand,
+  type StartTrustedAccessProgramOrganizationApplicationCommandInput,
+  type StartTrustedAccessProgramOrganizationApplicationCommandOutput,
+  StartTrustedAccessProgramProjectApplicationCommand,
+  type StartTrustedAccessProgramProjectApplicationCommandInput,
+  type StartTrustedAccessProgramProjectApplicationCommandOutput,
   StopAdvancedPromptOptimizationJobCommand,
   type StopAdvancedPromptOptimizationJobCommandInput,
   type StopAdvancedPromptOptimizationJobCommandOutput,
@@ -344,6 +416,9 @@ import {
   UpdateMarketplaceModelEndpointCommand,
   type UpdateMarketplaceModelEndpointCommandInput,
   type UpdateMarketplaceModelEndpointCommandOutput,
+  UpdateProjectCommand,
+  type UpdateProjectCommandInput,
+  type UpdateProjectCommandOutput,
   UpdateProvisionedModelThroughputCommand,
   type UpdateProvisionedModelThroughputCommandInput,
   type UpdateProvisionedModelThroughputCommandOutput,
@@ -374,6 +449,7 @@ import type {
 import { AllServiceErrors } from "./Errors.js";
 
 const commands = {
+  ArchiveProjectCommand,
   BatchDeleteAdvancedPromptOptimizationJobCommand,
   BatchDeleteEvaluationJobCommand,
   CancelAutomatedReasoningPolicyBuildWorkflowCommand,
@@ -393,8 +469,10 @@ const commands = {
   CreateModelCustomizationJobCommand,
   CreateModelImportJobCommand,
   CreateModelInvocationJobCommand,
+  CreateProjectCommand,
   CreatePromptRouterCommand,
   CreateProvisionedModelThroughputCommand,
+  DeleteAccountDataRetentionStorageCommand,
   DeleteAutomatedReasoningPolicyCommand,
   DeleteAutomatedReasoningPolicyBuildWorkflowCommand,
   DeleteAutomatedReasoningPolicyTestCaseCommand,
@@ -407,12 +485,15 @@ const commands = {
   DeleteInferenceProfileCommand,
   DeleteMarketplaceModelEndpointCommand,
   DeleteModelInvocationLoggingConfigurationCommand,
+  DeleteOrganizationDataRetentionStorageCommand,
+  DeleteProjectDataRetentionStorageCommand,
   DeletePromptRouterCommand,
   DeleteProvisionedModelThroughputCommand,
   DeleteResourcePolicyCommand,
   DeregisterMarketplaceModelEndpointCommand,
   ExportAutomatedReasoningPolicyVersionCommand,
   GetAccountDataRetentionCommand,
+  GetAccountDataRetentionStorageCommand,
   GetAdvancedPromptOptimizationJobCommand,
   GetAutomatedReasoningPolicyCommand,
   GetAutomatedReasoningPolicyAnnotationsCommand,
@@ -435,9 +516,16 @@ const commands = {
   GetModelImportJobCommand,
   GetModelInvocationJobCommand,
   GetModelInvocationLoggingConfigurationCommand,
+  GetOrganizationDataRetentionStorageCommand,
+  GetProjectCommand,
+  GetProjectDataRetentionStorageCommand,
   GetPromptRouterCommand,
   GetProvisionedModelThroughputCommand,
   GetResourcePolicyCommand,
+  GetTrustedAccessProgramCommand,
+  GetTrustedAccessProgramAccountEnrollmentCommand,
+  GetTrustedAccessProgramOrganizationEnrollmentCommand,
+  GetTrustedAccessProgramProjectEnrollmentCommand,
   GetUseCaseForModelAccessCommand,
   ListAdvancedPromptOptimizationJobsCommand,
   ListAutomatedReasoningPoliciesCommand,
@@ -458,17 +546,28 @@ const commands = {
   ListModelCustomizationJobsCommand,
   ListModelImportJobsCommand,
   ListModelInvocationJobsCommand,
+  ListProjectsCommand,
   ListPromptRoutersCommand,
   ListProvisionedModelThroughputsCommand,
   ListTagsForResourceCommand,
+  ListTrustedAccessProgramsCommand,
   PutAccountDataRetentionCommand,
+  PutAccountDataRetentionStorageCommand,
   PutEnforcedGuardrailConfigurationCommand,
   PutModelInvocationLoggingConfigurationCommand,
+  PutOrganizationDataRetentionStorageCommand,
+  PutProjectDataRetentionStorageCommand,
   PutResourcePolicyCommand,
+  PutTrustedAccessProgramAccountEnrollmentCommand,
+  PutTrustedAccessProgramOrganizationEnrollmentCommand,
+  PutTrustedAccessProgramProjectEnrollmentCommand,
   PutUseCaseForModelAccessCommand,
   RegisterMarketplaceModelEndpointCommand,
   StartAutomatedReasoningPolicyBuildWorkflowCommand,
   StartAutomatedReasoningPolicyTestWorkflowCommand,
+  StartTrustedAccessProgramAccountApplicationCommand,
+  StartTrustedAccessProgramOrganizationApplicationCommand,
+  StartTrustedAccessProgramProjectApplicationCommand,
   StopAdvancedPromptOptimizationJobCommand,
   StopEvaluationJobCommand,
   StopModelCustomizationJobCommand,
@@ -481,6 +580,7 @@ const commands = {
   UpdateCustomModelDeploymentCommand,
   UpdateGuardrailCommand,
   UpdateMarketplaceModelEndpointCommand,
+  UpdateProjectCommand,
   UpdateProvisionedModelThroughputCommand,
 };
 
@@ -511,6 +611,24 @@ const paginators = {
  * @category models
  */
 export interface BedrockService$ {
+  /**
+   * @see {@link ArchiveProjectCommand}
+   */
+  archiveProject(
+    args: ArchiveProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ArchiveProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
   /**
    * @see {@link BatchDeleteAdvancedPromptOptimizationJobCommand}
    */
@@ -861,6 +979,25 @@ export interface BedrockService$ {
   >;
 
   /**
+   * @see {@link CreateProjectCommand}
+   */
+  createProject(
+    args: CreateProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    CreateProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ServiceQuotaExceededError
+    | ThrottlingError
+    | TooManyTagsError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link CreatePromptRouterCommand}
    */
   createPromptRouter(
@@ -897,6 +1034,17 @@ export interface BedrockService$ {
     | ThrottlingError
     | TooManyTagsError
     | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteAccountDataRetentionStorageCommand}
+   */
+  deleteAccountDataRetentionStorage(
+    args: DeleteAccountDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteAccountDataRetentionStorageCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
   >;
 
   /**
@@ -1111,6 +1259,34 @@ export interface BedrockService$ {
   >;
 
   /**
+   * @see {@link DeleteOrganizationDataRetentionStorageCommand}
+   */
+  deleteOrganizationDataRetentionStorage(
+    args: DeleteOrganizationDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteOrganizationDataRetentionStorageCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  /**
+   * @see {@link DeleteProjectDataRetentionStorageCommand}
+   */
+  deleteProjectDataRetentionStorage(
+    args: DeleteProjectDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteProjectDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link DeletePromptRouterCommand}
    */
   deletePromptRouter(
@@ -1206,6 +1382,23 @@ export interface BedrockService$ {
   ): Effect.Effect<
     GetAccountDataRetentionCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  /**
+   * @see {@link GetAccountDataRetentionStorageCommand}
+   */
+  getAccountDataRetentionStorage(
+    args: GetAccountDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetAccountDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
   >;
 
   /**
@@ -1577,6 +1770,57 @@ export interface BedrockService$ {
   >;
 
   /**
+   * @see {@link GetOrganizationDataRetentionStorageCommand}
+   */
+  getOrganizationDataRetentionStorage(
+    args: GetOrganizationDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetOrganizationDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetProjectCommand}
+   */
+  getProject(
+    args: GetProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetProjectDataRetentionStorageCommand}
+   */
+  getProjectDataRetentionStorage(
+    args: GetProjectDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetProjectDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link GetPromptRouterCommand}
    */
   getPromptRouter(
@@ -1618,6 +1862,74 @@ export interface BedrockService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     GetResourcePolicyCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetTrustedAccessProgramCommand}
+   */
+  getTrustedAccessProgram(
+    args: GetTrustedAccessProgramCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTrustedAccessProgramCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetTrustedAccessProgramAccountEnrollmentCommand}
+   */
+  getTrustedAccessProgramAccountEnrollment(
+    args: GetTrustedAccessProgramAccountEnrollmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTrustedAccessProgramAccountEnrollmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetTrustedAccessProgramOrganizationEnrollmentCommand}
+   */
+  getTrustedAccessProgramOrganizationEnrollment(
+    args: GetTrustedAccessProgramOrganizationEnrollmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTrustedAccessProgramOrganizationEnrollmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link GetTrustedAccessProgramProjectEnrollmentCommand}
+   */
+  getTrustedAccessProgramProjectEnrollment(
+    args: GetTrustedAccessProgramProjectEnrollmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetTrustedAccessProgramProjectEnrollmentCommandOutput,
     | Cause.TimeoutError
     | SdkError
     | AccessDeniedError
@@ -2088,6 +2400,17 @@ export interface BedrockService$ {
   >;
 
   /**
+   * @see {@link ListProjectsCommand}
+   */
+  listProjects(
+    args: ListProjectsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListProjectsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  /**
    * @see {@link ListPromptRoutersCommand}
    */
   listPromptRouters(
@@ -2143,6 +2466,23 @@ export interface BedrockService$ {
   >;
 
   /**
+   * @see {@link ListTrustedAccessProgramsCommand}
+   */
+  listTrustedAccessPrograms(
+    args: ListTrustedAccessProgramsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListTrustedAccessProgramsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link PutAccountDataRetentionCommand}
    */
   putAccountDataRetention(
@@ -2151,6 +2491,23 @@ export interface BedrockService$ {
   ): Effect.Effect<
     PutAccountDataRetentionCommandOutput,
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServerError | ThrottlingError | ValidationError
+  >;
+
+  /**
+   * @see {@link PutAccountDataRetentionStorageCommand}
+   */
+  putAccountDataRetentionStorage(
+    args: PutAccountDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutAccountDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ThrottlingError
+    | ValidationError
   >;
 
   /**
@@ -2183,6 +2540,41 @@ export interface BedrockService$ {
   >;
 
   /**
+   * @see {@link PutOrganizationDataRetentionStorageCommand}
+   */
+  putOrganizationDataRetentionStorage(
+    args: PutOrganizationDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutOrganizationDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link PutProjectDataRetentionStorageCommand}
+   */
+  putProjectDataRetentionStorage(
+    args: PutProjectDataRetentionStorageCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutProjectDataRetentionStorageCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
    * @see {@link PutResourcePolicyCommand}
    */
   putResourcePolicy(
@@ -2195,6 +2587,60 @@ export interface BedrockService$ {
     | AccessDeniedError
     | ConflictError
     | InternalServerError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link PutTrustedAccessProgramAccountEnrollmentCommand}
+   */
+  putTrustedAccessProgramAccountEnrollment(
+    args: PutTrustedAccessProgramAccountEnrollmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutTrustedAccessProgramAccountEnrollmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link PutTrustedAccessProgramOrganizationEnrollmentCommand}
+   */
+  putTrustedAccessProgramOrganizationEnrollment(
+    args: PutTrustedAccessProgramOrganizationEnrollmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutTrustedAccessProgramOrganizationEnrollmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link PutTrustedAccessProgramProjectEnrollmentCommand}
+   */
+  putTrustedAccessProgramProjectEnrollment(
+    args: PutTrustedAccessProgramProjectEnrollmentCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutTrustedAccessProgramProjectEnrollmentCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
     | ThrottlingError
     | ValidationError
   >;
@@ -2261,6 +2707,57 @@ export interface BedrockService$ {
     | AccessDeniedError
     | InternalServerError
     | ResourceInUseError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link StartTrustedAccessProgramAccountApplicationCommand}
+   */
+  startTrustedAccessProgramAccountApplication(
+    args: StartTrustedAccessProgramAccountApplicationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartTrustedAccessProgramAccountApplicationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link StartTrustedAccessProgramOrganizationApplicationCommand}
+   */
+  startTrustedAccessProgramOrganizationApplication(
+    args: StartTrustedAccessProgramOrganizationApplicationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartTrustedAccessProgramOrganizationApplicationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link StartTrustedAccessProgramProjectApplicationCommand}
+   */
+  startTrustedAccessProgramProjectApplication(
+    args: StartTrustedAccessProgramProjectApplicationCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    StartTrustedAccessProgramProjectApplicationCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | InternalServerError
     | ResourceNotFoundError
     | ThrottlingError
     | ValidationError
@@ -2480,6 +2977,24 @@ export interface BedrockService$ {
     | InternalServerError
     | ResourceNotFoundError
     | ServiceQuotaExceededError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  /**
+   * @see {@link UpdateProjectCommand}
+   */
+  updateProject(
+    args: UpdateProjectCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    UpdateProjectCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ConflictError
+    | InternalServerError
+    | ResourceNotFoundError
     | ThrottlingError
     | ValidationError
   >;
