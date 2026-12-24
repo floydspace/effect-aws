@@ -279,6 +279,8 @@ import {
   paginateListApplications,
   paginateListDomainMaintenances,
   paginateListDomainsForPackage,
+  paginateListIngestionJobs,
+  paginateListIngestionStreams,
   paginateListInstanceTypeDetails,
   paginateListPackagesForDomain,
   paginateListScheduledActions,
@@ -509,6 +511,8 @@ const paginators = {
   paginateListApplications,
   paginateListDomainMaintenances,
   paginateListDomainsForPackage,
+  paginateListIngestionJobs,
+  paginateListIngestionStreams,
   paginateListInstanceTypeDetails,
   paginateListPackagesForDomain,
   paginateListScheduledActions,
@@ -1874,6 +1878,21 @@ export interface OpenSearchService$ {
     | ValidationError
   >;
 
+  listIngestionJobsStream(
+    args: ListIngestionJobsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListIngestionJobsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
   /**
    * @see {@link ListIngestionStreamsCommand}
    */
@@ -1881,6 +1900,21 @@ export interface OpenSearchService$ {
     args: ListIngestionStreamsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListIngestionStreamsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | DisabledOperationError
+    | InternalError
+    | ResourceNotFoundError
+    | ThrottlingError
+    | ValidationError
+  >;
+
+  listIngestionStreamsStream(
+    args: ListIngestionStreamsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListIngestionStreamsCommandOutput,
     | Cause.TimeoutError
     | SdkError

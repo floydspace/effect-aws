@@ -254,6 +254,7 @@ import type {
   InvalidResponsibilityTransferTransitionError,
   MalformedPolicyDocumentError,
   MasterCannotLeaveOrganizationError,
+  OneTimePasscodeResendCooldownError,
   OrganizationalUnitNotEmptyError,
   OrganizationalUnitNotFoundError,
   OrganizationNotEmptyError,
@@ -1811,6 +1812,7 @@ export interface OrganizationsService$ {
     | ConstraintViolationError
     | HandshakeNotFoundError
     | InvalidInputError
+    | OneTimePasscodeResendCooldownError
     | ServiceError
     | TooManyRequestsError
     | UnsupportedAPIEndpointError

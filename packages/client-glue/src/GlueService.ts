@@ -741,7 +741,9 @@ import {
   paginateListConnectionTypes,
   paginateListCrawlers,
   paginateListCustomEntityTypes,
+  paginateListDataQualityEvaluationConfigs,
   paginateListDataQualityResults,
+  paginateListDataQualityResultsV2,
   paginateListDataQualityRuleRecommendationRuns,
   paginateListDataQualityRulesetEvaluationRuns,
   paginateListDataQualityRulesets,
@@ -1426,7 +1428,9 @@ const paginators = {
   paginateListConnectionTypes,
   paginateListCrawlers,
   paginateListCustomEntityTypes,
+  paginateListDataQualityEvaluationConfigs,
   paginateListDataQualityResults,
+  paginateListDataQualityResultsV2,
   paginateListDataQualityRuleRecommendationRuns,
   paginateListDataQualityRulesetEvaluationRuns,
   paginateListDataQualityRulesets,
@@ -5116,6 +5120,14 @@ export interface GlueService$ {
     Cause.TimeoutError | SdkError | AccessDeniedError | InternalServiceError | InvalidInputError | OperationTimeoutError
   >;
 
+  listDataQualityEvaluationConfigsStream(
+    args: ListDataQualityEvaluationConfigsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListDataQualityEvaluationConfigsCommandOutput,
+    Cause.TimeoutError | SdkError | AccessDeniedError | InternalServiceError | InvalidInputError | OperationTimeoutError
+  >;
+
   /**
    * @see {@link ListDataQualityResultsCommand}
    */
@@ -5142,6 +5154,14 @@ export interface GlueService$ {
     args: ListDataQualityResultsV2CommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListDataQualityResultsV2CommandOutput,
+    Cause.TimeoutError | SdkError | InternalServiceError | InvalidInputError | OperationTimeoutError
+  >;
+
+  listDataQualityResultsV2Stream(
+    args: ListDataQualityResultsV2CommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListDataQualityResultsV2CommandOutput,
     Cause.TimeoutError | SdkError | InternalServiceError | InvalidInputError | OperationTimeoutError
   >;

@@ -5,12 +5,25 @@ import type {
   BackupPolicyNotFoundFault,
   BlueGreenDeploymentAlreadyExistsFault,
   BlueGreenDeploymentNotFoundFault,
+  BranchAlreadyExistsFault,
+  BranchNotFoundFault,
+  BranchQuotaExceededFault,
   CertificateNotFoundFault,
   CreateCustomDBEngineVersionFault,
   CustomAvailabilityZoneNotFoundFault,
   CustomDBEngineVersionAlreadyExistsFault,
   CustomDBEngineVersionNotFoundFault,
   CustomDBEngineVersionQuotaExceededFault,
+  DataGroupEndpointAlreadyExistsFault,
+  DataGroupEndpointNameRequiredFault,
+  DataGroupEndpointQuotaExceededFault,
+  DataGroupNameInUseFault,
+  DataGroupNotFoundFault,
+  DataGroupQuotaExceededFault,
+  DataGroupRestoreWindowNotFoundFault,
+  DBCapacityReservationAlreadyExistsFault,
+  DBCapacityReservationNotFoundFault,
+  DBCapacityReservationUnsupportedFault,
   DBClusterAlreadyExistsFault,
   DBClusterAutomatedBackupNotFoundFault,
   DBClusterAutomatedBackupQuotaExceededFault,
@@ -18,6 +31,14 @@ import type {
   DBClusterEndpointAlreadyExistsFault,
   DBClusterEndpointNotFoundFault,
   DBClusterEndpointQuotaExceededFault,
+  DBClusterGroupAlreadyExistsFault,
+  DBClusterGroupAutomatedBackupNotFoundFault,
+  DBClusterGroupMemberQuotaExceededFault,
+  DBClusterGroupNotFoundFault,
+  DBClusterGroupQuotaExceededFault,
+  DBClusterGroupSnapshotAlreadyExistsFault,
+  DBClusterGroupSnapshotNotFoundFault,
+  DBClusterGroupSnapshotQuotaExceededFault,
   DBClusterNotFoundFault,
   DBClusterParameterGroupNotFoundFault,
   DBClusterQuotaExceededFault,
@@ -25,6 +46,7 @@ import type {
   DBClusterRoleNotFoundFault,
   DBClusterRoleQuotaExceededFault,
   DBClusterSnapshotAlreadyExistsFault,
+  DBClusterSnapshotDataGroupNotFoundFault,
   DBClusterSnapshotNotFoundFault,
   DBInstanceAlreadyExistsFault,
   DBInstanceAutomatedBackupNotFoundFault,
@@ -75,6 +97,7 @@ import type {
   IamRoleNotFoundFault,
   InstanceQuotaExceededFault,
   InsufficientAvailableIPsInSubnetFault,
+  InsufficientCapacityFault,
   InsufficientDBClusterCapacityFault,
   InsufficientDBInstanceCapacityFault,
   InsufficientStorageClusterCapacityFault,
@@ -83,10 +106,17 @@ import type {
   IntegrationNotFoundFault,
   IntegrationQuotaExceededFault,
   InvalidBlueGreenDeploymentStateFault,
+  InvalidBranchSourceFault,
+  InvalidBranchStateFault,
   InvalidCustomDBEngineVersionStateFault,
+  InvalidDataGroupStateFault,
+  InvalidDBCapacityReservationStateFault,
   InvalidDBClusterAutomatedBackupStateFault,
   InvalidDBClusterCapacityFault,
   InvalidDBClusterEndpointStateFault,
+  InvalidDBClusterGroupAutomatedBackupStateFault,
+  InvalidDBClusterGroupSnapshotStateFault,
+  InvalidDBClusterGroupStateFault,
   InvalidDBClusterSnapshotStateFault,
   InvalidDBClusterStateFault,
   InvalidDBInstanceAutomatedBackupStateFault,
@@ -155,12 +185,18 @@ export const AllServiceErrors = [
   "BackupPolicyNotFoundFault",
   "BlueGreenDeploymentAlreadyExistsFault",
   "BlueGreenDeploymentNotFoundFault",
+  "BranchAlreadyExistsFault",
+  "BranchNotFoundFault",
+  "BranchQuotaExceededFault",
   "CertificateNotFoundFault",
   "CreateCustomDBEngineVersionFault",
   "CustomAvailabilityZoneNotFoundFault",
   "CustomDBEngineVersionAlreadyExistsFault",
   "CustomDBEngineVersionNotFoundFault",
   "CustomDBEngineVersionQuotaExceededFault",
+  "DBCapacityReservationAlreadyExistsFault",
+  "DBCapacityReservationNotFoundFault",
+  "DBCapacityReservationUnsupportedFault",
   "DBClusterAlreadyExistsFault",
   "DBClusterAutomatedBackupNotFoundFault",
   "DBClusterAutomatedBackupQuotaExceededFault",
@@ -168,6 +204,14 @@ export const AllServiceErrors = [
   "DBClusterEndpointAlreadyExistsFault",
   "DBClusterEndpointNotFoundFault",
   "DBClusterEndpointQuotaExceededFault",
+  "DBClusterGroupAlreadyExistsFault",
+  "DBClusterGroupAutomatedBackupNotFoundFault",
+  "DBClusterGroupMemberQuotaExceededFault",
+  "DBClusterGroupNotFoundFault",
+  "DBClusterGroupQuotaExceededFault",
+  "DBClusterGroupSnapshotAlreadyExistsFault",
+  "DBClusterGroupSnapshotNotFoundFault",
+  "DBClusterGroupSnapshotQuotaExceededFault",
   "DBClusterNotFoundFault",
   "DBClusterParameterGroupNotFoundFault",
   "DBClusterQuotaExceededFault",
@@ -175,6 +219,7 @@ export const AllServiceErrors = [
   "DBClusterRoleNotFoundFault",
   "DBClusterRoleQuotaExceededFault",
   "DBClusterSnapshotAlreadyExistsFault",
+  "DBClusterSnapshotDataGroupNotFoundFault",
   "DBClusterSnapshotNotFoundFault",
   "DBInstanceAlreadyExistsFault",
   "DBInstanceAutomatedBackupNotFoundFault",
@@ -213,6 +258,13 @@ export const AllServiceErrors = [
   "DBSubnetGroupQuotaExceededFault",
   "DBSubnetQuotaExceededFault",
   "DBUpgradeDependencyFailureFault",
+  "DataGroupEndpointAlreadyExistsFault",
+  "DataGroupEndpointNameRequiredFault",
+  "DataGroupEndpointQuotaExceededFault",
+  "DataGroupNameInUseFault",
+  "DataGroupNotFoundFault",
+  "DataGroupQuotaExceededFault",
+  "DataGroupRestoreWindowNotFoundFault",
   "DomainNotFoundFault",
   "Ec2ImagePropertiesNotSupportedFault",
   "EventSubscriptionQuotaExceededFault",
@@ -225,6 +277,7 @@ export const AllServiceErrors = [
   "IamRoleNotFoundFault",
   "InstanceQuotaExceededFault",
   "InsufficientAvailableIPsInSubnetFault",
+  "InsufficientCapacityFault",
   "InsufficientDBClusterCapacityFault",
   "InsufficientDBInstanceCapacityFault",
   "InsufficientStorageClusterCapacityFault",
@@ -233,10 +286,16 @@ export const AllServiceErrors = [
   "IntegrationNotFoundFault",
   "IntegrationQuotaExceededFault",
   "InvalidBlueGreenDeploymentStateFault",
+  "InvalidBranchSourceFault",
+  "InvalidBranchStateFault",
   "InvalidCustomDBEngineVersionStateFault",
+  "InvalidDBCapacityReservationStateFault",
   "InvalidDBClusterAutomatedBackupStateFault",
   "InvalidDBClusterCapacityFault",
   "InvalidDBClusterEndpointStateFault",
+  "InvalidDBClusterGroupAutomatedBackupStateFault",
+  "InvalidDBClusterGroupSnapshotStateFault",
+  "InvalidDBClusterGroupStateFault",
   "InvalidDBClusterSnapshotStateFault",
   "InvalidDBClusterStateFault",
   "InvalidDBInstanceAutomatedBackupStateFault",
@@ -250,6 +309,7 @@ export const AllServiceErrors = [
   "InvalidDBSubnetGroupFault",
   "InvalidDBSubnetGroupStateFault",
   "InvalidDBSubnetStateFault",
+  "InvalidDataGroupStateFault",
   "InvalidEventSubscriptionStateFault",
   "InvalidExportOnlyFault",
   "InvalidExportSourceStateFault",
@@ -303,12 +363,18 @@ export type AuthorizationQuotaExceededFaultError = TaggedException<Authorization
 export type BackupPolicyNotFoundFaultError = TaggedException<BackupPolicyNotFoundFault>;
 export type BlueGreenDeploymentAlreadyExistsFaultError = TaggedException<BlueGreenDeploymentAlreadyExistsFault>;
 export type BlueGreenDeploymentNotFoundFaultError = TaggedException<BlueGreenDeploymentNotFoundFault>;
+export type BranchAlreadyExistsFaultError = TaggedException<BranchAlreadyExistsFault>;
+export type BranchNotFoundFaultError = TaggedException<BranchNotFoundFault>;
+export type BranchQuotaExceededFaultError = TaggedException<BranchQuotaExceededFault>;
 export type CertificateNotFoundFaultError = TaggedException<CertificateNotFoundFault>;
 export type CreateCustomDBEngineVersionFaultError = TaggedException<CreateCustomDBEngineVersionFault>;
 export type CustomAvailabilityZoneNotFoundFaultError = TaggedException<CustomAvailabilityZoneNotFoundFault>;
 export type CustomDBEngineVersionAlreadyExistsFaultError = TaggedException<CustomDBEngineVersionAlreadyExistsFault>;
 export type CustomDBEngineVersionNotFoundFaultError = TaggedException<CustomDBEngineVersionNotFoundFault>;
 export type CustomDBEngineVersionQuotaExceededFaultError = TaggedException<CustomDBEngineVersionQuotaExceededFault>;
+export type DBCapacityReservationAlreadyExistsFaultError = TaggedException<DBCapacityReservationAlreadyExistsFault>;
+export type DBCapacityReservationNotFoundFaultError = TaggedException<DBCapacityReservationNotFoundFault>;
+export type DBCapacityReservationUnsupportedFaultError = TaggedException<DBCapacityReservationUnsupportedFault>;
 export type DBClusterAlreadyExistsFaultError = TaggedException<DBClusterAlreadyExistsFault>;
 export type DBClusterAutomatedBackupNotFoundFaultError = TaggedException<DBClusterAutomatedBackupNotFoundFault>;
 export type DBClusterAutomatedBackupQuotaExceededFaultError = TaggedException<
@@ -318,6 +384,16 @@ export type DBClusterBacktrackNotFoundFaultError = TaggedException<DBClusterBack
 export type DBClusterEndpointAlreadyExistsFaultError = TaggedException<DBClusterEndpointAlreadyExistsFault>;
 export type DBClusterEndpointNotFoundFaultError = TaggedException<DBClusterEndpointNotFoundFault>;
 export type DBClusterEndpointQuotaExceededFaultError = TaggedException<DBClusterEndpointQuotaExceededFault>;
+export type DBClusterGroupAlreadyExistsFaultError = TaggedException<DBClusterGroupAlreadyExistsFault>;
+export type DBClusterGroupAutomatedBackupNotFoundFaultError = TaggedException<
+  DBClusterGroupAutomatedBackupNotFoundFault
+>;
+export type DBClusterGroupMemberQuotaExceededFaultError = TaggedException<DBClusterGroupMemberQuotaExceededFault>;
+export type DBClusterGroupNotFoundFaultError = TaggedException<DBClusterGroupNotFoundFault>;
+export type DBClusterGroupQuotaExceededFaultError = TaggedException<DBClusterGroupQuotaExceededFault>;
+export type DBClusterGroupSnapshotAlreadyExistsFaultError = TaggedException<DBClusterGroupSnapshotAlreadyExistsFault>;
+export type DBClusterGroupSnapshotNotFoundFaultError = TaggedException<DBClusterGroupSnapshotNotFoundFault>;
+export type DBClusterGroupSnapshotQuotaExceededFaultError = TaggedException<DBClusterGroupSnapshotQuotaExceededFault>;
 export type DBClusterNotFoundFaultError = TaggedException<DBClusterNotFoundFault>;
 export type DBClusterParameterGroupNotFoundFaultError = TaggedException<DBClusterParameterGroupNotFoundFault>;
 export type DBClusterQuotaExceededFaultError = TaggedException<DBClusterQuotaExceededFault>;
@@ -325,6 +401,7 @@ export type DBClusterRoleAlreadyExistsFaultError = TaggedException<DBClusterRole
 export type DBClusterRoleNotFoundFaultError = TaggedException<DBClusterRoleNotFoundFault>;
 export type DBClusterRoleQuotaExceededFaultError = TaggedException<DBClusterRoleQuotaExceededFault>;
 export type DBClusterSnapshotAlreadyExistsFaultError = TaggedException<DBClusterSnapshotAlreadyExistsFault>;
+export type DBClusterSnapshotDataGroupNotFoundFaultError = TaggedException<DBClusterSnapshotDataGroupNotFoundFault>;
 export type DBClusterSnapshotNotFoundFaultError = TaggedException<DBClusterSnapshotNotFoundFault>;
 export type DBInstanceAlreadyExistsFaultError = TaggedException<DBInstanceAlreadyExistsFault>;
 export type DBInstanceAutomatedBackupNotFoundFaultError = TaggedException<DBInstanceAutomatedBackupNotFoundFault>;
@@ -365,6 +442,13 @@ export type DBSubnetGroupNotFoundFaultError = TaggedException<DBSubnetGroupNotFo
 export type DBSubnetGroupQuotaExceededFaultError = TaggedException<DBSubnetGroupQuotaExceededFault>;
 export type DBSubnetQuotaExceededFaultError = TaggedException<DBSubnetQuotaExceededFault>;
 export type DBUpgradeDependencyFailureFaultError = TaggedException<DBUpgradeDependencyFailureFault>;
+export type DataGroupEndpointAlreadyExistsFaultError = TaggedException<DataGroupEndpointAlreadyExistsFault>;
+export type DataGroupEndpointNameRequiredFaultError = TaggedException<DataGroupEndpointNameRequiredFault>;
+export type DataGroupEndpointQuotaExceededFaultError = TaggedException<DataGroupEndpointQuotaExceededFault>;
+export type DataGroupNameInUseFaultError = TaggedException<DataGroupNameInUseFault>;
+export type DataGroupNotFoundFaultError = TaggedException<DataGroupNotFoundFault>;
+export type DataGroupQuotaExceededFaultError = TaggedException<DataGroupQuotaExceededFault>;
+export type DataGroupRestoreWindowNotFoundFaultError = TaggedException<DataGroupRestoreWindowNotFoundFault>;
 export type DomainNotFoundFaultError = TaggedException<DomainNotFoundFault>;
 export type Ec2ImagePropertiesNotSupportedFaultError = TaggedException<Ec2ImagePropertiesNotSupportedFault>;
 export type EventSubscriptionQuotaExceededFaultError = TaggedException<EventSubscriptionQuotaExceededFault>;
@@ -377,6 +461,7 @@ export type IamRoleMissingPermissionsFaultError = TaggedException<IamRoleMissing
 export type IamRoleNotFoundFaultError = TaggedException<IamRoleNotFoundFault>;
 export type InstanceQuotaExceededFaultError = TaggedException<InstanceQuotaExceededFault>;
 export type InsufficientAvailableIPsInSubnetFaultError = TaggedException<InsufficientAvailableIPsInSubnetFault>;
+export type InsufficientCapacityFaultError = TaggedException<InsufficientCapacityFault>;
 export type InsufficientDBClusterCapacityFaultError = TaggedException<InsufficientDBClusterCapacityFault>;
 export type InsufficientDBInstanceCapacityFaultError = TaggedException<InsufficientDBInstanceCapacityFault>;
 export type InsufficientStorageClusterCapacityFaultError = TaggedException<InsufficientStorageClusterCapacityFault>;
@@ -385,10 +470,18 @@ export type IntegrationConflictOperationFaultError = TaggedException<Integration
 export type IntegrationNotFoundFaultError = TaggedException<IntegrationNotFoundFault>;
 export type IntegrationQuotaExceededFaultError = TaggedException<IntegrationQuotaExceededFault>;
 export type InvalidBlueGreenDeploymentStateFaultError = TaggedException<InvalidBlueGreenDeploymentStateFault>;
+export type InvalidBranchSourceFaultError = TaggedException<InvalidBranchSourceFault>;
+export type InvalidBranchStateFaultError = TaggedException<InvalidBranchStateFault>;
 export type InvalidCustomDBEngineVersionStateFaultError = TaggedException<InvalidCustomDBEngineVersionStateFault>;
+export type InvalidDBCapacityReservationStateFaultError = TaggedException<InvalidDBCapacityReservationStateFault>;
 export type InvalidDBClusterAutomatedBackupStateFaultError = TaggedException<InvalidDBClusterAutomatedBackupStateFault>;
 export type InvalidDBClusterCapacityFaultError = TaggedException<InvalidDBClusterCapacityFault>;
 export type InvalidDBClusterEndpointStateFaultError = TaggedException<InvalidDBClusterEndpointStateFault>;
+export type InvalidDBClusterGroupAutomatedBackupStateFaultError = TaggedException<
+  InvalidDBClusterGroupAutomatedBackupStateFault
+>;
+export type InvalidDBClusterGroupSnapshotStateFaultError = TaggedException<InvalidDBClusterGroupSnapshotStateFault>;
+export type InvalidDBClusterGroupStateFaultError = TaggedException<InvalidDBClusterGroupStateFault>;
 export type InvalidDBClusterSnapshotStateFaultError = TaggedException<InvalidDBClusterSnapshotStateFault>;
 export type InvalidDBClusterStateFaultError = TaggedException<InvalidDBClusterStateFault>;
 export type InvalidDBInstanceAutomatedBackupStateFaultError = TaggedException<
@@ -404,6 +497,7 @@ export type InvalidDBSnapshotStateFaultError = TaggedException<InvalidDBSnapshot
 export type InvalidDBSubnetGroupFaultError = TaggedException<InvalidDBSubnetGroupFault>;
 export type InvalidDBSubnetGroupStateFaultError = TaggedException<InvalidDBSubnetGroupStateFault>;
 export type InvalidDBSubnetStateFaultError = TaggedException<InvalidDBSubnetStateFault>;
+export type InvalidDataGroupStateFaultError = TaggedException<InvalidDataGroupStateFault>;
 export type InvalidEventSubscriptionStateFaultError = TaggedException<InvalidEventSubscriptionStateFault>;
 export type InvalidExportOnlyFaultError = TaggedException<InvalidExportOnlyFault>;
 export type InvalidExportSourceStateFaultError = TaggedException<InvalidExportSourceStateFault>;

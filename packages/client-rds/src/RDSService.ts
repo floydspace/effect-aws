@@ -471,13 +471,22 @@ import {
   type MoveDataGroupCommandInput,
   type MoveDataGroupCommandOutput,
   paginateDescribeBlueGreenDeployments,
+  paginateDescribeBranches,
   paginateDescribeCertificates,
+  paginateDescribeDataGroupRestoreWindows,
+  paginateDescribeDataGroups,
+  paginateDescribeDBCapacityReservations,
   paginateDescribeDBClusterAutomatedBackups,
   paginateDescribeDBClusterBacktracks,
   paginateDescribeDBClusterEndpoints,
+  paginateDescribeDBClusterGroupAutomatedBackupMembers,
+  paginateDescribeDBClusterGroupAutomatedBackups,
+  paginateDescribeDBClusterGroups,
+  paginateDescribeDBClusterGroupSnapshots,
   paginateDescribeDBClusterParameterGroups,
   paginateDescribeDBClusterParameters,
   paginateDescribeDBClusters,
+  paginateDescribeDBClusterSnapshotDataGroups,
   paginateDescribeDBClusterSnapshots,
   paginateDescribeDBEngineVersions,
   paginateDescribeDBInstanceAutomatedBackups,
@@ -641,12 +650,25 @@ import type {
   BackupPolicyNotFoundFaultError,
   BlueGreenDeploymentAlreadyExistsFaultError,
   BlueGreenDeploymentNotFoundFaultError,
+  BranchAlreadyExistsFaultError,
+  BranchNotFoundFaultError,
+  BranchQuotaExceededFaultError,
   CertificateNotFoundFaultError,
   CreateCustomDBEngineVersionFaultError,
   CustomAvailabilityZoneNotFoundFaultError,
   CustomDBEngineVersionAlreadyExistsFaultError,
   CustomDBEngineVersionNotFoundFaultError,
   CustomDBEngineVersionQuotaExceededFaultError,
+  DataGroupEndpointAlreadyExistsFaultError,
+  DataGroupEndpointNameRequiredFaultError,
+  DataGroupEndpointQuotaExceededFaultError,
+  DataGroupNameInUseFaultError,
+  DataGroupNotFoundFaultError,
+  DataGroupQuotaExceededFaultError,
+  DataGroupRestoreWindowNotFoundFaultError,
+  DBCapacityReservationAlreadyExistsFaultError,
+  DBCapacityReservationNotFoundFaultError,
+  DBCapacityReservationUnsupportedFaultError,
   DBClusterAlreadyExistsFaultError,
   DBClusterAutomatedBackupNotFoundFaultError,
   DBClusterAutomatedBackupQuotaExceededFaultError,
@@ -654,6 +676,14 @@ import type {
   DBClusterEndpointAlreadyExistsFaultError,
   DBClusterEndpointNotFoundFaultError,
   DBClusterEndpointQuotaExceededFaultError,
+  DBClusterGroupAlreadyExistsFaultError,
+  DBClusterGroupAutomatedBackupNotFoundFaultError,
+  DBClusterGroupMemberQuotaExceededFaultError,
+  DBClusterGroupNotFoundFaultError,
+  DBClusterGroupQuotaExceededFaultError,
+  DBClusterGroupSnapshotAlreadyExistsFaultError,
+  DBClusterGroupSnapshotNotFoundFaultError,
+  DBClusterGroupSnapshotQuotaExceededFaultError,
   DBClusterNotFoundFaultError,
   DBClusterParameterGroupNotFoundFaultError,
   DBClusterQuotaExceededFaultError,
@@ -661,6 +691,7 @@ import type {
   DBClusterRoleNotFoundFaultError,
   DBClusterRoleQuotaExceededFaultError,
   DBClusterSnapshotAlreadyExistsFaultError,
+  DBClusterSnapshotDataGroupNotFoundFaultError,
   DBClusterSnapshotNotFoundFaultError,
   DBInstanceAlreadyExistsFaultError,
   DBInstanceAutomatedBackupNotFoundFaultError,
@@ -711,6 +742,7 @@ import type {
   IamRoleNotFoundFaultError,
   InstanceQuotaExceededFaultError,
   InsufficientAvailableIPsInSubnetFaultError,
+  InsufficientCapacityFaultError,
   InsufficientDBClusterCapacityFaultError,
   InsufficientDBInstanceCapacityFaultError,
   InsufficientStorageClusterCapacityFaultError,
@@ -719,10 +751,17 @@ import type {
   IntegrationNotFoundFaultError,
   IntegrationQuotaExceededFaultError,
   InvalidBlueGreenDeploymentStateFaultError,
+  InvalidBranchSourceFaultError,
+  InvalidBranchStateFaultError,
   InvalidCustomDBEngineVersionStateFaultError,
+  InvalidDataGroupStateFaultError,
+  InvalidDBCapacityReservationStateFaultError,
   InvalidDBClusterAutomatedBackupStateFaultError,
   InvalidDBClusterCapacityFaultError,
   InvalidDBClusterEndpointStateFaultError,
+  InvalidDBClusterGroupAutomatedBackupStateFaultError,
+  InvalidDBClusterGroupSnapshotStateFaultError,
+  InvalidDBClusterGroupStateFaultError,
   InvalidDBClusterSnapshotStateFaultError,
   InvalidDBClusterStateFaultError,
   InvalidDBInstanceAutomatedBackupStateFaultError,
@@ -985,12 +1024,19 @@ const commands = {
 
 const paginators = {
   paginateDescribeBlueGreenDeployments,
+  paginateDescribeBranches,
   paginateDescribeCertificates,
+  paginateDescribeDBCapacityReservations,
   paginateDescribeDBClusterAutomatedBackups,
   paginateDescribeDBClusterBacktracks,
   paginateDescribeDBClusterEndpoints,
+  paginateDescribeDBClusterGroupAutomatedBackupMembers,
+  paginateDescribeDBClusterGroupAutomatedBackups,
+  paginateDescribeDBClusterGroupSnapshots,
+  paginateDescribeDBClusterGroups,
   paginateDescribeDBClusterParameterGroups,
   paginateDescribeDBClusterParameters,
+  paginateDescribeDBClusterSnapshotDataGroups,
   paginateDescribeDBClusterSnapshots,
   paginateDescribeDBClusters,
   paginateDescribeDBEngineVersions,
@@ -1009,6 +1055,8 @@ const paginators = {
   paginateDescribeDBSnapshotTenantDatabases,
   paginateDescribeDBSnapshots,
   paginateDescribeDBSubnetGroups,
+  paginateDescribeDataGroupRestoreWindows,
+  paginateDescribeDataGroups,
   paginateDescribeEngineDefaultClusterParameters,
   paginateDescribeEngineDefaultParameters,
   paginateDescribeEventSubscriptions,
@@ -1041,7 +1089,13 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     AddDBClusterToDBClusterGroupCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupMemberQuotaExceededFaultError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterNotFoundFaultError
+    | InvalidDBClusterGroupStateFaultError
+    | InvalidDBClusterStateFaultError
   >;
 
   /**
@@ -1098,6 +1152,12 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | BlueGreenDeploymentNotFoundFaultError
+    | BranchNotFoundFaultError
+    | DataGroupNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
+    | DBClusterGroupAutomatedBackupNotFoundFaultError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterGroupSnapshotNotFoundFaultError
     | DBClusterNotFoundFaultError
     | DBInstanceNotFoundFaultError
     | DBProxyEndpointNotFoundFaultError
@@ -1123,6 +1183,7 @@ export interface RDSService$ {
     ApplyPendingMaintenanceActionCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | InvalidDBClusterGroupStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
     | ResourceNotFoundFaultError
@@ -1163,7 +1224,10 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CancelDBCapacityReservationCommandOutput,
-    Cause.TimeoutError | SdkError
+    | Cause.TimeoutError
+    | SdkError
+    | DBCapacityReservationNotFoundFaultError
+    | InvalidDBCapacityReservationStateFaultError
   >;
 
   /**
@@ -1292,7 +1356,13 @@ export interface RDSService$ {
     CreateBranchCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | BranchAlreadyExistsFaultError
+    | BranchNotFoundFaultError
+    | BranchQuotaExceededFaultError
     | DBClusterNotFoundFaultError
+    | InsufficientCapacityFaultError
+    | InvalidBranchSourceFaultError
+    | InvalidBranchStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidVPCNetworkStateFaultError
   >;
@@ -1324,7 +1394,12 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateDBCapacityReservationCommandOutput,
-    Cause.TimeoutError | SdkError | InstanceQuotaExceededFaultError | InsufficientDBInstanceCapacityFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DBCapacityReservationAlreadyExistsFaultError
+    | DBCapacityReservationUnsupportedFaultError
+    | InstanceQuotaExceededFaultError
+    | InsufficientDBInstanceCapacityFaultError
   >;
 
   /**
@@ -1390,7 +1465,12 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateDBClusterGroupCommandOutput,
-    Cause.TimeoutError | SdkError | InsufficientAvailableIPsInSubnetFaultError | InvalidSubnetError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupAlreadyExistsFaultError
+    | DBClusterGroupQuotaExceededFaultError
+    | InsufficientAvailableIPsInSubnetFaultError
+    | InvalidSubnetError
   >;
 
   /**
@@ -1401,7 +1481,12 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     CreateDBClusterGroupSnapshotCommandOutput,
-    Cause.TimeoutError | SdkError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterGroupSnapshotAlreadyExistsFaultError
+    | DBClusterGroupSnapshotQuotaExceededFaultError
+    | InvalidDBClusterGroupStateFaultError
   >;
 
   /**
@@ -1445,6 +1530,7 @@ export interface RDSService$ {
     | AuthorizationNotFoundFaultError
     | BackupPolicyNotFoundFaultError
     | CertificateNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBClusterNotFoundFaultError
     | DBInstanceAlreadyExistsFaultError
     | DBParameterGroupNotFoundFaultError
@@ -1454,6 +1540,7 @@ export interface RDSService$ {
     | DomainNotFoundFaultError
     | InstanceQuotaExceededFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidSubnetError
     | InvalidVPCNetworkStateFaultError
@@ -1478,6 +1565,7 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | CertificateNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBClusterNotFoundFaultError
     | DBInstanceAlreadyExistsFaultError
     | DBInstanceNotFoundFaultError
@@ -1489,6 +1577,7 @@ export interface RDSService$ {
     | DomainNotFoundFaultError
     | InstanceQuotaExceededFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
     | InvalidDBSubnetGroupFaultError
@@ -1620,6 +1709,11 @@ export interface RDSService$ {
     CreateDataGroupCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | DataGroupEndpointAlreadyExistsFaultError
+    | DataGroupEndpointNameRequiredFaultError
+    | DataGroupEndpointQuotaExceededFaultError
+    | DataGroupNameInUseFaultError
+    | DataGroupQuotaExceededFaultError
     | DBClusterNotFoundFaultError
     | InvalidDBClusterStateFaultError
     | KMSKeyNotAccessibleFaultError
@@ -1727,7 +1821,11 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteBranchCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | BranchNotFoundFaultError
+    | DBClusterNotFoundFaultError
+    | InvalidBranchStateFaultError
   >;
 
   /**
@@ -1801,7 +1899,7 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteDBClusterGroupCommandOutput,
-    Cause.TimeoutError | SdkError
+    Cause.TimeoutError | SdkError | DBClusterGroupNotFoundFaultError | InvalidDBClusterGroupStateFaultError
   >;
 
   /**
@@ -1812,7 +1910,10 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteDBClusterGroupAutomatedBackupCommandOutput,
-    Cause.TimeoutError | SdkError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupAutomatedBackupNotFoundFaultError
+    | InvalidDBClusterGroupAutomatedBackupStateFaultError
   >;
 
   /**
@@ -1823,7 +1924,10 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteDBClusterGroupSnapshotCommandOutput,
-    Cause.TimeoutError | SdkError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupSnapshotNotFoundFaultError
+    | InvalidDBClusterGroupSnapshotStateFaultError
   >;
 
   /**
@@ -1974,7 +2078,11 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DeleteDataGroupCommandOutput,
-    Cause.TimeoutError | SdkError | InvalidDBClusterStateFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DataGroupNotFoundFaultError
+    | InvalidDataGroupStateFaultError
+    | InvalidDBClusterStateFaultError
   >;
 
   /**
@@ -2095,7 +2203,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeBranchesCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError
+    Cause.TimeoutError | SdkError | BranchNotFoundFaultError | DBClusterNotFoundFaultError
+  >;
+
+  describeBranchesStream(
+    args: DescribeBranchesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeBranchesCommandOutput,
+    Cause.TimeoutError | SdkError | BranchNotFoundFaultError | DBClusterNotFoundFaultError
   >;
 
   /**
@@ -2122,7 +2238,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBCapacityReservationsCommandOutput,
-    Cause.TimeoutError | SdkError
+    Cause.TimeoutError | SdkError | DBCapacityReservationNotFoundFaultError
+  >;
+
+  describeDBCapacityReservationsStream(
+    args: DescribeDBCapacityReservationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDBCapacityReservationsCommandOutput,
+    Cause.TimeoutError | SdkError | DBCapacityReservationNotFoundFaultError
   >;
 
   /**
@@ -2190,7 +2314,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBClusterGroupAutomatedBackupMembersCommandOutput,
-    Cause.TimeoutError | SdkError
+    Cause.TimeoutError | SdkError | DBClusterGroupAutomatedBackupNotFoundFaultError
+  >;
+
+  describeDBClusterGroupAutomatedBackupMembersStream(
+    args: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDBClusterGroupAutomatedBackupMembersCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterGroupAutomatedBackupNotFoundFaultError
   >;
 
   /**
@@ -2201,7 +2333,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBClusterGroupAutomatedBackupsCommandOutput,
-    Cause.TimeoutError | SdkError
+    Cause.TimeoutError | SdkError | DBClusterGroupAutomatedBackupNotFoundFaultError
+  >;
+
+  describeDBClusterGroupAutomatedBackupsStream(
+    args: DescribeDBClusterGroupAutomatedBackupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDBClusterGroupAutomatedBackupsCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterGroupAutomatedBackupNotFoundFaultError
   >;
 
   /**
@@ -2212,7 +2352,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBClusterGroupSnapshotsCommandOutput,
-    Cause.TimeoutError | SdkError
+    Cause.TimeoutError | SdkError | DBClusterGroupSnapshotNotFoundFaultError
+  >;
+
+  describeDBClusterGroupSnapshotsStream(
+    args: DescribeDBClusterGroupSnapshotsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDBClusterGroupSnapshotsCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterGroupSnapshotNotFoundFaultError
   >;
 
   /**
@@ -2223,7 +2371,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBClusterGroupsCommandOutput,
-    Cause.TimeoutError | SdkError
+    Cause.TimeoutError | SdkError | DBClusterGroupNotFoundFaultError
+  >;
+
+  describeDBClusterGroupsStream(
+    args: DescribeDBClusterGroupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDBClusterGroupsCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterGroupNotFoundFaultError
   >;
 
   /**
@@ -2283,7 +2439,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDBClusterSnapshotDataGroupsCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterSnapshotNotFoundFaultError
+    Cause.TimeoutError | SdkError | DBClusterSnapshotDataGroupNotFoundFaultError | DBClusterSnapshotNotFoundFaultError
+  >;
+
+  describeDBClusterSnapshotDataGroupsStream(
+    args: DescribeDBClusterSnapshotDataGroupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDBClusterSnapshotDataGroupsCommandOutput,
+    Cause.TimeoutError | SdkError | DBClusterSnapshotDataGroupNotFoundFaultError | DBClusterSnapshotNotFoundFaultError
   >;
 
   /**
@@ -2655,7 +2819,21 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDataGroupRestoreWindowsCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterAutomatedBackupNotFoundFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DataGroupRestoreWindowNotFoundFaultError
+    | DBClusterAutomatedBackupNotFoundFaultError
+  >;
+
+  describeDataGroupRestoreWindowsStream(
+    args: DescribeDataGroupRestoreWindowsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDataGroupRestoreWindowsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | DataGroupRestoreWindowNotFoundFaultError
+    | DBClusterAutomatedBackupNotFoundFaultError
   >;
 
   /**
@@ -2666,7 +2844,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     DescribeDataGroupsCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError
+    Cause.TimeoutError | SdkError | DataGroupNotFoundFaultError | DBClusterNotFoundFaultError
+  >;
+
+  describeDataGroupsStream(
+    args: DescribeDataGroupsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    DescribeDataGroupsCommandOutput,
+    Cause.TimeoutError | SdkError | DataGroupNotFoundFaultError | DBClusterNotFoundFaultError
   >;
 
   /**
@@ -3053,6 +3239,12 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | BlueGreenDeploymentNotFoundFaultError
+    | BranchNotFoundFaultError
+    | DataGroupNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
+    | DBClusterGroupAutomatedBackupNotFoundFaultError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterGroupSnapshotNotFoundFaultError
     | DBClusterNotFoundFaultError
     | DBInstanceNotFoundFaultError
     | DBProxyEndpointNotFoundFaultError
@@ -3128,7 +3320,12 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ModifyDBCapacityReservationCommandOutput,
-    Cause.TimeoutError | SdkError | InstanceQuotaExceededFaultError | InsufficientDBInstanceCapacityFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DBCapacityReservationNotFoundFaultError
+    | InstanceQuotaExceededFaultError
+    | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
   >;
 
   /**
@@ -3189,7 +3386,13 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ModifyDBClusterGroupCommandOutput,
-    Cause.TimeoutError | SdkError | InsufficientAvailableIPsInSubnetFaultError | InvalidSubnetError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupAlreadyExistsFaultError
+    | DBClusterGroupNotFoundFaultError
+    | InsufficientAvailableIPsInSubnetFaultError
+    | InvalidDBClusterGroupStateFaultError
+    | InvalidSubnetError
   >;
 
   /**
@@ -3231,6 +3434,7 @@ export interface RDSService$ {
     | AuthorizationNotFoundFaultError
     | BackupPolicyNotFoundFaultError
     | CertificateNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBInstanceAlreadyExistsFaultError
     | DBInstanceNotFoundFaultError
     | DBParameterGroupNotFoundFaultError
@@ -3238,6 +3442,7 @@ export interface RDSService$ {
     | DBUpgradeDependencyFailureFaultError
     | DomainNotFoundFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
     | InvalidDBSecurityGroupStateFaultError
@@ -3391,7 +3596,15 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     ModifyDataGroupCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DataGroupEndpointAlreadyExistsFaultError
+    | DataGroupEndpointNameRequiredFaultError
+    | DataGroupEndpointQuotaExceededFaultError
+    | DataGroupNotFoundFaultError
+    | DBClusterNotFoundFaultError
+    | InvalidDataGroupStateFaultError
+    | InvalidDBClusterStateFaultError
   >;
 
   /**
@@ -3482,7 +3695,12 @@ export interface RDSService$ {
     MoveDataGroupCommandOutput,
     | Cause.TimeoutError
     | SdkError
+    | DataGroupEndpointQuotaExceededFaultError
+    | DataGroupNameInUseFaultError
+    | DataGroupNotFoundFaultError
+    | DataGroupQuotaExceededFaultError
     | DBClusterNotFoundFaultError
+    | InvalidDataGroupStateFaultError
     | InvalidDBClusterStateFaultError
     | KMSKeyNotAccessibleFaultError
   >;
@@ -3594,7 +3812,12 @@ export interface RDSService$ {
     options?: HttpHandlerOptions,
   ): Effect.Effect<
     RemoveDBClusterFromDBClusterGroupCommandOutput,
-    Cause.TimeoutError | SdkError | DBClusterNotFoundFaultError | InvalidDBClusterStateFaultError
+    | Cause.TimeoutError
+    | SdkError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterNotFoundFaultError
+    | InvalidDBClusterGroupStateFaultError
+    | InvalidDBClusterStateFaultError
   >;
 
   /**
@@ -3665,6 +3888,12 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | BlueGreenDeploymentNotFoundFaultError
+    | BranchNotFoundFaultError
+    | DataGroupNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
+    | DBClusterGroupAutomatedBackupNotFoundFaultError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterGroupSnapshotNotFoundFaultError
     | DBClusterNotFoundFaultError
     | DBInstanceNotFoundFaultError
     | DBProxyEndpointNotFoundFaultError
@@ -3778,9 +4007,13 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | DBClusterAlreadyExistsFaultError
+    | DBClusterGroupAlreadyExistsFaultError
+    | DBClusterGroupQuotaExceededFaultError
+    | DBClusterGroupSnapshotNotFoundFaultError
     | DBClusterQuotaExceededFaultError
     | DBSubnetGroupNotFoundFaultError
     | InsufficientAvailableIPsInSubnetFaultError
+    | InvalidDBClusterGroupSnapshotStateFaultError
     | InvalidSubnetError
     | InvalidVPCNetworkStateFaultError
     | KMSKeyNotAccessibleFaultError
@@ -3797,9 +4030,14 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | DBClusterAlreadyExistsFaultError
+    | DBClusterGroupAlreadyExistsFaultError
+    | DBClusterGroupAutomatedBackupNotFoundFaultError
+    | DBClusterGroupNotFoundFaultError
+    | DBClusterGroupQuotaExceededFaultError
     | DBClusterQuotaExceededFaultError
     | DBSubnetGroupNotFoundFaultError
     | InsufficientAvailableIPsInSubnetFaultError
+    | InvalidDBClusterGroupStateFaultError
     | InvalidSubnetError
     | InvalidVPCNetworkStateFaultError
     | KMSKeyNotAccessibleFaultError
@@ -3854,6 +4092,7 @@ export interface RDSService$ {
     | AuthorizationNotFoundFaultError
     | BackupPolicyNotFoundFaultError
     | CertificateNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBClusterSnapshotNotFoundFaultError
     | DBInstanceAlreadyExistsFaultError
     | DBParameterGroupNotFoundFaultError
@@ -3864,6 +4103,7 @@ export interface RDSService$ {
     | DomainNotFoundFaultError
     | InstanceQuotaExceededFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBSnapshotStateFaultError
     | InvalidRestoreFaultError
     | InvalidSubnetError
@@ -3891,6 +4131,7 @@ export interface RDSService$ {
     | AuthorizationNotFoundFaultError
     | BackupPolicyNotFoundFaultError
     | CertificateNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBInstanceAlreadyExistsFaultError
     | DBParameterGroupNotFoundFaultError
     | DBSecurityGroupNotFoundFaultError
@@ -3898,6 +4139,7 @@ export interface RDSService$ {
     | DBSubnetGroupNotFoundFaultError
     | InstanceQuotaExceededFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidS3BucketFaultError
     | InvalidSubnetError
     | InvalidVPCNetworkStateFaultError
@@ -3923,6 +4165,7 @@ export interface RDSService$ {
     | AuthorizationNotFoundFaultError
     | BackupPolicyNotFoundFaultError
     | CertificateNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBInstanceAlreadyExistsFaultError
     | DBInstanceAutomatedBackupNotFoundFaultError
     | DBInstanceNotFoundFaultError
@@ -3933,6 +4176,7 @@ export interface RDSService$ {
     | DomainNotFoundFaultError
     | InstanceQuotaExceededFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBInstanceStateFaultError
     | InvalidRestoreFaultError
     | InvalidSubnetError
@@ -4025,11 +4269,13 @@ export interface RDSService$ {
     | Cause.TimeoutError
     | SdkError
     | AuthorizationNotFoundFaultError
+    | DBCapacityReservationNotFoundFaultError
     | DBClusterNotFoundFaultError
     | DBInstanceNotFoundFaultError
     | DBSubnetGroupDoesNotCoverEnoughAZsError
     | DBSubnetGroupNotFoundFaultError
     | InsufficientDBInstanceCapacityFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
     | InvalidSubnetError
@@ -4123,6 +4369,7 @@ export interface RDSService$ {
     | SdkError
     | DBInstanceNotFoundFaultError
     | DBSnapshotAlreadyExistsFaultError
+    | InvalidDBCapacityReservationStateFaultError
     | InvalidDBClusterStateFaultError
     | InvalidDBInstanceStateFaultError
     | SnapshotQuotaExceededFaultError

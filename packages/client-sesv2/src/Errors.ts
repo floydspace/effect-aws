@@ -4,6 +4,7 @@ import type {
   BadRequestException,
   ConcurrentModificationException,
   ConflictException,
+  DnsSetupNotSupportedException,
   InternalServiceErrorException,
   InvalidNextTokenException,
   LimitExceededException,
@@ -21,6 +22,7 @@ export const AllServiceErrors = [
   "BadRequestException",
   "ConcurrentModificationException",
   "ConflictException",
+  "DnsSetupNotSupportedException",
   "InternalServiceErrorException",
   "InvalidNextTokenException",
   "LimitExceededException",
@@ -36,6 +38,7 @@ export type AlreadyExistsError = TaggedException<AlreadyExistsException>;
 export type BadRequestError = TaggedException<BadRequestException>;
 export type ConcurrentModificationError = TaggedException<ConcurrentModificationException>;
 export type ConflictError = TaggedException<ConflictException>;
+export type DnsSetupNotSupportedError = TaggedException<DnsSetupNotSupportedException>;
 export type InternalServiceError = TaggedException<InternalServiceErrorException>;
 export type InvalidNextTokenError = TaggedException<InvalidNextTokenException>;
 export type LimitExceededError = TaggedException<LimitExceededException>;

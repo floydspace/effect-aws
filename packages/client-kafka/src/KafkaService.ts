@@ -161,6 +161,8 @@ import {
   type ListVpcConnectionsCommandInput,
   type ListVpcConnectionsCommandOutput,
   paginateDescribeTopicPartitions,
+  paginateListAssessmentFindings,
+  paginateListAssessments,
   paginateListClientVpcConnections,
   paginateListClusterOperations,
   paginateListClusterOperationsV2,
@@ -172,6 +174,7 @@ import {
   paginateListNodes,
   paginateListReplicators,
   paginateListScramSecrets,
+  paginateListTopicReassignments,
   paginateListTopics,
   paginateListVpcConnections,
   PutClusterPolicyCommand,
@@ -348,6 +351,8 @@ const commands = {
 
 const paginators = {
   paginateDescribeTopicPartitions,
+  paginateListAssessmentFindings,
+  paginateListAssessments,
   paginateListClientVpcConnections,
   paginateListClusterOperations,
   paginateListClusterOperationsV2,
@@ -359,6 +364,7 @@ const paginators = {
   paginateListNodes,
   paginateListReplicators,
   paginateListScramSecrets,
+  paginateListTopicReassignments,
   paginateListTopics,
   paginateListVpcConnections,
 };
@@ -1010,6 +1016,23 @@ export interface KafkaService$ {
     | UnauthorizedError
   >;
 
+  listAssessmentFindingsStream(
+    args: ListAssessmentFindingsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListAssessmentFindingsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ConflictError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
   /**
    * @see {@link ListAssessmentsCommand}
    */
@@ -1017,6 +1040,22 @@ export interface KafkaService$ {
     args: ListAssessmentsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListAssessmentsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  listAssessmentsStream(
+    args: ListAssessmentsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListAssessmentsCommandOutput,
     | Cause.TimeoutError
     | SdkError
@@ -1361,6 +1400,22 @@ export interface KafkaService$ {
     args: ListTopicReassignmentsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListTopicReassignmentsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | BadRequestError
+    | ForbiddenError
+    | InternalServerError
+    | NotFoundError
+    | ServiceUnavailableError
+    | TooManyRequestsError
+    | UnauthorizedError
+  >;
+
+  listTopicReassignmentsStream(
+    args: ListTopicReassignmentsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListTopicReassignmentsCommandOutput,
     | Cause.TimeoutError
     | SdkError

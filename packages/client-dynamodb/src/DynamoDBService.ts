@@ -127,6 +127,7 @@ import {
   ListTagsOfResourceCommand,
   type ListTagsOfResourceCommandInput,
   type ListTagsOfResourceCommandOutput,
+  paginateListBulkOperations,
   paginateListContributorInsights,
   paginateListExports,
   paginateListImports,
@@ -313,6 +314,7 @@ const commands = {
 };
 
 const paginators = {
+  paginateListBulkOperations,
   paginateListContributorInsights,
   paginateListExports,
   paginateListImports,
@@ -820,6 +822,11 @@ export interface DynamoDBService$ {
     ListBulkOperationsCommandOutput,
     Cause.TimeoutError | SdkError | InvalidEndpointError
   >;
+
+  listBulkOperationsStream(
+    args: ListBulkOperationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<ListBulkOperationsCommandOutput, Cause.TimeoutError | SdkError | InvalidEndpointError>;
 
   /**
    * @see {@link ListContributorInsightsCommand}

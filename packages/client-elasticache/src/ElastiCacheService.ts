@@ -306,6 +306,7 @@ import type {
   InvalidUserGroupStateFaultError,
   InvalidUserStateFaultError,
   InvalidVPCNetworkStateFaultError,
+  MigrationHealthFaultError,
   NodeGroupNotFoundFaultError,
   NodeGroupsPerReplicationGroupQuotaExceededFaultError,
   NodeQuotaForClusterExceededFaultError,
@@ -321,7 +322,9 @@ import type {
   ReservedCacheNodesOfferingNotFoundFaultError,
   SdkError,
   ServerlessCacheAlreadyExistsFaultError,
+  ServerlessCacheAlreadyUnderMigrationFaultError,
   ServerlessCacheNotFoundFaultError,
+  ServerlessCacheNotUnderMigrationFaultError,
   ServerlessCacheQuotaForCustomerExceededFaultError,
   ServerlessCacheSnapshotAlreadyExistsFaultError,
   ServerlessCacheSnapshotNotFoundFaultError,
@@ -537,9 +540,11 @@ export interface ElastiCacheService$ {
     | InvalidParameterValueError
     | InvalidReplicationGroupStateFaultError
     | InvalidServerlessCacheStateFaultError
+    | MigrationHealthFaultError
     | ReplicationGroupNotFoundFaultError
     | ReplicationGroupNotUnderMigrationFaultError
     | ServerlessCacheNotFoundFaultError
+    | ServerlessCacheNotUnderMigrationFaultError
   >;
 
   /**
@@ -1830,6 +1835,7 @@ export interface ElastiCacheService$ {
     | SdkError
     | InvalidParameterValueError
     | InvalidServerlessCacheStateFaultError
+    | ServerlessCacheAlreadyUnderMigrationFaultError
     | ServerlessCacheNotFoundFaultError
   >;
 
@@ -1956,9 +1962,11 @@ export interface ElastiCacheService$ {
     | InvalidParameterValueError
     | InvalidReplicationGroupStateFaultError
     | InvalidServerlessCacheStateFaultError
+    | MigrationHealthFaultError
     | ReplicationGroupAlreadyUnderMigrationFaultError
     | ReplicationGroupNotFoundFaultError
     | ServerlessCacheNotFoundFaultError
+    | ServerlessCacheNotUnderMigrationFaultError
   >;
 
   /**
@@ -1974,6 +1982,7 @@ export interface ElastiCacheService$ {
     | InvalidParameterValueError
     | InvalidServerlessCacheStateFaultError
     | ServerlessCacheNotFoundFaultError
+    | ServerlessCacheNotUnderMigrationFaultError
   >;
 
   /**

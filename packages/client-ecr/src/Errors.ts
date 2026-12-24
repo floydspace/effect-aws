@@ -26,6 +26,9 @@ import type {
   PullThroughCacheRuleNotFoundException,
   ReferencedImagesNotFoundException,
   RegistryPolicyNotFoundException,
+  ReplicationBackfillInProgressException,
+  ReplicationBackfillInvalidStatusException,
+  ReplicationBackfillNotFoundException,
   RepositoryAlreadyExistsException,
   RepositoryNotEmptyException,
   RepositoryNotFoundException,
@@ -77,6 +80,9 @@ export const AllServiceErrors = [
   "PullThroughCacheRuleNotFoundException",
   "ReferencedImagesNotFoundException",
   "RegistryPolicyNotFoundException",
+  "ReplicationBackfillInProgressException",
+  "ReplicationBackfillInvalidStatusException",
+  "ReplicationBackfillNotFoundException",
   "RepositoryAlreadyExistsException",
   "RepositoryNotEmptyException",
   "RepositoryNotFoundException",
@@ -126,6 +132,9 @@ export type PullThroughCacheRuleAlreadyExistsError = TaggedException<PullThrough
 export type PullThroughCacheRuleNotFoundError = TaggedException<PullThroughCacheRuleNotFoundException>;
 export type ReferencedImagesNotFoundError = TaggedException<ReferencedImagesNotFoundException>;
 export type RegistryPolicyNotFoundError = TaggedException<RegistryPolicyNotFoundException>;
+export type ReplicationBackfillInProgressError = TaggedException<ReplicationBackfillInProgressException>;
+export type ReplicationBackfillInvalidStatusError = TaggedException<ReplicationBackfillInvalidStatusException>;
+export type ReplicationBackfillNotFoundError = TaggedException<ReplicationBackfillNotFoundException>;
 export type RepositoryAlreadyExistsError = TaggedException<RepositoryAlreadyExistsException>;
 export type RepositoryNotEmptyError = TaggedException<RepositoryNotEmptyException>;
 export type RepositoryNotFoundError = TaggedException<RepositoryNotFoundException>;

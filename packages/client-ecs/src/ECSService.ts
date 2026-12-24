@@ -188,6 +188,9 @@ import {
   paginateListAttributes,
   paginateListClusters,
   paginateListContainerInstances,
+  paginateListGatewayClusterAssociations,
+  paginateListGatewayRoutes,
+  paginateListGateways,
   paginateListServices,
   paginateListServicesByNamespace,
   paginateListTaskDefinitionFamilies,
@@ -301,6 +304,7 @@ import type {
   ConflictError,
   DaemonNotActiveError,
   DaemonNotFoundError,
+  GatewayNotFoundError,
   InvalidParameterError,
   LimitExceededError,
   MissingVersionError,
@@ -419,6 +423,9 @@ const paginators = {
   paginateListAttributes,
   paginateListClusters,
   paginateListContainerInstances,
+  paginateListGatewayClusterAssociations,
+  paginateListGatewayRoutes,
+  paginateListGateways,
   paginateListServices,
   paginateListServicesByNamespace,
   paginateListTaskDefinitionFamilies,
@@ -444,6 +451,7 @@ export interface ECSService$ {
     | AccessDeniedError
     | ClientError
     | ClusterNotFoundError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
@@ -738,6 +746,7 @@ export interface ECSService$ {
     | SdkError
     | AccessDeniedError
     | ClientError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
@@ -965,6 +974,7 @@ export interface ECSService$ {
     | SdkError
     | AccessDeniedError
     | ClientError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
@@ -982,6 +992,7 @@ export interface ECSService$ {
     | SdkError
     | AccessDeniedError
     | ClientError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
@@ -1121,6 +1132,7 @@ export interface ECSService$ {
     | AccessDeniedError
     | ClientError
     | ClusterNotFoundError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ResourceNotFoundError
     | ServerError
@@ -1339,6 +1351,20 @@ export interface ECSService$ {
     | UnsupportedFeatureError
   >;
 
+  listGatewayClusterAssociationsStream(
+    args: ListGatewayClusterAssociationsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListGatewayClusterAssociationsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
   /**
    * @see {@link ListGatewayRoutesCommand}
    */
@@ -1351,6 +1377,22 @@ export interface ECSService$ {
     | SdkError
     | AccessDeniedError
     | ClientError
+    | GatewayNotFoundError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  listGatewayRoutesStream(
+    args: ListGatewayRoutesCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
+    ListGatewayRoutesCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError
@@ -1363,6 +1405,20 @@ export interface ECSService$ {
     args: ListGatewaysCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListGatewaysCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | AccessDeniedError
+    | ClientError
+    | InvalidParameterError
+    | ServerError
+    | UnsupportedFeatureError
+  >;
+
+  listGatewaysStream(
+    args: ListGatewaysCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListGatewaysCommandOutput,
     | Cause.TimeoutError
     | SdkError
@@ -1962,6 +2018,7 @@ export interface ECSService$ {
     | SdkError
     | AccessDeniedError
     | ClientError
+    | GatewayNotFoundError
     | InvalidParameterError
     | ServerError
     | UnsupportedFeatureError

@@ -29,6 +29,7 @@ import type {
   InvalidResponsibilityTransferTransitionException,
   MalformedPolicyDocumentException,
   MasterCannotLeaveOrganizationException,
+  OneTimePasscodeResendCooldownException,
   OrganizationalUnitNotEmptyException,
   OrganizationalUnitNotFoundException,
   OrganizationNotEmptyException,
@@ -83,6 +84,7 @@ export const AllServiceErrors = [
   "InvalidResponsibilityTransferTransitionException",
   "MalformedPolicyDocumentException",
   "MasterCannotLeaveOrganizationException",
+  "OneTimePasscodeResendCooldownException",
   "OrganizationNotEmptyException",
   "OrganizationalUnitNotEmptyException",
   "OrganizationalUnitNotFoundException",
@@ -137,6 +139,7 @@ export type InvalidResponsibilityTransferTransitionError = TaggedException<
 >;
 export type MalformedPolicyDocumentError = TaggedException<MalformedPolicyDocumentException>;
 export type MasterCannotLeaveOrganizationError = TaggedException<MasterCannotLeaveOrganizationException>;
+export type OneTimePasscodeResendCooldownError = TaggedException<OneTimePasscodeResendCooldownException>;
 export type OrganizationNotEmptyError = TaggedException<OrganizationNotEmptyException>;
 export type OrganizationalUnitNotEmptyError = TaggedException<OrganizationalUnitNotEmptyException>;
 export type OrganizationalUnitNotFoundError = TaggedException<OrganizationalUnitNotFoundException>;

@@ -44,6 +44,7 @@ import type {
   InvalidArnException,
   InvalidAutoRollbackConfigException,
   InvalidAutoScalingGroupException,
+  InvalidAutoScalingGroupProcessToSuspendException,
   InvalidBlueGreenDeploymentConfigurationException,
   InvalidBucketNameFilterException,
   InvalidComputePlatformException,
@@ -158,6 +159,7 @@ export const AllServiceErrors = [
   "InvalidArnException",
   "InvalidAutoRollbackConfigException",
   "InvalidAutoScalingGroupException",
+  "InvalidAutoScalingGroupProcessToSuspendException",
   "InvalidBlueGreenDeploymentConfigurationException",
   "InvalidBucketNameFilterException",
   "InvalidComputePlatformException",
@@ -270,6 +272,9 @@ export type InvalidApplicationNameError = TaggedException<InvalidApplicationName
 export type InvalidArnError = TaggedException<InvalidArnException>;
 export type InvalidAutoRollbackConfigError = TaggedException<InvalidAutoRollbackConfigException>;
 export type InvalidAutoScalingGroupError = TaggedException<InvalidAutoScalingGroupException>;
+export type InvalidAutoScalingGroupProcessToSuspendError = TaggedException<
+  InvalidAutoScalingGroupProcessToSuspendException
+>;
 export type InvalidBlueGreenDeploymentConfigurationError = TaggedException<
   InvalidBlueGreenDeploymentConfigurationException
 >;

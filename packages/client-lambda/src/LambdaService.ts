@@ -216,6 +216,7 @@ import {
   paginateListAliases,
   paginateListCapacityProviders,
   paginateListCodeSigningConfigs,
+  paginateListDurableExecutionJobs,
   paginateListDurableExecutionsByFunction,
   paginateListEventSourceMappings,
   paginateListFunctionEventInvokeConfigs,
@@ -499,6 +500,7 @@ const paginators = {
   paginateListAliases,
   paginateListCapacityProviders,
   paginateListCodeSigningConfigs,
+  paginateListDurableExecutionJobs,
   paginateListDurableExecutionsByFunction,
   paginateListEventSourceMappings,
   paginateListFunctionEventInvokeConfigs,
@@ -1611,6 +1613,19 @@ export interface LambdaService$ {
     args: ListDurableExecutionJobsCommandInput,
     options?: HttpHandlerOptions,
   ): Effect.Effect<
+    ListDurableExecutionJobsCommandOutput,
+    | Cause.TimeoutError
+    | SdkError
+    | InvalidParameterValueError
+    | ResourceNotFoundError
+    | ServiceError
+    | TooManyRequestsError
+  >;
+
+  listDurableExecutionJobsStream(
+    args: ListDurableExecutionJobsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<
     ListDurableExecutionJobsCommandOutput,
     | Cause.TimeoutError
     | SdkError
