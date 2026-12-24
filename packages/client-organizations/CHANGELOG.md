@@ -1,5 +1,17 @@
 # @effect-aws/client-organizations
 
+## 2.1.0
+
+### Minor Changes
+
+- [#239](https://github.com/floydspace/effect-aws/pull/239) [`b7a323b`](https://github.com/floydspace/effect-aws/commit/b7a323b00aa0fee38af8a072a4dfd5d1f98984c3) Thanks [@Marve10s](https://github.com/Marve10s)! - Export AWS SDK models, command inputs, and command outputs through a type-only Types namespace in each client package.
+
+### Patch Changes
+
+- [`40f1375`](https://github.com/floydspace/effect-aws/commit/40f1375c92f31938747cd635733458d9b8216bdc) Thanks [@floydspace](https://github.com/floydspace)! - update with new service methods added in aws-sdk
+
+- [`a12ca6b`](https://github.com/floydspace/effect-aws/commit/a12ca6bc5bbe9825357d955acc60daec85aee9cd) Thanks [@floydspace](https://github.com/floydspace)! - add new service stream methods added as paginated functions in aws-sdk
+
 ## 2.0.0
 
 ### Major Changes
