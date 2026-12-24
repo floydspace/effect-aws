@@ -1,5 +1,15 @@
 # @effect-aws/client-ec2
 
+## 2.1.0
+
+### Minor Changes
+
+- [#239](https://github.com/floydspace/effect-aws/pull/239) [`b7a323b`](https://github.com/floydspace/effect-aws/commit/b7a323b00aa0fee38af8a072a4dfd5d1f98984c3) Thanks [@Marve10s](https://github.com/Marve10s)! - Export AWS SDK models, command inputs, and command outputs through a type-only Types namespace in each client package.
+
+### Patch Changes
+
+- [`2061d11`](https://github.com/floydspace/effect-aws/commit/2061d118124f46264c59260f155cacb0ce994d20) Thanks [@floydspace](https://github.com/floydspace)! - update with new service methods added in aws-sdk
+
 ## 2.0.0
 
 ### Major Changes
