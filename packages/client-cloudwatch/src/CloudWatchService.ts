@@ -25,6 +25,9 @@ import {
   DeleteInsightRulesCommand,
   type DeleteInsightRulesCommandInput,
   type DeleteInsightRulesCommandOutput,
+  DeleteMetricDataQueryDefinitionCommand,
+  type DeleteMetricDataQueryDefinitionCommandInput,
+  type DeleteMetricDataQueryDefinitionCommandOutput,
   DeleteMetricStreamCommand,
   type DeleteMetricStreamCommandInput,
   type DeleteMetricStreamCommandOutput,
@@ -79,6 +82,9 @@ import {
   GetMetricDataCommand,
   type GetMetricDataCommandInput,
   type GetMetricDataCommandOutput,
+  GetMetricDataQueryDefinitionCommand,
+  type GetMetricDataQueryDefinitionCommandInput,
+  type GetMetricDataQueryDefinitionCommandOutput,
   GetMetricStatisticsCommand,
   type GetMetricStatisticsCommandInput,
   type GetMetricStatisticsCommandOutput,
@@ -103,6 +109,9 @@ import {
   ListManagedInsightRulesCommand,
   type ListManagedInsightRulesCommandInput,
   type ListManagedInsightRulesCommandOutput,
+  ListMetricDataQueryDefinitionsCommand,
+  type ListMetricDataQueryDefinitionsCommandInput,
+  type ListMetricDataQueryDefinitionsCommandOutput,
   ListMetricsCommand,
   type ListMetricsCommandInput,
   type ListMetricsCommandOutput,
@@ -120,6 +129,7 @@ import {
   paginateListAlarmMuteRules,
   paginateListDashboards,
   paginateListManagedInsightRules,
+  paginateListMetricDataQueryDefinitions,
   paginateListMetrics,
   paginateListMetricStreams,
   PutAlarmMuteRuleCommand,
@@ -149,6 +159,9 @@ import {
   PutMetricDataCommand,
   type PutMetricDataCommandInput,
   type PutMetricDataCommandOutput,
+  PutMetricDataQueryDefinitionCommand,
+  type PutMetricDataQueryDefinitionCommandInput,
+  type PutMetricDataQueryDefinitionCommandOutput,
   PutMetricStreamCommand,
   type PutMetricStreamCommandInput,
   type PutMetricStreamCommandOutput,
@@ -222,6 +235,7 @@ const commands = {
   DeleteAnomalyDetectorCommand,
   DeleteDashboardsCommand,
   DeleteInsightRulesCommand,
+  DeleteMetricDataQueryDefinitionCommand,
   DeleteMetricStreamCommand,
   DeleteResourceMetricsConfigurationCommand,
   DescribeAlarmContributorsCommand,
@@ -240,6 +254,7 @@ const commands = {
   GetDatasetCommand,
   GetInsightRuleReportCommand,
   GetMetricDataCommand,
+  GetMetricDataQueryDefinitionCommand,
   GetMetricStatisticsCommand,
   GetMetricStreamCommand,
   GetMetricWidgetImageCommand,
@@ -248,6 +263,7 @@ const commands = {
   ListAlarmMuteRulesCommand,
   ListDashboardsCommand,
   ListManagedInsightRulesCommand,
+  ListMetricDataQueryDefinitionsCommand,
   ListMetricStreamsCommand,
   ListMetricsCommand,
   ListTagsForResourceCommand,
@@ -260,6 +276,7 @@ const commands = {
   PutManagedInsightRulesCommand,
   PutMetricAlarmCommand,
   PutMetricDataCommand,
+  PutMetricDataQueryDefinitionCommand,
   PutMetricStreamCommand,
   SetAlarmStateCommand,
   StartMetricStreamsCommand,
@@ -281,6 +298,7 @@ const paginators = {
   paginateListAlarmMuteRules,
   paginateListDashboards,
   paginateListManagedInsightRules,
+  paginateListMetricDataQueryDefinitions,
   paginateListMetricStreams,
   paginateListMetrics,
 };
@@ -377,6 +395,17 @@ export interface CloudWatchService$ {
   ): Effect.Effect<
     DeleteInsightRulesCommandOutput,
     Cause.TimeoutError | SdkError | InvalidParameterValueError | MissingRequiredParameterError
+  >;
+
+  /**
+   * @see {@link DeleteMetricDataQueryDefinitionCommand}
+   */
+  deleteMetricDataQueryDefinition(
+    args: DeleteMetricDataQueryDefinitionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    DeleteMetricDataQueryDefinitionCommandOutput,
+    Cause.TimeoutError | SdkError
   >;
 
   /**
@@ -624,6 +653,17 @@ export interface CloudWatchService$ {
   ): Stream.Stream<GetMetricDataCommandOutput, Cause.TimeoutError | SdkError | InvalidNextTokenError>;
 
   /**
+   * @see {@link GetMetricDataQueryDefinitionCommand}
+   */
+  getMetricDataQueryDefinition(
+    args: GetMetricDataQueryDefinitionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    GetMetricDataQueryDefinitionCommandOutput,
+    Cause.TimeoutError | SdkError | ResourceNotFoundError
+  >;
+
+  /**
    * @see {@link GetMetricStatisticsCommand}
    */
   getMetricStatistics(
@@ -745,6 +785,22 @@ export interface CloudWatchService$ {
     ListManagedInsightRulesCommandOutput,
     Cause.TimeoutError | SdkError | InvalidNextTokenError | InvalidParameterValueError | MissingRequiredParameterError
   >;
+
+  /**
+   * @see {@link ListMetricDataQueryDefinitionsCommand}
+   */
+  listMetricDataQueryDefinitions(
+    args: ListMetricDataQueryDefinitionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    ListMetricDataQueryDefinitionsCommandOutput,
+    Cause.TimeoutError | SdkError
+  >;
+
+  listMetricDataQueryDefinitionsStream(
+    args: ListMetricDataQueryDefinitionsCommandInput,
+    options?: HttpHandlerOptions,
+  ): Stream.Stream<ListMetricDataQueryDefinitionsCommandOutput, Cause.TimeoutError | SdkError>;
 
   /**
    * @see {@link ListMetricStreamsCommand}
@@ -917,6 +973,17 @@ export interface CloudWatchService$ {
     | InvalidParameterCombinationError
     | InvalidParameterValueError
     | MissingRequiredParameterError
+  >;
+
+  /**
+   * @see {@link PutMetricDataQueryDefinitionCommand}
+   */
+  putMetricDataQueryDefinition(
+    args: PutMetricDataQueryDefinitionCommandInput,
+    options?: HttpHandlerOptions,
+  ): Effect.Effect<
+    PutMetricDataQueryDefinitionCommandOutput,
+    Cause.TimeoutError | SdkError | ConflictError | LimitExceededError | ResourceNotFoundError
   >;
 
   /**
