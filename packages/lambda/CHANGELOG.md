@@ -1,5 +1,11 @@
 # @effect-aws/lambda
 
+## 2.3.1
+
+### Patch Changes
+
+- [#249](https://github.com/floydspace/effect-aws/pull/249) [`7e3baac`](https://github.com/floydspace/effect-aws/commit/7e3baac6754f0c7bd2bad9222b7a7cf78f56f9c2) Thanks [@1Diti1](https://github.com/1Diti1)! - keep the path segments before `{proxy+}` when handling API Gateway v1 events. Routes that were declared without these segments have to include them now.
+
 ## 2.3.0
 
 ### Minor Changes
