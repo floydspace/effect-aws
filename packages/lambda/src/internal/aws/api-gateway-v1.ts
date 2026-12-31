@@ -5,12 +5,16 @@ import type { APIGatewayProxyEvent, APIGatewayProxyResult } from "../../Types.js
 import type { EventSource } from "../types.js";
 import { getMultiValueHeaders, getRequestValuesFromEvent } from "../utils.js";
 
+function getPath({ path, pathParameters, resource }: APIGatewayProxyEvent) {
+  if (!pathParameters?.proxy) return path;
+
+  // NOTE: `proxy` only holds what `{proxy+}` matched, the resource also has the segments before it
+  return (resource ?? "/{proxy+}").replace(/\{([^}+]+)\+?\}/g, (match, name) => pathParameters[name] ?? match);
+}
+
 function getPathWithQueryStringParams(event: APIGatewayProxyEvent) {
-  // NOTE: Use `event.pathParameters.proxy` if available ({proxy+}); fall back to `event.path`
-  const path = (event.pathParameters &&
-    event.pathParameters.proxy &&
-    `/${event.pathParameters.proxy}`) ||
-    event.path;
+  // NOTE: Use `event.resource` if `event.pathParameters.proxy` is available ({proxy+}); fall back to `event.path`
+  const path = getPath(event);
   return url.format({
     // NOTE: Strip base path for custom domains
     pathname: path.replace(new RegExp(`^`), ""),

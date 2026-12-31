@@ -215,6 +215,37 @@ describe("LambdaHandler", () => {
       );
     });
 
+    it.each([
+      { resource: "/user/{proxy+}", pathParameters: { proxy: "session" }, expected: "/user/session" },
+      { resource: "/org/{id}/{proxy+}", pathParameters: { id: "7", proxy: "a/b" }, expected: "/org/7/a/b" },
+    ])("should keep the segments before the proxy of $resource", async ({ expected, pathParameters, resource }) => {
+      const MyApi = HttpApi.make("MyApi").add(
+        HttpApiGroup.make("nested").add(
+          HttpApiEndpoint.get("nested", expected as `/${string}`, {
+            success: Schema.String.pipe(HttpApiSchema.asText()),
+          }),
+        ),
+      );
+
+      const NestedLive = HttpApiBuilder.group(
+        MyApi,
+        "nested",
+        (handlers) => handlers.handle("nested", () => Effect.succeed("nested")),
+      );
+
+      const handler = LambdaHandler.fromHttpApi(
+        HttpApiBuilder.layer(MyApi).pipe(
+          Layer.provide(NestedLive),
+          Layer.provide(HttpServer.layerServices),
+        ),
+      );
+
+      const event = { ...apiGatewayV1Event, path: `/dev${expected}`, pathParameters, resource };
+      const result = await handler(event, {} as LambdaContext);
+
+      expect(result).toMatchObject({ body: "nested", statusCode: 200 });
+    });
+
     it("should handle APIGatewayProxyEventV2", async () => {
       const context = {
         functionVersion: "$LATEST",
