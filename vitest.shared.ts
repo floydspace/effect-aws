@@ -23,7 +23,7 @@ const config: UserConfig = {
   test: {
     setupFiles: [path.join(import.meta.dirname, "vitest.setup.ts")],
     include: ["test/**/*.test.ts"],
-    exclude: ["**/node_modules/**", "**/.git/**", "**/.direnv/**"],
+    exclude: ["**/node_modules/**", "**/.git/**", "**/.devenv/**"],
     alias: {
       ...alias("commons"),
       ...alias("client-s3"),

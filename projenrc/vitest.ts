@@ -31,8 +31,8 @@ export class Vitest extends Component {
     // The `projects` list must be declared directly inside a root
     // `vitest.config.ts`, otherwise Vitest silently falls back to scanning
     // the whole filesystem for any `vitest.config.ts` it can find, which can
-    // pick up unrelated nested copies of this repo (e.g. under a nix
-    // `.direnv/` cache) that happen to contain their own package configs.
+    // pick up unrelated nested copies of this repo (e.g. under a
+    // `.devenv/` cache) that happen to contain their own package configs.
     new TextFile(this.project, "vitest.config.ts", {
       lines: [
         'import { defineConfig } from "vitest/config";',
@@ -86,7 +86,7 @@ export class Vitest extends Component {
           ]
           : []),
         '    include: ["test/**/*.test.ts"],',
-        '    exclude: ["**/node_modules/**", "**/.git/**", "**/.direnv/**"],',
+        '    exclude: ["**/node_modules/**", "**/.git/**", "**/.devenv/**"],',
         "    alias: {",
         packages.map((pkg) => `      ...alias("${pkg}"),`).join("\n"),
         "    }",

@@ -138,7 +138,7 @@ export class Readme extends Component {
         "",
         "1. Fork the repository and clone it to your local machine.",
         "2. Create a new branch for your changes: `git checkout -b my-new-feature`",
-        "3. Install dependencies: `pnpm install` (`pnpm@9.x`, using `corepack` or `nix` preferred)",
+        "3. Install dependencies: `pnpm install` (`pnpm@10.x`, using `devenv`, `corepack` or `nix`)",
         "    - if you introduce new dependencies, please use `.projenrc.ts` to add them",
         "    - then run `pnpm default` to update the project",
         "4. Make your changes and add tests if applicable.",

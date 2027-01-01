@@ -249,7 +249,7 @@ new TypeScriptLibProject({
   peerDeps: ["effect@>=4.0.0-beta.66 <5.0.0"],
 });
 
-project.addGitIgnore("/.direnv"); // flake environment creates .direnv folder
+project.addGitIgnore("/.devenv"); // devenv creates .devenv folder
 project.addGitIgnore("/docs"); // docs are generated
 project.addGitIgnore(".idea");
 project.addGitIgnore(".DS_Store");

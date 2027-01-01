@@ -42,7 +42,7 @@ jspm_packages/
 !/.changeset/config.json
 !/.github/workflows/release.yml
 !/README.md
-/.direnv
+/.devenv
 /docs
 .idea
 .DS_Store
