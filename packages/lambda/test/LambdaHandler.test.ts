@@ -304,6 +304,42 @@ describe("LambdaHandler", () => {
       );
     });
 
+    it.each([
+      ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", true],
+      ["application/soap+xml; charset=utf-8", false],
+    ])("should respond with %s (base64: %s)", async (contentType, isBase64Encoded) => {
+      const bytes = isBase64Encoded ? new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0xff, 0x80]) : Buffer.from("<a>é</a>");
+
+      const MyApi = HttpApi.make("MyApi").add(
+        HttpApiGroup.make("files").add(
+          HttpApiEndpoint.post("file", "/my/path", {
+            success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array({ contentType })),
+          }),
+        ),
+      );
+
+      const FilesLive = HttpApiBuilder.group(
+        MyApi,
+        "files",
+        (handlers) => handlers.handle("file", () => Effect.succeed(bytes)),
+      );
+
+      const handler = LambdaHandler.fromHttpApi(
+        HttpApiBuilder.layer(MyApi).pipe(
+          Layer.provide(FilesLive),
+          Layer.provide(HttpServer.layerServices),
+        ),
+      );
+
+      const result = await handler(apiGatewayV2Event, {} as LambdaContext);
+
+      expect(result).toMatchObject({
+        body: Buffer.from(bytes).toString(isBase64Encoded ? "base64" : "utf8"),
+        headers: { "content-type": contentType },
+        isBase64Encoded,
+      });
+    });
+
     it("should handle ALBEvent", async () => {
       const context = {
         functionVersion: "$LATEST",

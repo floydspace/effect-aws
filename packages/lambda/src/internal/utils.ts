@@ -106,7 +106,7 @@ export const encodeBase64 = (buf: ArrayBufferLike): string => {
 };
 
 export const isContentTypeBinary = (contentType: string) => {
-  return !/^(text\/(plain|html|css|javascript|csv).*|application\/(.*json|.*xml).*|image\/svg\+xml.*)$/.test(
+  return !/^(text\/(plain|html|css|javascript|csv).*|application\/(.*json|.*xml(?![\w.])).*|image\/svg\+xml.*)$/.test(
     contentType,
   );
 };
